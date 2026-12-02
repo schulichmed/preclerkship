@@ -1,8 +1,26 @@
 {
  "name": "head injury overview",
- "width": 1384,
- "title": "A head injury is a trauma patient first: the primary survey and the Glasgow Coma Scale grade it; a severe injury is acted on for herniation and sent for a STAT CT, which tells epidural, acute subdural, contusion, intracerebral hemorrhage and diffuse axonal injury or traumatic subarachnoid hemorrhage apart, each with its own surgical rule; the herniation box names every type, the epidural column carries skull fractures (basilar signs, missed on CT, meningitis risk); a concussion is a clinical diagnosis managed by removal, rest and a graded return, and its column ends with what can follow (second impact, post-concussion syndrome, CTE) and prevention",
+ "width": 1820,
+ "title": "A head injury is a trauma patient first: the primary survey and the Glasgow Coma Scale grade it; a severe injury is acted on for herniation and sent for a STAT CT, which tells epidural, acute subdural, contusion, intracerebral hemorrhage and diffuse axonal injury or traumatic subarachnoid hemorrhage apart, each with its own surgical rule; the herniation box names every type, skull fractures have their own column (basilar signs, missed on CT, meningitis risk), penetrating injury (knife, missile, gunshot) is the other focal injury; a concussion is a clinical diagnosis managed by removal, rest and a graded return, and its column ends with what can follow (second impact, post-concussion syndrome, CTE) and prevention",
  "kinds": {
+  "fx_h": [
+   "#46607a",
+   "#46607a",
+   "#ffffff",
+   "#ffffff"
+  ],
+  "fx_t": [
+   "#e2e8ee",
+   "#46607a",
+   "#46607a",
+   "#18212e"
+  ],
+  "fx_w": [
+   "#ffffff",
+   "#46607a",
+   "#46607a",
+   "#18212e"
+  ],
   "edh_h": [
    "#1f6f8b",
    "#1f6f8b",
@@ -75,6 +93,24 @@
    "#1f5f9e",
    "#18212e"
   ],
+  "pen_h": [
+   "#8a5a2b",
+   "#8a5a2b",
+   "#ffffff",
+   "#ffffff"
+  ],
+  "pen_t": [
+   "#f3e6d8",
+   "#8a5a2b",
+   "#8a5a2b",
+   "#18212e"
+  ],
+  "pen_w": [
+   "#ffffff",
+   "#8a5a2b",
+   "#8a5a2b",
+   "#18212e"
+  ],
   "dai_h": [
    "#a3336b",
    "#a3336b",
@@ -117,47 +153,63 @@
    "x": 40,
    "y": 614,
    "w": 216,
-   "h": 1334,
-   "fill": "#eef7fa",
-   "stroke": "#1f6f8b"
+   "h": 1168,
+   "fill": "#f2f5f8",
+   "stroke": "#46607a"
   },
   {
    "x": 258,
    "y": 614,
    "w": 216,
-   "h": 1334,
-   "fill": "#f5f1fb",
-   "stroke": "#6a4aa8"
+   "h": 1168,
+   "fill": "#eef7fa",
+   "stroke": "#1f6f8b"
   },
   {
    "x": 476,
    "y": 614,
    "w": 216,
-   "h": 1334,
-   "fill": "#fdf4ea",
-   "stroke": "#b5600f"
+   "h": 1168,
+   "fill": "#f5f1fb",
+   "stroke": "#6a4aa8"
   },
   {
    "x": 694,
    "y": 614,
    "w": 216,
-   "h": 1334,
-   "fill": "#eff5fc",
-   "stroke": "#1f5f9e"
+   "h": 1168,
+   "fill": "#fdf4ea",
+   "stroke": "#b5600f"
   },
   {
    "x": 912,
    "y": 614,
    "w": 216,
-   "h": 1334,
+   "h": 1168,
+   "fill": "#eff5fc",
+   "stroke": "#1f5f9e"
+  },
+  {
+   "x": 1130,
+   "y": 614,
+   "w": 216,
+   "h": 204,
+   "fill": "#faf4ee",
+   "stroke": "#8a5a2b"
+  },
+  {
+   "x": 1348,
+   "y": 614,
+   "w": 216,
+   "h": 1168,
    "fill": "#fcf0f6",
    "stroke": "#a3336b"
   },
   {
-   "x": 1158,
+   "x": 1594,
    "y": 614,
    "w": 216,
-   "h": 1948,
+   "h": 1782,
    "fill": "#f4f7ee",
    "stroke": "#4f6d1f"
   }
@@ -171,25 +223,25 @@
   },
   {
    "x": 23,
-   "y": 812,
-   "h": 434,
+   "y": 850,
+   "h": 242,
    "text": "PRESENTS AS"
   },
   {
    "x": 23,
-   "y": 1286,
-   "h": 162,
+   "y": 1132,
+   "h": 150,
    "text": "CT"
   },
   {
    "x": 23,
-   "y": 1488,
+   "y": 1322,
    "h": 452,
    "text": "TREATMENT"
   },
   {
    "x": 23,
-   "y": 1980,
+   "y": 1814,
    "h": 574,
    "text": "WHAT CAN FOLLOW"
   }
@@ -197,7 +249,7 @@
  "nodes": [
   {
    "id": "root",
-   "x": 327,
+   "x": 545,
    "y": 10,
    "w": 760,
    "kind": "dark",
@@ -213,7 +265,7 @@
    "id": "g_sev",
    "x": 45,
    "y": 210,
-   "w": 1078,
+   "w": 1514,
    "h": 60,
    "kind": "plain",
    "title": "SEVERE traumatic brain injury",
@@ -223,7 +275,7 @@
   },
   {
    "id": "g_mild",
-   "x": 1163,
+   "x": 1599,
    "y": 210,
    "w": 206,
    "h": 60,
@@ -237,7 +289,7 @@
    "id": "p_sev",
    "x": 45,
    "y": 310,
-   "w": 1078,
+   "w": 1514,
    "h": 132,
    "kind": "info",
    "title": "Herniating? Which way?",
@@ -250,7 +302,7 @@
   },
   {
    "id": "p_mild",
-   "x": 1163,
+   "x": 1599,
    "y": 310,
    "w": 206,
    "h": 132,
@@ -266,7 +318,7 @@
    "id": "t_act",
    "x": 45,
    "y": 482,
-   "w": 1078,
+   "w": 1514,
    "h": 60,
    "kind": "plain",
    "title": "Act, then a STAT CT",
@@ -275,11 +327,24 @@
    ]
   },
   {
-   "id": "edh_head_0_0",
+   "id": "fx_head_0_0",
    "x": 45,
    "y": 622,
    "w": 206,
-   "h": 150,
+   "h": 188,
+   "kind": "fx_h",
+   "title": "Skull fracture",
+   "lines": [
+    "linear · depressed · BASILAR",
+    "open or closed"
+   ]
+  },
+  {
+   "id": "edh_head_0_0",
+   "x": 263,
+   "y": 622,
+   "w": 206,
+   "h": 188,
    "kind": "edh_h",
    "title": "Epidural hematoma",
    "lines": [
@@ -289,10 +354,10 @@
   },
   {
    "id": "sdh_head_0_0",
-   "x": 263,
+   "x": 481,
    "y": 622,
    "w": 206,
-   "h": 150,
+   "h": 188,
    "kind": "sdh_h",
    "title": "Acute subdural hematoma",
    "lines": [
@@ -302,10 +367,10 @@
   },
   {
    "id": "cont_head_0_0",
-   "x": 481,
+   "x": 699,
    "y": 622,
    "w": 206,
-   "h": 150,
+   "h": 188,
    "kind": "cont_h",
    "title": "Cerebral contusion",
    "lines": [
@@ -315,10 +380,10 @@
   },
   {
    "id": "ich_head_0_0",
-   "x": 699,
+   "x": 917,
    "y": 622,
    "w": 206,
-   "h": 150,
+   "h": 188,
    "kind": "ich_h",
    "title": "Intracerebral hemorrhage",
    "lines": [
@@ -327,11 +392,24 @@
    ]
   },
   {
-   "id": "dai_head_0_0",
-   "x": 917,
+   "id": "pen_head_0_0",
+   "x": 1135,
    "y": 622,
    "w": 206,
-   "h": 150,
+   "h": 188,
+   "kind": "pen_h",
+   "title": "Penetrating injury",
+   "lines": [
+    "knife · missile · gunshot",
+    "a FOCAL injury"
+   ]
+  },
+  {
+   "id": "dai_head_0_0",
+   "x": 1353,
+   "y": 622,
+   "w": 206,
+   "h": 188,
    "kind": "dai_h",
    "title": "Diffuse axonal injury · traumatic SAH",
    "lines": [
@@ -341,22 +419,50 @@
   },
   {
    "id": "conc_head_0_0",
-   "x": 1163,
+   "x": 1599,
    "y": 622,
    "w": 206,
-   "h": 150,
+   "h": 188,
    "kind": "conc_h",
-   "title": "Concussion",
+   "title": "Concussion · shock wave",
    "lines": [
+    "blast (RPG, IED) or sports",
     "rotational acceleration · NO impact needed",
     "81-92% no LOC · helmets don't prevent it",
     "a chest blow can whiplash the brain"
    ]
   },
   {
-   "id": "edh_clue_0_0",
+   "id": "fx_clue_0_0",
    "x": 45,
-   "y": 812,
+   "y": 850,
+   "w": 206,
+   "h": 73,
+   "kind": "fx_t",
+   "title": "CONTACT injury",
+   "lines": [
+    "• often an epidural beneath it"
+   ]
+  },
+  {
+   "id": "fx_clue_1_0",
+   "x": 45,
+   "y": 945,
+   "w": 206,
+   "h": 147,
+   "kind": "fx_t",
+   "title": "BASILAR: base of the skull",
+   "lines": [
+    "• RACCOON eyes",
+    "• BATTLE sign",
+    "• CSF from the ear or nose",
+    "• hemotympanum"
+   ]
+  },
+  {
+   "id": "edh_clue_0_0",
+   "x": 263,
+   "y": 850,
    "w": 206,
    "h": 242,
    "kind": "edh_t",
@@ -369,25 +475,11 @@
    ]
   },
   {
-   "id": "edh_clue_1_0",
-   "x": 45,
-   "y": 1076,
-   "w": 206,
-   "h": 170,
-   "kind": "edh_w",
-   "title": "Skull fractures: CONTACT injury",
-   "lines": [
-    "• linear · depressed · open or closed",
-    "• BASILAR: raccoon eyes · Battle sign",
-    "• BASILAR: CSF from ear or nose · hemotympanum"
-   ]
-  },
-  {
    "id": "sdh_clue_0_0",
-   "x": 263,
-   "y": 812,
+   "x": 481,
+   "y": 850,
    "w": 206,
-   "h": 434,
+   "h": 242,
    "kind": "sdh_t",
    "title": "Acceleration-deceleration",
    "lines": [
@@ -399,10 +491,10 @@
   },
   {
    "id": "cont_clue_0_0",
-   "x": 481,
-   "y": 812,
+   "x": 699,
+   "y": 850,
    "w": 206,
-   "h": 434,
+   "h": 242,
    "kind": "cont_t",
    "title": "Depends on size and site",
    "lines": [
@@ -414,10 +506,10 @@
   },
   {
    "id": "ich_clue_0_0",
-   "x": 699,
-   "y": 812,
+   "x": 917,
+   "y": 850,
    "w": 206,
-   "h": 434,
+   "h": 242,
    "kind": "ich_t",
    "title": "A confluent bleed in the brain",
    "lines": [
@@ -428,10 +520,10 @@
   },
   {
    "id": "dai_clue_0_0",
-   "x": 917,
-   "y": 812,
+   "x": 1353,
+   "y": 850,
    "w": 206,
-   "h": 434,
+   "h": 242,
    "kind": "dai_t",
    "title": "LOC at the scene → PERSISTENT coma",
    "lines": [
@@ -443,10 +535,10 @@
   },
   {
    "id": "conc_clue_0_0",
-   "x": 1163,
-   "y": 812,
+   "x": 1599,
+   "y": 850,
    "w": 206,
-   "h": 434,
+   "h": 242,
    "kind": "conc_t",
    "title": "No focal deficit",
    "lines": [
@@ -458,11 +550,21 @@
    ]
   },
   {
-   "id": "edh_inv_0_0",
+   "id": "fx_inv_0_0",
    "x": 45,
-   "y": 1286,
+   "y": 1132,
    "w": 206,
-   "h": 60,
+   "h": 150,
+   "kind": "bad",
+   "title": "Basilar: may be MISSED on CT",
+   "lines": []
+  },
+  {
+   "id": "edh_inv_0_0",
+   "x": 263,
+   "y": 1132,
+   "w": 206,
+   "h": 150,
    "kind": "edh_w",
    "title": "LENS-shaped",
    "lines": [
@@ -470,23 +572,11 @@
    ]
   },
   {
-   "id": "edh_inv_1_0",
-   "x": 45,
-   "y": 1368,
-   "w": 206,
-   "h": 80,
-   "kind": "bad",
-   "title": "Basilar fracture: may be MISSED on CT",
-   "lines": [
-    "risk of MENINGITIS"
-   ]
-  },
-  {
    "id": "sdh_inv_0_0",
-   "x": 263,
-   "y": 1286,
+   "x": 481,
+   "y": 1132,
    "w": 206,
-   "h": 162,
+   "h": 150,
    "kind": "sdh_w",
    "title": "CRESCENT-shaped",
    "lines": [
@@ -495,10 +585,10 @@
   },
   {
    "id": "cont_inv_0_0",
-   "x": 481,
-   "y": 1286,
+   "x": 699,
+   "y": 1132,
    "w": 206,
-   "h": 162,
+   "h": 150,
    "kind": "cont_w",
    "title": "MIXED high + low density",
    "lines": [
@@ -507,10 +597,10 @@
   },
   {
    "id": "ich_inv_0_0",
-   "x": 699,
-   "y": 1286,
+   "x": 917,
+   "y": 1132,
    "w": 206,
-   "h": 162,
+   "h": 150,
    "kind": "ich_w",
    "title": "HOMOGENEOUS, well-defined",
    "lines": [
@@ -519,10 +609,10 @@
   },
   {
    "id": "dai_inv_0_0",
-   "x": 917,
-   "y": 1286,
+   "x": 1353,
+   "y": 1132,
    "w": 206,
-   "h": 162,
+   "h": 150,
    "kind": "dai_w",
    "title": "Axonal: petechiae",
    "lines": [
@@ -536,10 +626,10 @@
   },
   {
    "id": "conc_inv_0_0",
-   "x": 1163,
-   "y": 1286,
+   "x": 1599,
+   "y": 1132,
    "w": 206,
-   "h": 162,
+   "h": 150,
    "kind": "conc_w",
    "title": "CLINICAL diagnosis",
    "lines": [
@@ -547,9 +637,21 @@
    ]
   },
   {
-   "id": "edh_tx_0_0",
+   "id": "fx_tx_0_0",
    "x": 45,
-   "y": 1488,
+   "y": 1322,
+   "w": 206,
+   "h": 452,
+   "kind": "bad",
+   "title": "Basilar: watch for MENINGITIS",
+   "lines": [
+    "• CSF leak = a way in"
+   ]
+  },
+  {
+   "id": "edh_tx_0_0",
+   "x": 263,
+   "y": 1322,
    "w": 206,
    "h": 233,
    "kind": "bad",
@@ -563,8 +665,8 @@
   },
   {
    "id": "edh_tx_1_0",
-   "x": 45,
-   "y": 1743,
+   "x": 263,
+   "y": 1577,
    "w": 206,
    "h": 197,
    "kind": "warn",
@@ -575,8 +677,8 @@
   },
   {
    "id": "sdh_tx_0_0",
-   "x": 263,
-   "y": 1488,
+   "x": 481,
+   "y": 1322,
    "w": 206,
    "h": 251,
    "kind": "bad",
@@ -590,8 +692,8 @@
   },
   {
    "id": "sdh_tx_1_0",
-   "x": 263,
-   "y": 1761,
+   "x": 481,
+   "y": 1595,
    "w": 206,
    "h": 179,
    "kind": "warn",
@@ -602,8 +704,8 @@
   },
   {
    "id": "cont_tx_0_0",
-   "x": 481,
-   "y": 1488,
+   "x": 699,
+   "y": 1322,
    "w": 206,
    "h": 452,
    "kind": "warn",
@@ -615,8 +717,8 @@
   },
   {
    "id": "ich_tx_0_0",
-   "x": 699,
-   "y": 1488,
+   "x": 917,
+   "y": 1322,
    "w": 206,
    "h": 452,
    "kind": "bad",
@@ -628,8 +730,8 @@
   },
   {
    "id": "dai_tx_0_0",
-   "x": 917,
-   "y": 1488,
+   "x": 1353,
+   "y": 1322,
    "w": 206,
    "h": 452,
    "kind": "warn",
@@ -638,8 +740,8 @@
   },
   {
    "id": "conc_tx_0_0",
-   "x": 1163,
-   "y": 1488,
+   "x": 1599,
+   "y": 1322,
    "w": 206,
    "h": 224,
    "kind": "ok",
@@ -653,8 +755,8 @@
   },
   {
    "id": "conc_tx_1_0",
-   "x": 1163,
-   "y": 1734,
+   "x": 1599,
+   "y": 1568,
    "w": 206,
    "h": 206,
    "kind": "ok",
@@ -669,8 +771,8 @@
   },
   {
    "id": "conc_later_0_0",
-   "x": 1163,
-   "y": 1980,
+   "x": 1599,
+   "y": 1814,
    "w": 206,
    "h": 80,
    "kind": "bad",
@@ -681,8 +783,8 @@
   },
   {
    "id": "conc_later_1_0",
-   "x": 1163,
-   "y": 2082,
+   "x": 1599,
+   "y": 1916,
    "w": 206,
    "h": 116,
    "kind": "bad",
@@ -694,8 +796,8 @@
   },
   {
    "id": "conc_later_2_0",
-   "x": 1163,
-   "y": 2220,
+   "x": 1599,
+   "y": 2054,
    "w": 206,
    "h": 78,
    "kind": "bad",
@@ -707,8 +809,8 @@
   },
   {
    "id": "conc_later_3_0",
-   "x": 1163,
-   "y": 2320,
+   "x": 1599,
+   "y": 2154,
    "w": 206,
    "h": 116,
    "kind": "bad",
@@ -720,8 +822,8 @@
   },
   {
    "id": "conc_later_4_0",
-   "x": 1163,
-   "y": 2458,
+   "x": 1599,
+   "y": 2292,
    "w": 206,
    "h": 96,
    "kind": "ok",
@@ -736,12 +838,12 @@
   {
    "from": "root",
    "to": "g_sev",
-   "path": "M707.0 160V185H584.0V210"
+   "path": "M925.0 160V185H802.0V210"
   },
   {
    "from": "root",
    "to": "g_mild",
-   "path": "M707.0 160V185H1266.0V210"
+   "path": "M925.0 160V185H1702.0V210"
   },
   {
    "from": "g_sev",
@@ -757,12 +859,8 @@
    "from_dx": 0
   },
   {
-   "from": "edh_clue_0_0",
-   "to": "edh_clue_1_0"
-  },
-  {
-   "from": "edh_inv_0_0",
-   "to": "edh_inv_1_0"
+   "from": "fx_clue_0_0",
+   "to": "fx_clue_1_0"
   },
   {
    "from": "edh_tx_0_0",
@@ -793,15 +891,32 @@
    "to": "conc_later_4_0"
   },
   {
+   "from": "fx_head_0_0",
+   "to": "fx_clue_0_0"
+  },
+  {
+   "from": "fx_clue_1_0",
+   "to": "fx_inv_0_0"
+  },
+  {
+   "from": "fx_inv_0_0",
+   "to": "fx_tx_0_0"
+  },
+  {
+   "from": "t_act",
+   "to": "fx_head_0_0",
+   "from_dx": -654
+  },
+  {
    "from": "edh_head_0_0",
    "to": "edh_clue_0_0"
   },
   {
-   "from": "edh_clue_1_0",
+   "from": "edh_clue_0_0",
    "to": "edh_inv_0_0"
   },
   {
-   "from": "edh_inv_1_0",
+   "from": "edh_inv_0_0",
    "to": "edh_tx_0_0"
   },
   {
@@ -861,6 +976,11 @@
    "from_dx": 218
   },
   {
+   "from": "t_act",
+   "to": "pen_head_0_0",
+   "from_dx": 436
+  },
+  {
    "from": "dai_head_0_0",
    "to": "dai_clue_0_0"
   },
@@ -875,7 +995,7 @@
   {
    "from": "t_act",
    "to": "dai_head_0_0",
-   "from_dx": 436
+   "from_dx": 654
   },
   {
    "from": "conc_head_0_0",
