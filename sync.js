@@ -26,7 +26,11 @@
    Firebase is loaded from Google only once someone opens the sign-in panel or
    has signed in before on this browser, and only when tools/portal.py sets
    FIREBASE_CONFIG; with that empty no page loads this file at all. Every path
-   here is wrapped so a network or SDK failure leaves the page as it was. */
+   here is wrapped so a network or SDK failure leaves the page as it was.
+
+   The same panel also signs in a Western account (@uwo.ca email and password,
+   verified by one email), and a verified @uwo.ca account is what quiz.js needs
+   to load the gated question sets; see PORTAL_SYNC.gated at the end. */
 
 (function () {
   "use strict";
@@ -209,6 +213,11 @@
     });
   }
 
+  function who(u) {
+    return u ? { uid: u.uid, name: u.displayName || "", email: u.email || "",
+                 photo: u.photoURL || "", verified: !!u.emailVerified } : null;
+  }
+
   function firebaseBackend() {
     var ready = null, auth = null, db = null;
 
@@ -232,8 +241,45 @@
         return ready;
       },
       onUser: function (cb) {
-        auth.onAuthStateChanged(function (u) {
-          cb(u ? { uid: u.uid, name: u.displayName || "", email: u.email || "", photo: u.photoURL || "" } : null);
+        auth.onAuthStateChanged(function (u) { cb(who(u)); });
+      },
+      /* the Western account: an @uwo.ca address and a password, verified by
+         one email. (Firebase's passwordless links would be nicer, but the free
+         plan sends five of those a day for the whole site.) */
+      signUp: function (email, password, back) {
+        return auth.createUserWithEmailAndPassword(email, password).then(function (c) {
+          return c.user.sendEmailVerification({ url: back }).then(function () { return who(c.user); });
+        });
+      },
+      signInPassword: function (email, password) {
+        return auth.signInWithEmailAndPassword(email, password).then(function (c) { return who(c.user); });
+      },
+      resendVerify: function (back) {
+        return auth.currentUser ? auth.currentUser.sendEmailVerification({ url: back }) : Promise.resolve();
+      },
+      resetPassword: function (email, back) {
+        return auth.sendPasswordResetEmail(email, { url: back });
+      },
+      /* a verification clicked in another tab only reaches this one, and the
+         token Firestore's rules read, once both are refreshed */
+      refresh: function () {
+        var u = auth.currentUser;
+        if (!u) return Promise.resolve(null);
+        return u.reload().then(function () { return u.getIdToken(true); })
+          .then(function () { return who(auth.currentUser); });
+      },
+      /* gated/<block>/parts/<n>, each holding a slice of the block's array
+         as JSON text, since one block can outgrow a 1 MiB document */
+      readGated: function (slug) {
+        return db.collection("gated").doc(slug).collection("parts").get().then(function (snap) {
+          var rows = [];
+          snap.docs.map(function (d) { return d.data(); })
+            .sort(function (a, b) { return num(a.n) - num(b.n); })
+            .forEach(function (p) {
+              try { var v = JSON.parse(p.d); if (Array.isArray(v)) rows = rows.concat(v); }
+              catch (e) { /* a broken slice drops only itself */ }
+            });
+          return rows;
         });
       },
       /* must run inside the click that asked for it, or the browser blocks
@@ -388,6 +434,29 @@
 
   var btn = null, pop = null, loading = null, inited = false;
 
+  /* The Western account. Signed in with a verified @uwo.ca address (by
+     password, or a Google account on that address), a reader can also read
+     the gated question sets, which Firestore's rules keep from everyone else;
+     see tools/firebase/firestore.rules. */
+  var uwoMode = "in";                  // in | up | reset: which form the panel shows
+  var uwoMsg = "", uwoOk = false, uwoBusy = false;
+  var resolveKnown, knownDone = false;
+  /* settles once the first sign-in state is known (or Firebase failed to
+     load), which is what the gated loader waits for */
+  var known = new Promise(function (r) { resolveKnown = r; });
+
+  function western(u) { return !!u && /@uwo\.ca$/i.test(u.email || ""); }
+  function unlocked(u) { return western(u) && !!u.verified; }
+  function here() { return window.location.href.split("#")[0]; }
+
+  /* the gated sets are already on the page, or the page is showing their
+     sign-in prompt: either way a change of account changes what it should
+     show, and a reload is the one way to rebuild the stream cleanly */
+  function gateChanged(was, now) {
+    if (!was && now && window.PORTAL_GATE_LOCKED) window.location.reload();
+    else if (was && !now && window.PORTAL_GATE_SHOWN) window.location.reload();
+  }
+
   var CLOUD = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
     '<path d="M7 18a5 5 0 0 1-.9-9.9A6 6 0 0 1 17.6 9 4.5 4.5 0 0 1 17.5 18z"/></svg>';
   var GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" class="g">' +
@@ -437,7 +506,8 @@
         'Everything also stays saved on this one, signed in or not.</p>' +
         '<button type="button" class="sync-google" data-act="in"' + (loading ? " disabled" : "") + '>' + GOOGLE +
         '<span>' + (loading ? "Loading…" : "Continue with Google") + '</span></button>' +
-        (lastError ? '<p class="sync-err" role="alert">' + esc(lastError) + '</p>' : "");
+        (lastError ? '<p class="sync-err" role="alert">' + esc(lastError) + '</p>' : "") +
+        uwoForm();
     } else {
       var status = !PREFIX ? "Your progress syncs when you open a course's questions."
         : state === "busy" ? "Syncing…"
@@ -446,12 +516,101 @@
       html = '<p class="sync-h">' + esc(user.name || "Signed in") + '</p>' +
         (user.email ? '<p class="sync-email">' + esc(user.email) + '</p>' : "") +
         '<p class="sync-status' + (state === "error" ? " sync-err" : "") + '" role="status">' + esc(status) + '</p>' +
+        access() +
         '<div class="sync-row">' +
         (PREFIX ? '<button type="button" data-act="now"' + (state === "busy" ? " disabled" : "") + '>Sync now</button>' : "") +
         '<button type="button" data-act="out">Sign out</button></div>' +
         '<button type="button" class="sync-wipe" data-act="wipe">Delete my saved copy from the cloud</button>';
     }
+    /* the panel repaints whole whenever the sync state moves, which would
+       otherwise wipe what someone is halfway through typing */
+    var kept = {}, focused = document.activeElement && pop.contains(document.activeElement)
+      ? document.activeElement.id : null;
+    [].forEach.call(pop.querySelectorAll("input"), function (i) { if (i.id) kept[i.id] = i.value; });
     pop.innerHTML = html;
+    Object.keys(kept).forEach(function (id) {
+      var i = document.getElementById(id);
+      if (i) i.value = kept[id];
+    });
+    if (focused && document.getElementById(focused)) document.getElementById(focused).focus();
+  }
+
+  function msgHtml() {
+    if (!uwoMsg) return "";
+    return uwoOk ? '<p class="sync-ok" role="status">' + esc(uwoMsg) + '</p>'
+                 : '<p class="sync-err" role="alert">' + esc(uwoMsg) + '</p>';
+  }
+
+  function uwoForm() {
+    if (uwoMode === "reset") {
+      return '<div class="sync-uwo"><p class="sync-sub">Reset your password</p>' + msgHtml() +
+        '<button type="button" class="sync-link" data-act="uwo-in">Back to sign in</button></div>';
+    }
+    var up = uwoMode === "up";
+    return '<form class="sync-uwo" data-form="uwo" novalidate>' +
+      '<p class="sync-sub">Western students</p>' +
+      '<p>' + (up ? "Make an account with your @uwo.ca email. One email checks that the address is yours."
+                  : "Sign in with your @uwo.ca email to unlock the Course Modules questions.") + '</p>' +
+      '<label for="sync-uwo-email">Western email</label>' +
+      '<input id="sync-uwo-email" name="email" type="email" inputmode="email" autocomplete="username" placeholder="you@uwo.ca">' +
+      '<label for="sync-uwo-pw">Password' + (up ? " (8 characters or more)" : "") + '</label>' +
+      '<input id="sync-uwo-pw" name="password" type="password" autocomplete="' + (up ? "new-password" : "current-password") + '">' +
+      msgHtml() +
+      '<div class="sync-row"><button type="submit"' + (uwoBusy || loading ? " disabled" : "") + '>' +
+      (uwoBusy ? "Working…" : up ? "Create account" : "Sign in") + '</button></div>' +
+      (up ? '<button type="button" class="sync-link" data-act="uwo-in">I already have an account</button>'
+          : '<button type="button" class="sync-link" data-act="uwo-up">Create an account</button>' +
+            ' &middot; <button type="button" class="sync-link" data-act="forgot">Forgot password?</button>') +
+      '</form>';
+  }
+
+  /* what the signed-in panel says about the gated sets */
+  function access() {
+    if (unlocked(user)) return '<p class="sync-ok">Course Modules questions are unlocked.</p>';
+    if (western(user)) {
+      return '<p>Open the verification email sent to your Western inbox and click its link, ' +
+        'then come back here. Check junk mail if it is not there.</p>' + msgHtml() +
+        '<div class="sync-row"><button type="button" data-act="verified"' + (uwoBusy ? " disabled" : "") + '>I’ve verified it</button>' +
+        '<button type="button" data-act="resend"' + (uwoBusy ? " disabled" : "") + '>Send it again</button></div>';
+    }
+    return '<p class="sync-status">Course Modules questions need a Western account. ' +
+      'Sign out, then sign in with your @uwo.ca email to see them.</p>';
+  }
+
+  var AUTH_ERR = {
+    "auth/email-already-in-use": "That email already has an account. Sign in instead.",
+    "auth/invalid-credential": "That email and password don’t match.",
+    "auth/wrong-password": "That email and password don’t match.",
+    "auth/user-not-found": "That email and password don’t match.",
+    "auth/invalid-email": "That doesn’t look like an email address.",
+    "auth/weak-password": "Use 8 characters or more.",
+    "auth/too-many-requests": "Too many tries. Wait a few minutes and try again.",
+    "auth/operation-not-allowed": "Western sign-in isn’t switched on yet.",
+    "auth/network-request-failed": "Couldn’t reach the server. Check your connection."
+  };
+  function authErr(e) {
+    return AUTH_ERR[e && e.code] || "That didn’t work. Please try again.";
+  }
+  function say(msg, ok) { uwoMsg = msg; uwoOk = !!ok; uwoBusy = false; paint(); }
+
+  function submitUwo(form) {
+    if (uwoBusy) return;
+    if (!inited) { prepare(); say("Still loading. Try again in a moment."); return; }
+    var email = (form.email.value || "").trim().toLowerCase();
+    var pw = form.password.value || "";
+    if (!/^[^@\s]+@uwo\.ca$/.test(email)) { say("Use your Western address, ending in @uwo.ca."); return; }
+    if (uwoMode === "up" && pw.length < 8) { say("Use 8 characters or more."); return; }
+    if (!pw) { say("Type your password."); return; }
+    uwoBusy = true; uwoMsg = ""; paintPop();
+    var go = uwoMode === "up" ? backend.signUp(email, pw, here()) : backend.signInPassword(email, pw);
+    go.then(function (u) {
+      uwoMode = "in";
+      if (u) { var was = unlocked(user); user = u; setFlag(ON_KEY, "1"); gateChanged(was, unlocked(u)); }
+      say("", true);
+    }, function (e) {
+      if (e && e.code === "auth/email-already-in-use") uwoMode = "in";
+      say(authErr(e));
+    });
   }
 
   function prepare() {
@@ -459,13 +618,17 @@
     loading = backend.init().then(function () {
       inited = true;
       backend.onUser(function (u) {
+        var was = unlocked(user);
         user = u;
         setFlag(ON_KEY, u ? "1" : null);
         if (u) sync();
         paint();
+        if (!knownDone) { knownDone = true; resolveKnown(); }
+        else gateChanged(was, unlocked(u));
       });
     }, function () {
       lastError = "Sign-in couldn't load. Check your connection and try again.";
+      if (!knownDone) { knownDone = true; resolveKnown(); }
     }).then(function () { loading = null; paint(); });
     paint();
   }
@@ -504,11 +667,48 @@
           : "Sign-in didn't finish. Please try again.";
         paint();
       });
+    } else if (what === "uwo-in" || what === "uwo-up") {
+      uwoMode = what === "uwo-up" ? "up" : "in";
+      uwoMsg = "";
+      paintPop();
+      var first = document.getElementById("sync-uwo-email");
+      if (first) first.focus();
+    } else if (what === "forgot") {
+      var box = document.getElementById("sync-uwo-email");
+      var email = box ? (box.value || "").trim().toLowerCase() : "";
+      if (!/^[^@\s]+@uwo\.ca$/.test(email)) { say("Type your @uwo.ca email above first."); return; }
+      if (!inited) { prepare(); say("Still loading. Try again in a moment."); return; }
+      uwoBusy = true; paintPop();
+      backend.resetPassword(email, here()).then(function () {
+        uwoMode = "reset";
+        say("If " + email + " has an account, a reset link is on its way. Check junk mail too.", true);
+      }, function (e) {
+        /* an unknown address gets the same answer, so the form cannot be used
+           to find out who has an account */
+        if (e && e.code === "auth/user-not-found") {
+          uwoMode = "reset";
+          say("If " + email + " has an account, a reset link is on its way. Check junk mail too.", true);
+        } else say(authErr(e));
+      });
+    } else if (what === "resend") {
+      uwoBusy = true; paintPop();
+      backend.resendVerify(here()).then(function () { say("Sent again.", true); },
+                                        function (e) { say(authErr(e)); });
+    } else if (what === "verified") {
+      uwoBusy = true; paintPop();
+      var was = unlocked(user);
+      backend.refresh().then(function (u) {
+        if (u) user = u;
+        if (unlocked(user)) { say("", true); gateChanged(was, true); }
+        else say("Not verified yet. Click the link in the email, then try again.");
+      }, function (e) { say(authErr(e)); });
     } else if (what === "now") {
       sync();
     } else if (what === "out") {
+      var wasOpen = unlocked(user);
       backend.signOut().then(function () {
         user = null; state = "off"; lastSync = 0; setFlag(ON_KEY, null); paint();
+        gateChanged(wasOpen, false);
       });
     } else if (what === "wipe") {
       if (!window.confirm("Delete the copy of your progress saved to your account? " +
@@ -553,6 +753,10 @@
       var t = e.target.closest ? e.target.closest("[data-act]") : null;
       if (t && !t.disabled) act(t.getAttribute("data-act"));
     });
+    pop.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (e.target.getAttribute("data-form") === "uwo") submitUwo(e.target);
+    });
     document.addEventListener("click", function (e) {
       if (!pop.hidden && e.target.isConnected !== false && !wrap.contains(e.target)) close();
     });
@@ -578,6 +782,42 @@
   window.PORTAL_SYNC = {
     /* quiz.js calls this after every save; the write goes out a little later */
     touch: function () { if (user) schedule(); },
+    /* quiz.js asks for the gated sets of these blocks: {slug: rows} for a
+       verified Western account, null for anyone else. A reader who has never
+       signed in on this browser gets null at once, with nothing loaded. */
+    gated: function (slugs) {
+      if (getFlag(ON_KEY) !== "1" && !user) return Promise.resolve(null);
+      prepare();
+      return known.then(function () {
+        if (western(user) && !user.verified) {
+          return backend.refresh().then(function (u) { if (u) user = u; paint(); },
+                                        function () { /* stays locked */ });
+        }
+      }).then(function () {
+        if (!unlocked(user)) return null;
+        return Promise.all(slugs.map(function (s) {
+          return backend.readGated(s).catch(function (e) {
+            if (window.console) console.warn("gated " + s + ":", e);
+            return [];
+          });
+        })).then(function (lists) {
+          var out = {};
+          slugs.forEach(function (s, i) { out[s] = lists[i]; });
+          return out;
+        });
+      });
+    },
+    /* the locked set's button: the panel, on the Western form */
+    openWestern: function () {
+      if (!btn) return false;
+      uwoMode = "in"; uwoMsg = "";
+      if (pop.hidden) open(); else paintPop();
+      btn.scrollIntoView && btn.scrollIntoView({ block: "nearest" });
+      place();
+      var first = document.getElementById("sync-uwo-email");
+      if (first) first.focus();
+      return true;
+    },
     /* for the test script */
     _merge: merge, _canon: canon, _sync: function () { return sync(); }
   };

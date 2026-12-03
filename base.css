@@ -246,9 +246,20 @@ a{
 }
 .sync-pop .sync-google svg{width:18px;height:18px;}
 .sync-pop .sync-row{display:flex;gap:8px;margin-bottom:10px;}
-.sync-pop .sync-wipe{
+.sync-pop .sync-wipe,.sync-pop .sync-link{
     padding:0;border:0;background:none;color:var(--muted);font-size:.74rem;text-decoration:underline;
 }
+/* the Western (@uwo.ca) account, which is what unlocks the Course Modules set */
+.sync-pop .sync-uwo{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);}
+.sync-pop .sync-sub{font-weight:600;margin-bottom:4px;}
+.sync-pop .sync-uwo label{display:block;margin:0 0 3px;font-size:.74rem;color:var(--muted);}
+.sync-pop .sync-uwo input{
+    display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:7px 10px;
+    font:inherit;color:var(--text);background:var(--card-bg);
+    border:1px solid var(--border);border-radius:8px;
+}
+.sync-pop .sync-uwo input:focus{outline:2px solid var(--western-purple);outline-offset:1px;}
+.sync-pop .sync-ok{color:#2e7d4f;}
 
 /* on the hub, top right of the hero beside the visitor counter; on a block
    page, the right end of the block nav */

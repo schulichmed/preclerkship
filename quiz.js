@@ -54,6 +54,9 @@
   var QUESTIONS = [];
   var QMAP = Object.create(null);
   var progress = Object.create(null);
+  /* true once sync.js has handed over the gated sets for a verified Western
+     account (see boot); until then a gated set shows its sign-in prompt */
+  var GATE_OPEN = false;
   /* Every facet holds a LIST of picked keys, and an empty list means "all" -
      not a key called "all". Week 1 and week 2 is a question people actually
      ask, and a single-valued filter cannot answer it. Empty-means-all is what
@@ -3993,7 +3996,7 @@
 
   function buildStream() {
     var stream = byId("stream"), frag = document.createDocumentFragment();
-    var BLURB_SHOWN = Object.create(null);
+    var BLURB_SHOWN = Object.create(null), LOCK_SHOWN = Object.create(null);
     BLOCKS.forEach(function (b) {
       /* On the pooled page each block gets a group and the question sets nest
          inside it, so the stream still reads the way the term was taught -
@@ -4022,7 +4025,12 @@
            where that is worth a panel of its own. Five blocks times six sets
            would put sixteen of those panels on one page, so here the gap is
            collected into one line at the foot of the block instead. */
-        if (TERM && !mine.length) { gaps.push(f.name); return; }
+        var locked = f.gated && !GATE_OPEN;
+        if (locked) window.PORTAL_GATE_LOCKED = true;
+        if (TERM && !mine.length && !locked) { gaps.push(f.name); return; }
+        /* on the pooled page a locked set prompts once, under the first block */
+        if (TERM && locked && LOCK_SHOWN[f.key]) return;
+        if (locked) LOCK_SHOWN[f.key] = true;
 
         var sec = el("section", "family");
         sec.dataset.family = f.key;
@@ -4030,7 +4038,8 @@
 
         var head = el("div", "fam-head");
         head.appendChild(el("p", "fam-meta",
-          mine.length ? mine.length + " questions" : "nothing transcribed yet"));
+          locked ? "Western sign-in"
+                 : mine.length ? mine.length + " questions" : "nothing transcribed yet"));
         head.appendChild(el(hTag(2), null, f.name));
         /* f.blurb still describes each set in portal.py and is worth keeping
            there, but on the page it is a paragraph of preamble sitting between
@@ -4045,7 +4054,23 @@
         }
         sec.appendChild(head);
 
-        if (!mine.length) {
+        if (locked) {
+          var lock = el("div", "fam-empty fam-locked");
+          lock.appendChild(el("p", null, f.locked ||
+            "These are kept to Western students. Sign in with your @uwo.ca email to see them."));
+          var sync = window.PORTAL_SYNC;
+          if (sync && sync.openWestern) {
+            var ub = el("button", "fam-unlock", "Sign in with Western email");
+            ub.type = "button";
+            ub.addEventListener("click", function (e) {
+              /* the panel shuts on any click outside it, this one included */
+              e.stopPropagation();
+              sync.openWestern();
+            });
+            lock.appendChild(ub);
+          }
+          sec.appendChild(lock);
+        } else if (!mine.length) {
           sec.appendChild(el("p", "fam-empty", f.key === "offcurriculum"
             ? "Nothing in this block has been moved off the curriculum yet. A question lands here only when this year's lecture does not teach it, or teaches it differently."
             : "No " + f.name.toLowerCase() + " questions exist for this block yet. When they are written, they appear here."));
@@ -4180,6 +4205,20 @@
          anything having to sort it. Each question is stamped with the block
          it came from on the way in; that stamp is what the block filter
          reads and what tells save() which store to write. */
+      /* A set portal.py marks gated (the Course Modules questions) is not in
+         the public JSON at all. sync.js reads it from Firestore for a verified
+         Western account and resolves null for everyone else, who then see the
+         set's sign-in prompt. It runs alongside the public fetches and never
+         holds the page up for long: a slow or failed read leaves it locked. */
+      var gatedKeys = FAMILIES.filter(function (f) { return f.gated; })
+        .map(function (f) { return f.key; });
+      var gate = gatedKeys.length && window.PORTAL_SYNC && window.PORTAL_SYNC.gated;
+      var gatedP = !gate ? Promise.resolve(null) : Promise.race([
+        gate(BLOCKS.map(function (b) { return b.slug; }))
+          .catch(function () { return null; }),
+        new Promise(function (r) { setTimeout(function () { r(null); }, 12000); })
+      ]);
+
       Promise.all(BLOCKS.map(function (b) {
         return fetch("data/questions/" + b.slug + ".json" +
               /* build_pages.py stamps the file's content hash here. Without it this
@@ -4197,7 +4236,24 @@
           });
       }))
         .then(function (lists) {
-          return lists.reduce(function (all, rows) { return all.concat(rows); }, []);
+          return gatedP.then(function (extra) {
+            GATE_OPEN = !!extra;
+            var seen = Object.create(null);
+            lists.forEach(function (rows) { rows.forEach(function (q) { seen[q.qid] = 1; }); });
+            return lists.reduce(function (all, rows, i) {
+              var b = BLOCKS[i];
+              /* only the gated sets' own questions, and never one that would
+                 shadow a public qid */
+              var more = ((extra && extra[b.slug]) || []).filter(function (q) {
+                if (!q || !q.qid || seen[q.qid] || gatedKeys.indexOf(q.family) < 0) return false;
+                seen[q.qid] = 1;
+                q.block = b.slug;
+                return true;
+              });
+              if (more.length) window.PORTAL_GATE_SHOWN = true;
+              return all.concat(rows, more);
+            }, []);
+          });
         })
         .then(start)
         .catch(function () {

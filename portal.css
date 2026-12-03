@@ -1188,6 +1188,12 @@ mark.lo .wl{border-bottom-color:#9a7a00;}
     border:1px dashed var(--border);
     border-radius:8px;
 }
+.fam-empty.fam-locked{border-style:solid;}
+.fam-empty .fam-unlock{
+    display:inline-block;margin-top:12px;padding:7px 16px;
+    font:inherit;font-weight:600;cursor:pointer;
+    color:#fff;background:var(--western-purple);border:0;border-radius:999px;
+}
 
 .weekbar{margin:26px 0 14px;}
 

@@ -276,8 +276,13 @@ handled promptly.
 ## What the site sends
 
 - **Progress** stays in your browser's `localStorage` unless you turn on sync.
-- **Sync** is optional. Signing in with Google copies your progress and notes to a
-  Firebase database where only your own account can read them.
+- **Sync** is optional. Signing in with Google, or with a Western (@uwo.ca) email and
+  password, copies your progress and notes to a Firebase database where only your own
+  account can read them.
+- **Course Modules questions** (PoM 2) are not in this repo. They load from Firebase
+  only for a signed-in account with a verified @uwo.ca address, which is what the
+  Western email sign-in is for. The Firebase account keeps your email address and a
+  hashed password; delete it by emailing the address above.
 - **Analytics.** Pages load Cloudflare Web Analytics, which counts visits without
   cookies, and a small visitor counter that keeps a random device ID and no name or
   IP address.

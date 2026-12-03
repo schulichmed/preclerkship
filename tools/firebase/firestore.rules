@@ -1,12 +1,39 @@
-// The only Firestore rule the portal needs: a signed-in reader may read and
-// write their own progress under users/<their id>, and nothing else. sync.js
-// keeps one document per localStorage entry there. Deploy from this folder:
+// The portal's Firestore rules. Deploy from this folder:
 //   npx firebase-tools deploy --only firestore:rules --project public-medfriend
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
+
+    function signedIn() { return request.auth != null; }
+
+    // a verified address, which a password account only has once its owner
+    // clicks the verification email (Google accounts arrive verified)
+    function verified() {
+      return signedIn() && request.auth.token.email_verified == true;
+    }
+
+    // a Western student: a verified @uwo.ca address
+    function western() {
+      return verified() && request.auth.token.email.lower().matches('.+@uwo[.]ca');
+    }
+
+    // who may upload the gated sets (tools/firebase/upload.html). Add or swap
+    // an address here and redeploy.
+    function editor() {
+      return verified() && request.auth.token.email.lower() in ['schulichmedfriend@gmail.com'];
+    }
+
+    // each reader's own progress, one document per localStorage entry (sync.js)
     match /users/{uid}/{rest=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // the gated question sets (the Course Modules questions):
+    // gated/<block>/parts/<n>, read by Western students only, written only by
+    // an editor
+    match /gated/{block}/parts/{part} {
+      allow read: if western() || editor();
+      allow write: if editor();
     }
   }
 }
