@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gated sets upload</title>
+<!--
+  Uploads the gated question sets (the Course Modules questions) to Firestore,
+  where sync.js reads them for verified @uwo.ca accounts. The JSON never goes
+  into this repo: keep it outside any public folder and pick it here.
+
+  Run from the repo root, then open the page on localhost (an authorized
+  sign-in domain by default):
+    python -m http.server 8000
+    http://localhost:8000/tools/firebase/upload.html
+
+  Sign in with an editor account (the editor() list in firestore.rules), pick
+  one <block>.json per block (endo.json, repro.json, msk.json, neuro.json,
+  psych.json), each the same shape as data/questions/<block>.json with
+  "family": "module", and press Upload. A block's upload replaces everything
+  it had before.
+-->
+<style>
+  :root{color-scheme:light dark;--bg:#fff;--text:#1d1b22;--muted:#6b6676;--border:#dcd8e3;--accent:#4f2683;--bad:#b42318;--good:#2e7d4f;}
+  @media (prefers-color-scheme:dark){:root{--bg:#17151b;--text:#ece9f1;--muted:#a39dae;--border:#37323f;--accent:#b79be0;--bad:#f97066;--good:#6fcf97;}}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif;}
+  main{max-width:720px;margin:0 auto;padding:32px 16px;}
+  h1{font-size:1.4rem;margin:0 0 6px;}
+  p{margin:0 0 12px;color:var(--muted);}
+  button,input[type=file]{font:inherit;}
+  button{padding:7px 16px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+  button:disabled{opacity:.5;cursor:default;}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0;}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-variant-numeric:tabular-nums;}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);}
+  .bad{color:var(--bad);} .good{color:var(--good);}
+  #log{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;color:var(--muted);}
+</style>
+</head>
+<body>
+<main>
+  <h1>Gated question sets</h1>
+  <p>Uploads the Course Modules questions for Western sign-in. Each block replaces what it had.</p>
+  <div class="row">
+    <button id="in" type="button">Sign in with Google</button>
+    <span id="who"></span>
+  </div>
+  <div class="row">
+    <input id="files" type="file" accept=".json,application/json" multiple>
+    <button id="up" class="primary" type="button" disabled>Upload</button>
+    <button id="look" type="button" disabled>Show what is uploaded</button>
+  </div>
+  <table id="plan" hidden><thead><tr><th>Block</th><th>Questions</th><th>Parts</th><th>Check</th></tr></thead><tbody></tbody></table>
+  <div id="log"></div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* the same public web config tools/portal.py writes into every page */
+  firebase.initializeApp({
+    apiKey: "AIzaSyCW-gbfcaiOv1Dl-hDdDz7c-1m5ZWiWl5k",
+    authDomain: "public-medfriend.firebaseapp.com",
+    projectId: "public-medfriend",
+    storageBucket: "public-medfriend.firebasestorage.app",
+    messagingSenderId: "1083842121706",
+    appId: "1:1083842121706:web:c63c6c9132e37a3d876c93"
+  });
+  var auth = firebase.auth(), db = firebase.firestore();
+  var BLOCKS = ["endo", "repro", "msk", "neuro", "psych"];
+  var FAMILY = "module";
+  var PART_BYTES = 700000;            // a Firestore document holds 1 MiB
+  var $ = function (id) { return document.getElementById(id); };
+  var plan = [];
+
+  function log(s) { $("log").textContent += s + "\n"; }
+  function bytes(s) { return new TextEncoder().encode(s).length; }
+
+  /* the questions split into slices that each fit a document, whole
+     questions only, kept in order */
+  function slices(rows) {
+    var out = [], cur = [], size = 2;
+    rows.forEach(function (q) {
+      var b = bytes(JSON.stringify(q)) + 1;
+      if (cur.length && size + b > PART_BYTES) { out.push(cur); cur = []; size = 2; }
+      cur.push(q); size += b;
+    });
+    if (cur.length) out.push(cur);
+    return out;
+  }
+
+  function check(rows) {
+    if (!Array.isArray(rows)) return "not a JSON array";
+    var seen = {}, bad = [];
+    rows.forEach(function (q, i) {
+      if (!q || typeof q !== "object") { bad.push("#" + i + " is not an object"); return; }
+      if (!q.qid) bad.push("#" + i + " has no qid");
+      else if (seen[q.qid]) bad.push(q.qid + " appears twice");
+      else seen[q.qid] = 1;
+      if (q.family !== FAMILY) bad.push((q.qid || "#" + i) + ' is not "family": "' + FAMILY + '"');
+      if (!q.stem || !q.weekLabel || !q.lecture) bad.push((q.qid || "#" + i) + " lacks stem, weekLabel or lecture");
+      if (bytes(JSON.stringify(q)) > PART_BYTES) bad.push(q.qid + " alone is too big for one document");
+    });
+    return bad.length ? bad.slice(0, 5).join("; ") + (bad.length > 5 ? " (+" + (bad.length - 5) + " more)" : "") : "";
+  }
+
+  function paintPlan() {
+    var tb = $("plan").querySelector("tbody");
+    tb.innerHTML = "";
+    plan.forEach(function (p) {
+      var tr = document.createElement("tr");
+      [p.slug, p.rows ? p.rows.length : "", p.parts ? p.parts.length : "", p.err || "ok"].forEach(function (v, i) {
+        var td = document.createElement("td");
+        td.textContent = v;
+        if (i === 3) td.className = p.err ? "bad" : "good";
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    $("plan").hidden = !plan.length;
+    $("up").disabled = !auth.currentUser || !plan.length || plan.some(function (p) { return p.err; });
+  }
+
+  $("files").addEventListener("change", function () {
+    plan = [];
+    Promise.all([].map.call(this.files, function (f) {
+      var slug = f.name.replace(/\.json$/i, "").toLowerCase();
+      return f.text().then(function (t) {
+        var p = { slug: slug };
+        if (BLOCKS.indexOf(slug) < 0) { p.err = "name the file after its block: " + BLOCKS.join(", ") + ".json"; return p; }
+        try { p.rows = JSON.parse(t); } catch (e) { p.err = "not valid JSON"; return p; }
+        p.err = check(p.rows);
+        if (!p.err) p.parts = slices(p.rows);
+        return p;
+      });
+    })).then(function (ps) { plan = ps; paintPlan(); });
+  });
+
+  function partsOf(slug) { return db.collection("gated").doc(slug).collection("parts"); }
+
+  $("up").addEventListener("click", function () {
+    $("up").disabled = true;
+    plan.reduce(function (chain, p) {
+      return chain.then(function () {
+        return partsOf(p.slug).get().then(function (old) {
+          var batch = db.batch();
+          old.docs.forEach(function (d) { batch.delete(d.ref); });
+          p.parts.forEach(function (rows, n) {
+            batch.set(partsOf(p.slug).doc(String(n)), {
+              n: n, d: JSON.stringify(rows), count: rows.length,
+              at: firebase.firestore.FieldValue.serverTimestamp()
+            });
+          });
+          return batch.commit();
+        }).then(function () {
+          log(p.slug + ": " + p.rows.length + " questions in " + p.parts.length + " part(s) uploaded.");
+        }, function (e) {
+          log(p.slug + ": FAILED, " + (e.code || e.message) +
+              (e.code === "permission-denied" ? " (is this account in editor() in firestore.rules, and are the rules deployed?)" : ""));
+        });
+      });
+    }, Promise.resolve()).then(function () { $("up").disabled = false; });
+  });
+
+  $("look").addEventListener("click", function () {
+    BLOCKS.reduce(function (chain, slug) {
+      return chain.then(function () {
+        return partsOf(slug).get().then(function (s) {
+          var n = 0;
+          s.docs.forEach(function (d) { n += d.data().count || 0; });
+          log(slug + ": " + n + " questions in " + s.size + " part(s).");
+        }, function (e) { log(slug + ": " + (e.code || e.message)); });
+      });
+    }, Promise.resolve());
+  });
+
+  $("in").addEventListener("click", function () {
+    if (auth.currentUser) { auth.signOut(); return; }
+    auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) { log("sign-in: " + (e.code || e.message)); });
+  });
+
+  auth.onAuthStateChanged(function (u) {
+    $("who").textContent = u ? "Signed in as " + u.email : "";
+    $("in").textContent = u ? "Sign out" : "Sign in with Google";
+    $("look").disabled = !u;
+    paintPlan();
+  });
+})();
+</script>
+</body>
+</html>

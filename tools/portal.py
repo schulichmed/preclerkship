@@ -143,6 +143,17 @@ COURSES = [
              "tip": u"Cases from student session notes",
              "blurb": u"Cases and questions from student notes from modules, in-class "
                       u"sessions and small-group sessions."},
+            # gated: not in data/questions at all. sync.js reads it from
+            # Firestore (gated/<block>/parts) for a verified @uwo.ca account,
+            # and everyone else sees a locked panel with a sign-in button.
+            # Uploaded with tools/firebase/upload.html, never committed here.
+            {"key": "module", "name": u"Course Modules",
+             "tip": u"Elentra module questions; Western sign-in",
+             "blurb": u"The knowledge checks from the course's own Elentra modules and the "
+                      u"concept checks in the lecture slides, keyed by the course.",
+             "locked": u"The course's own module questions are kept to Western students. "
+                       u"Sign in with your @uwo.ca email to see them.",
+             "gated": True},
             {"key": "reviews", "name": u"Schulich Reviews",
              "tip": u"Upper-year exam review sessions",
              "blurb": u"The Schulich Reviews sessions, run by upper years before each exam. "
