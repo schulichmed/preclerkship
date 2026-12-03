@@ -129,7 +129,7 @@ OTHER_VIDEO = {
 EXAM = exam_page.Exam(
     key="neuro", folder=HERE, note=NOTE, regions=REGIONS, general=GENERAL, tests=TESTS, opening={},
     h1="Neurological exam",
-    lead='The Year 2 Neurology Handbook screening exam: mental status and language, cranial nerves, motor (with reflexes), sensory, coordination, balance, then gait. <a href="neuro-one-pager.pdf">One-page summary (PDF)</a>',
+    lead='The Year 2 Neurology Handbook screening exam: mental status and language, cranial nerves, motor (with reflexes), sensory, coordination, balance, then gait. One-page summary (PDF): <a href="neuro-one-pager-year1.pdf">Year 1</a> · <a href="neuro-one-pager-year2.pdf">Year 2</a>',
     find="Find a manoeuvre or a level (e.g. C7, cerebellum)",
     root="Mental status → Cranial nerves → Motor → Reflexes → Sensory → Coordination → Balance → Gait",
     root_note="Compare left with right, and near the trunk with far. Every finding answers one question: where is "
@@ -179,7 +179,7 @@ EXAM.glossary = {
     "Allodynia": (r"allodynia", "Light touch and other harmless stimuli are felt as painful."),
     "Bell's palsy": (r"Bell(?:'|&#x27;|&#39;|’)s palsy", "Idiopathic inflammation of one facial nerve (CN VII), a lower motor neuron lesion, so the forehead is weak too."),
     "Clonus": (r"clonus", "A sudden stretch of a high-tone muscle makes it contract by reflex; if you hold the stretch, it keeps contracting in rhythmic beats. An upper motor neuron sign."),
-    "Rigidity": (r"rigidity|rigid", "Increased tone that is the same at any speed and in every direction (velocity independent). A sign of extrapyramidal disease, e.g. Parkinson disease."),
+    "Rigidity": (r"rigidity|rigid", "Increased tone that is the same regardless of speed, in every direction (velocity independent). A sign of extrapyramidal (basal ganglia) disease, e.g. Parkinson disease."),
     "Dysarthria": (r"dysarthria", "Speech volume and content are normal, but individual words are articulated and pronounced unclearly. A speech problem, not a language one."),
     "Extrapyramidal": (r"extrapyramidal", "The basal ganglia and their tracts: they suppress involuntary movements and start voluntary ones. Disease here often shows as rigid tone."),
     "Fasciculation": (r"fasciculations?", "Irregular, non-rhythmic twitches of muscle fascicles from whole motor units firing at random; fine or coarse. Tapping or warming the muscle brings them out. A lower motor neuron sign."),
@@ -188,7 +188,7 @@ EXAM.glossary = {
     "Paresthesia": (r"paresthesias?|paraesthesias?", "Altered sensation, usually positive: pins and needles, tingling."),
     "Pyramidal pattern": (r"pyramidal(?: pattern)?", "Upper motor neuron weakness of the arm extensors (deltoids, triceps, wrist and finger extensors) and the leg flexors (hip flexion, knee flexion, ankle dorsiflexion, big toe extension)."),
     "Paratonia": (r"paratonia", "The patient cannot relax the muscles while you test tone."),
-    "Spasticity": (r"spasticity|spastic", "Resistance is greatest as the movement starts, then suddenly gives way: a velocity-dependent increase in tone. An upper motor neuron sign."),
+    "Spasticity": (r"spasticity|spastic", "Velocity-dependent increase in tone: the faster you move the limb, the more resistance you feel; it can build, then suddenly give way (clasp-knife). An upper motor neuron sign, e.g. stroke, multiple sclerosis, spinal cord injury."),
 }
 
 # the region clips are whole-section walkthroughs and a few clips with no card of their own, not movements
