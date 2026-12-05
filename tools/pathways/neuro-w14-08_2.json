@@ -56,24 +56,26 @@
    "w": 300,
    "kind": "plain",
    "title": "Still seizing?",
-   "lines": []
+   "lines": [
+    "~a seizure lasting more than 5 minutes"
+   ]
   },
   {
    "id": "se",
    "x": 685,
-   "y": 306,
+   "y": 315,
    "w": 300,
    "kind": "bad",
    "title": "Status epilepticus",
    "lines": [
-    "the seizure does not stop",
+    "the seizure does not stop: **> 5 minutes**",
     "treat as a **NEUROLOGIC EMERGENCY**"
    ]
   },
   {
    "id": "seizure",
    "x": 350,
-   "y": 416,
+   "y": 434,
    "w": 300,
    "kind": "plain",
    "title": "Was it a seizure?",
@@ -82,7 +84,7 @@
   {
    "id": "ne",
    "x": 15,
-   "y": 398,
+   "y": 416,
    "w": 300,
    "kind": "bad",
    "title": "Non-epileptic event",
@@ -94,7 +96,7 @@
   {
    "id": "provoked",
    "x": 350,
-   "y": 508,
+   "y": 526,
    "w": 300,
    "kind": "plain",
    "title": "Was it PROVOKED?",
@@ -103,7 +105,7 @@
   {
    "id": "prov",
    "x": 685,
-   "y": 472,
+   "y": 490,
    "w": 300,
    "kind": "bad",
    "title": "Provoked seizure",
@@ -117,7 +119,7 @@
   {
    "id": "unprov",
    "x": 270,
-   "y": 616,
+   "y": 634,
    "w": 460,
    "kind": "plain",
    "title": "UNPROVOKED: how likely is ANOTHER?",
@@ -131,7 +133,7 @@
   {
    "id": "single",
    "x": 15,
-   "y": 812,
+   "y": 830,
    "w": 300,
    "kind": "warn",
    "title": "Single unprovoked seizure",
@@ -145,7 +147,7 @@
   {
    "id": "epi",
    "x": 350,
-   "y": 812,
+   "y": 830,
    "w": 300,
    "kind": "ok",
    "title": "Epilepsy",
@@ -160,7 +162,7 @@
   {
    "id": "dr",
    "x": 685,
-   "y": 812,
+   "y": 830,
    "w": 300,
    "kind": "bad",
    "title": "Drug-resistant epilepsy",
@@ -175,7 +177,7 @@
   {
    "id": "classify",
    "x": 330,
-   "y": 1006,
+   "y": 1024,
    "w": 340,
    "kind": "plain",
    "title": "Classify it",
@@ -186,7 +188,7 @@
   {
    "id": "focal",
    "x": 15,
-   "y": 1130,
+   "y": 1148,
    "w": 200,
    "kind": "anti",
    "title": "FOCAL onset",
@@ -200,7 +202,7 @@
   {
    "id": "gen",
    "x": 230,
-   "y": 1130,
+   "y": 1148,
    "w": 200,
    "kind": "anti",
    "title": "GENERALIZED onset",
@@ -214,7 +216,7 @@
   {
    "id": "unk",
    "x": 445,
-   "y": 1130,
+   "y": 1148,
    "w": 200,
    "kind": "anti",
    "title": "UNKNOWN onset",
@@ -227,7 +229,7 @@
   {
    "id": "cause",
    "x": 660,
-   "y": 1130,
+   "y": 1148,
    "w": 325,
    "kind": "ana",
    "title": "By CAUSE",
@@ -254,11 +256,11 @@
   {
    "from": "still",
    "to": "se",
-   "path": "M650 345H685",
+   "path": "M650 354H685",
    "label": "yes",
    "label_at": [
     672,
-    336
+    345
    ]
   },
   {
@@ -268,11 +270,11 @@
   {
    "from": "seizure",
    "to": "ne",
-   "path": "M350 437H315",
+   "path": "M350 455H315",
    "label": "no",
    "label_at": [
     328,
-    428
+    446
    ]
   },
   {
@@ -281,17 +283,17 @@
    "label": "no",
    "label_at": [
     522,
-    391
+    409
    ]
   },
   {
    "from": "provoked",
    "to": "prov",
-   "path": "M650 529H685",
+   "path": "M650 547H685",
    "label": "yes",
    "label_at": [
     672,
-    520
+    538
    ]
   },
   {
@@ -300,7 +302,7 @@
    "label": "yes",
    "label_at": [
     522,
-    483
+    501
    ]
   },
   {
@@ -309,38 +311,38 @@
    "label": "no",
    "label_at": [
     522,
-    583
+    601
    ]
   },
   {
    "from": "unprov",
    "to": "single",
-   "path": "M440 748V780H165V812",
+   "path": "M440 766V798H165V830",
    "label": "normal MRI + EEG",
    "label_at": [
     235,
-    770
+    788
    ]
   },
   {
    "from": "unprov",
    "to": "epi",
-   "path": "M560 748V780H500V812",
+   "path": "M560 766V798H500V830",
    "label": "lesion or discharges",
    "label_at": [
     640,
-    800
+    818
    ]
   },
   {
    "from": "single",
    "to": "epi",
-   "path": "M315 887H350"
+   "path": "M315 905H350"
   },
   {
    "from": "epi",
    "to": "dr",
-   "path": "M650 887H685"
+   "path": "M650 905H685"
   },
   {
    "from": "epi",
@@ -349,22 +351,22 @@
   {
    "from": "classify",
    "to": "focal",
-   "path": "M500.0 1066V1098H115.0V1130"
+   "path": "M500.0 1084V1116H115.0V1148"
   },
   {
    "from": "classify",
    "to": "gen",
-   "path": "M500.0 1066V1098H330.0V1130"
+   "path": "M500.0 1084V1116H330.0V1148"
   },
   {
    "from": "classify",
    "to": "unk",
-   "path": "M500.0 1066V1098H545.0V1130"
+   "path": "M500.0 1084V1116H545.0V1148"
   },
   {
    "from": "classify",
    "to": "cause",
-   "path": "M500.0 1066V1098H822.5V1130"
+   "path": "M500.0 1084V1116H822.5V1148"
   }
  ],
  "panels": [
@@ -380,7 +382,7 @@
     "age",
     "PREGNANCY: teratogenic"
    ],
-   "y": 1368,
+   "y": 1386,
    "h": 176
   },
   {
@@ -394,7 +396,7 @@
     "cognitive impairment",
     "mortality: SUDEP (sudden unexpected death in epilepsy)"
    ],
-   "y": 1368,
+   "y": 1386,
    "h": 176
   },
   {
@@ -407,7 +409,7 @@
     "labs and CT normal",
     "MRI: left temporal AVM + EEG discharge there"
    ],
-   "y": 1564
+   "y": 1582
   }
  ]
 }

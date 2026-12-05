@@ -55,17 +55,17 @@ def node(nid, x, y, w, kind, title, lines=(), h=None):
     return y + (h or H(title, list(lines), w))
 
 
-def side(prev_bottom, side_floor, qid, qtitle, sid, sx, skind, stitle, slines, label):
+def side(prev_bottom, side_floor, qid, qtitle, sid, sx, skind, stitle, slines, label, qlines=()):
     """A question in the spine with its yes/no answer box beside it, centred on the question.
 
     The question drops 50 px below the spine, or further if its side box would otherwise
     ride up into the box above it on the same side (side_floor: that side's lowest bottom).
     Returns (question bottom, side box bottom)."""
-    qh = H(qtitle, [], 300)
+    qh = H(qtitle, list(qlines), 300)
     sh = H(stitle, slines, 300)
     qy = max(prev_bottom + 50, side_floor + 24 + round((sh - qh) / 2))
     sy = qy + round((qh - sh) / 2)
-    qb = node(qid, 350, qy, 300, "plain", qtitle)
+    qb = node(qid, 350, qy, 300, "plain", qtitle, qlines)
     sb = node(sid, sx, sy, 300, skind, stitle, slines)
     my = round(qy + qh / 2)
     if sx > 350:
@@ -87,7 +87,9 @@ edges += [{"from": "_any1", "to": "start"}, {"from": "start", "to": "urgent"}]
 
 right_floor = left_floor = 0
 q_se, right_floor = side(y, right_floor, "still", "Still seizing?", "se", 685, "bad", "Status epilepticus",
-                         ["the seizure does not stop", "treat as a **NEUROLOGIC EMERGENCY**"], "yes")
+                         ["the seizure does not stop: **> 5 minutes**",
+                          "treat as a **NEUROLOGIC EMERGENCY**"], "yes",
+                         qlines=["~a seizure lasting more than 5 minutes"])
 edges.append({"from": "urgent", "to": "still"})
 q_sz, left_floor = side(q_se, left_floor, "seizure", "Was it a seizure?", "ne", 15, "bad", "Non-epileptic event",
                         ["the history does not fit a seizure", "**Do NOT treat**: look for another cause"], "no")
