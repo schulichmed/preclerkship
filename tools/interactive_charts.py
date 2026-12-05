@@ -61,6 +61,25 @@ def notes_embedding(vault: Path, svg_name: str) -> list:
     return sorted(p.stem for p in lectures.glob("0[1-4]*/Week */*.md") if needle in p.read_text(errors="ignore"))
 
 
+THEME_BTN = ('<button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode" '
+             'title="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+             '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" '
+             'aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4'
+             'M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>')
+
+
+def nav(up: str, block: str = None) -> str:
+    """The course nav at the top of a chart page (up: the path to the course folder), with the
+    theme toggle the course pages have; pom2/charts/theme.js keeps it in step with them."""
+    links = ['<a href="https://schulichmed.github.io/preclerkship/">All courses</a>',
+             f'<a href="{up}index.html">PoM 2</a>']
+    if block:
+        links.append(f'<a href="{up}{block}.html">{html.escape(BLOCKS[block])}</a>')
+    links.append(f'<a href="{up}charts/"' + ('' if block else ' class="here"') + '>All interactive charts</a>')
+    links.append(f'<a href="{up}qbank.html">Question bank</a>')
+    return '<nav class="topnav" aria-label="Course">\n' + "\n".join(links) + "\n" + THEME_BTN + "\n</nav>"
+
+
 def page(spec: dict, title: str, covers: list, svg: str, block: str, model: dict = None) -> str:
     """One chart page: the HTML grid of a content file, or (model given) the drawn chart, svg,
     with the modes laid over it."""
@@ -92,9 +111,11 @@ def page(spec: dict, title: str, covers: list, svg: str, block: str, model: dict
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../chart.css">
+<script src="../theme.js"></script>
 </head>
 <body>
 <div class="wrap">
+{nav("../../", block)}
 <header>
 <p class="eyebrow"><a href="../../{block}.html">{BLOCKS[block]}</a> · <a href="../">All interactive charts</a></p>
 <h1>{html.escape(title)}</h1>
@@ -146,9 +167,11 @@ def index(entries: list) -> str:
 <title>Interactive charts</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="chart.css">
+<script src="theme.js"></script>
 </head>
 <body>
 <div class="wrap">
+{nav("../")}
 <header>
 <p class="eyebrow"><a href="../../index.html">PoM 2</a></p>
 <h1>Interactive overview charts</h1>

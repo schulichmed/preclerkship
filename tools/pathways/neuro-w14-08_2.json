@@ -1,774 +1,413 @@
 {
  "name": "seizures overview",
- "width": 1642,
- "title": "First seizure: history decides whether it was a seizure, then whether it was provoked; for an unprovoked seizure, MRI and EEG estimate the recurrence risk, which decides between discussing treatment for a single seizure and recommending it for epilepsy; drug-resistant epilepsy goes to an epilepsy centre; status epilepticus is an emergency; the epilepsy column ends with seizure types by onset, causes and comorbidities",
- "kinds": {
-  "ne_h": [
-   "#46607a",
-   "#46607a",
-   "#ffffff",
-   "#ffffff"
-  ],
-  "ne_t": [
-   "#e2e8ee",
-   "#46607a",
-   "#46607a",
-   "#18212e"
-  ],
-  "ne_w": [
-   "#ffffff",
-   "#46607a",
-   "#46607a",
-   "#18212e"
-  ],
-  "prov_h": [
-   "#1f6f8b",
-   "#1f6f8b",
-   "#ffffff",
-   "#ffffff"
-  ],
-  "prov_t": [
-   "#dceef4",
-   "#1f6f8b",
-   "#1f6f8b",
-   "#18212e"
-  ],
-  "prov_w": [
-   "#ffffff",
-   "#1f6f8b",
-   "#1f6f8b",
-   "#18212e"
-  ],
-  "single_h": [
-   "#b5600f",
-   "#b5600f",
-   "#ffffff",
-   "#ffffff"
-  ],
-  "single_t": [
-   "#fbe8d3",
-   "#b5600f",
-   "#b5600f",
-   "#18212e"
-  ],
-  "single_w": [
-   "#ffffff",
-   "#b5600f",
-   "#b5600f",
-   "#18212e"
-  ],
-  "epi_h": [
-   "#6a4aa8",
-   "#6a4aa8",
-   "#ffffff",
-   "#ffffff"
-  ],
-  "epi_t": [
-   "#ebe4f7",
-   "#6a4aa8",
-   "#6a4aa8",
-   "#18212e"
-  ],
-  "epi_w": [
-   "#ffffff",
-   "#6a4aa8",
-   "#6a4aa8",
-   "#18212e"
-  ],
-  "se_h": [
-   "#a3336b",
-   "#a3336b",
-   "#ffffff",
-   "#ffffff"
-  ],
-  "se_t": [
-   "#f8e0ec",
-   "#a3336b",
-   "#a3336b",
-   "#18212e"
-  ],
-  "se_w": [
-   "#ffffff",
-   "#a3336b",
-   "#a3336b",
-   "#18212e"
+ "width": 1000,
+ "title": "First seizure: history decides whether it was a seizure, then whether it was provoked; for an unprovoked seizure, MRI and EEG estimate the recurrence risk, which decides between discussing treatment for a single seizure and recommending it for epilepsy; drug-resistant epilepsy goes to an epilepsy centre; status epilepticus is an emergency; epilepsy is then classified by onset and by cause, with the definition of epilepsy (any one of three) across the top",
+ "any_of": {
+  "heading": "Epilepsy is diagnosed by ANY ONE of these:",
+  "items": [
+   {
+    "title": "2 unprovoked seizures",
+    "lines": [
+     "~more than 24 h apart"
+    ]
+   },
+   {
+    "title": "1 unprovoked seizure",
+    "lines": [
+     "~+ recurrence risk ≥ 60% over 10 years"
+    ]
+   },
+   {
+    "title": "An epilepsy SYNDROME"
+   }
   ]
  },
- "bands": [
-  {
-   "x": 40,
-   "y": 460,
-   "w": 300,
-   "h": 666,
-   "fill": "#f2f5f8",
-   "stroke": "#46607a"
-  },
-  {
-   "x": 370,
-   "y": 460,
-   "w": 300,
-   "h": 666,
-   "fill": "#eef7fa",
-   "stroke": "#1f6f8b"
-  },
-  {
-   "x": 700,
-   "y": 460,
-   "w": 300,
-   "h": 666,
-   "fill": "#fdf4ea",
-   "stroke": "#b5600f"
-  },
-  {
-   "x": 1002,
-   "y": 460,
-   "w": 300,
-   "h": 1610,
-   "fill": "#f5f1fb",
-   "stroke": "#6a4aa8"
-  },
-  {
-   "x": 1332,
-   "y": 460,
-   "w": 300,
-   "h": 666,
-   "fill": "#fcf0f6",
-   "stroke": "#a3336b"
-  }
- ],
- "row_labels": [
-  {
-   "x": 23,
-   "y": 292,
-   "h": 96,
-   "text": "WORKUP"
-  },
-  {
-   "x": 23,
-   "y": 586,
-   "h": 168,
-   "text": "WHAT DECIDES IT"
-  },
-  {
-   "x": 23,
-   "y": 794,
-   "h": 324,
-   "text": "TREATMENT"
-  },
-  {
-   "x": 23,
-   "y": 1158,
-   "h": 314,
-   "text": "SEIZURE TYPE"
-  },
-  {
-   "x": 23,
-   "y": 1512,
-   "h": 314,
-   "text": "CAUSES"
-  },
-  {
-   "x": 23,
-   "y": 1866,
-   "h": 196,
-   "text": "COMORBIDITIES"
-  }
- ],
  "nodes": [
   {
-   "id": "root",
-   "x": 456,
+   "id": "start",
+   "x": 270,
    "y": 10,
-   "w": 760,
-   "kind": "dark",
+   "w": 460,
+   "kind": "plain",
    "title": "A first seizure: HISTORY is the key",
    "lines": [
-    "details of the event · witnesses · ambulance records · risk factors: febrile seizures, head trauma, meningitis or encephalitis, family history",
-    "seizure = transient signs or symptoms from abnormal EXCESSIVE or SYNCHRONOUS neuronal activity",
-    "exam often normal · look for tongue biting, musculoskeletal injuries",
-    "URGENT evaluation if fever, trauma, enduring confusion or low consciousness, or a persistent focal deficit"
+    "~seizure = transient signs or symptoms from EXCESSIVE or SYNCHRONOUS neuronal activity",
+    "• the event: details, witnesses, ambulance records",
+    "• risk factors: febrile seizures, head trauma, meningitis or encephalitis, family history",
+    "• exam: often normal · look for tongue biting, musculoskeletal injuries"
    ]
   },
   {
-   "id": "g_ne",
-   "x": 45,
-   "y": 192,
-   "w": 290,
-   "h": 60,
+   "id": "urgent",
+   "x": 310,
+   "y": 196,
+   "w": 380,
+   "kind": "plain",
+   "title": "URGENT evaluation if",
+   "lines": [
+    "fever · trauma · a persistent focal deficit",
+    "enduring confusion or low consciousness"
+   ]
+  },
+  {
+   "id": "still",
+   "x": 350,
+   "y": 324,
+   "w": 300,
+   "kind": "plain",
+   "title": "Still seizing?",
+   "lines": []
+  },
+  {
+   "id": "se",
+   "x": 685,
+   "y": 306,
+   "w": 300,
+   "kind": "bad",
+   "title": "Status epilepticus",
+   "lines": [
+    "the seizure does not stop",
+    "treat as a **NEUROLOGIC EMERGENCY**"
+   ]
+  },
+  {
+   "id": "seizure",
+   "x": 350,
+   "y": 416,
+   "w": 300,
    "kind": "plain",
    "title": "Was it a seizure?",
+   "lines": []
+  },
+  {
+   "id": "ne",
+   "x": 15,
+   "y": 398,
+   "w": 300,
+   "kind": "bad",
+   "title": "Non-epileptic event",
    "lines": [
-    "NO"
+    "the history does not fit a seizure",
+    "**Do NOT treat**: look for another cause"
    ]
   },
   {
-   "id": "g_prov",
-   "x": 375,
-   "y": 192,
-   "w": 290,
-   "h": 60,
+   "id": "provoked",
+   "x": 350,
+   "y": 508,
+   "w": 300,
    "kind": "plain",
    "title": "Was it PROVOKED?",
+   "lines": []
+  },
+  {
+   "id": "prov",
+   "x": 685,
+   "y": 472,
+   "w": 300,
+   "kind": "bad",
+   "title": "Provoked seizure",
    "lines": [
-    "YES"
+    "~TRANSIENT trigger · otherwise normal brain",
+    "• immediate post-traumatic · fever",
+    "• glucose or sodium · alcohol",
+    "**Do NOT treat**: treat the trigger"
    ]
   },
   {
-   "id": "g_unprov",
-   "x": 705,
-   "y": 192,
-   "w": 592,
-   "h": 60,
+   "id": "unprov",
+   "x": 270,
+   "y": 616,
+   "w": 460,
    "kind": "plain",
    "title": "UNPROVOKED: how likely is ANOTHER?",
    "lines": [
-    "an enduring abnormality: genetic, old stroke, old trauma, tumour"
-   ]
-  },
-  {
-   "id": "g_se",
-   "x": 1337,
-   "y": 192,
-   "w": 290,
-   "h": 60,
-   "kind": "plain",
-   "title": "Still seizing?",
-   "lines": [
-    "YES"
-   ]
-  },
-  {
-   "id": "p_unprov",
-   "x": 705,
-   "y": 292,
-   "w": 592,
-   "h": 96,
-   "kind": "info",
-   "title": "Work up to estimate the RECURRENCE RISK",
-   "lines": [
-    "1 · electrolytes (extended) · CT in the emergency department: bleed, tumour?",
-    "2 · MRI, epilepsy protocol (dedicated temporal lobes): a STRUCTURAL lesion ↑ risk",
+    "~an enduring abnormality: genetic, old stroke, old trauma, tumour",
+    "1 · extended electrolytes + CT in the emergency department: bleed, tumour?",
+    "2 · MRI, epilepsy protocol (temporal lobes): STRUCTURAL lesion ↑ risk",
     "3 · EEG: EPILEPTIFORM discharges ↑ risk"
    ]
   },
   {
-   "id": "ne_head_0_0",
-   "x": 45,
-   "y": 468,
-   "w": 290,
-   "h": 78,
-   "kind": "ne_h",
-   "title": "Non-epileptic event",
-   "lines": [
-    "not a seizure"
-   ]
-  },
-  {
-   "id": "prov_head_0_0",
-   "x": 375,
-   "y": 468,
-   "w": 290,
-   "h": 78,
-   "kind": "prov_h",
-   "title": "Provoked seizure",
-   "lines": [
-    "a TRANSIENT factor on an otherwise normal brain"
-   ]
-  },
-  {
-   "id": "single_head_0_0",
-   "x": 705,
-   "y": 468,
-   "w": 290,
-   "h": 78,
-   "kind": "single_h",
+   "id": "single",
+   "x": 15,
+   "y": 812,
+   "w": 300,
+   "kind": "warn",
    "title": "Single unprovoked seizure",
    "lines": [
-    "risk BELOW 60%"
-   ]
+    "risk BELOW 60%: no lesion, no discharges",
+    "**DISCUSS** options",
+    "~a 2nd unprovoked seizure > 24 h apart = epilepsy"
+   ],
+   "h": 150
   },
   {
-   "id": "epi_head_0_0",
-   "x": 1007,
-   "y": 468,
-   "w": 290,
-   "h": 78,
-   "kind": "epi_h",
+   "id": "epi",
+   "x": 350,
+   "y": 812,
+   "w": 300,
+   "kind": "ok",
    "title": "Epilepsy",
    "lines": [
-    "ANY one of these"
-   ]
-  },
-  {
-   "id": "se_head_0_0",
-   "x": 1337,
-   "y": 468,
-   "w": 290,
-   "h": 78,
-   "kind": "se_h",
-   "title": "Status epilepticus",
-   "lines": []
-  },
-  {
-   "id": "ne_clue_0_0",
-   "x": 45,
-   "y": 586,
-   "w": 290,
-   "h": 168,
-   "kind": "ne_t",
-   "title": "The history does not fit a seizure",
-   "lines": [
-    "look for another cause"
-   ]
-  },
-  {
-   "id": "prov_clue_0_0",
-   "x": 375,
-   "y": 586,
-   "w": 290,
-   "h": 168,
-   "kind": "prov_t",
-   "title": "A trigger was present",
-   "lines": [
-    "• immediate post-traumatic",
-    "• fever",
-    "• glucose or sodium",
-    "• alcohol"
-   ]
-  },
-  {
-   "id": "single_clue_0_0",
-   "x": 705,
-   "y": 586,
-   "w": 290,
-   "h": 168,
-   "kind": "single_t",
-   "title": "No lesion, no discharges",
-   "lines": [
-    "only one seizure"
-   ]
-  },
-  {
-   "id": "epi_clue_0_0",
-   "x": 1007,
-   "y": 586,
-   "w": 290,
-   "h": 168,
-   "kind": "epi_t",
-   "title": "Defined by",
-   "lines": [
-    "• 2 unprovoked seizures > 24 h apart",
-    "• 1 unprovoked + recurrence risk ≥ 60% over 10 years",
-    "• an epilepsy SYNDROME",
-    "case: 25 y, unwitnessed-onset tonic-clonic · labs, CT normal · MRI: left temporal AVM + EEG discharge there"
-   ]
-  },
-  {
-   "id": "se_clue_0_0",
-   "x": 1337,
-   "y": 586,
-   "w": 290,
-   "h": 168,
-   "kind": "se_t",
-   "title": "Seizure does not stop",
-   "lines": []
-  },
-  {
-   "id": "ne_tx_0_0",
-   "x": 45,
-   "y": 794,
-   "w": 290,
-   "h": 324,
-   "kind": "ok",
-   "title": "Do NOT treat",
-   "lines": [
-    "treat the underlying cause"
-   ]
-  },
-  {
-   "id": "prov_tx_0_0",
-   "x": 375,
-   "y": 794,
-   "w": 290,
-   "h": 324,
-   "kind": "ok",
-   "title": "Do NOT treat",
-   "lines": [
-    "treat the underlying cause"
-   ]
-  },
-  {
-   "id": "single_tx_0_0",
-   "x": 705,
-   "y": 794,
-   "w": 290,
-   "h": 324,
-   "kind": "warn",
-   "title": "DISCUSS options with the patient",
-   "lines": [
-    "a second unprovoked seizure > 24 h apart = epilepsy"
-   ]
-  },
-  {
-   "id": "epi_tx_0_0",
-   "x": 1007,
-   "y": 794,
-   "w": 290,
-   "h": 150,
-   "kind": "ok",
-   "title": "RECOMMEND an antiseizure drug",
-   "lines": [
+    "**RECOMMEND** an antiseizure drug",
     "• 1st drug → 2nd drug (switch or combine)",
     "• monitor side effects, interactions, levels",
-    "• choose by: mono vs poly, comorbidities (headache, mood), dose range, adherence, titration, cost, age, PREGNANCY (teratogenic)"
-   ]
+    "~how to choose: see the panel below"
+   ],
+   "h": 150
   },
   {
-   "id": "epi_tx_1_0",
-   "x": 1007,
-   "y": 966,
-   "w": 290,
-   "h": 152,
+   "id": "dr",
+   "x": 685,
+   "y": 812,
+   "w": 300,
    "kind": "bad",
-   "title": "2 tolerated, appropriate drugs FAILED = drug-resistant",
+   "title": "Drug-resistant epilepsy",
    "lines": [
-    "→ REFER to a comprehensive EPILEPSY CENTRE (a 3rd drug alongside)",
-    "→ rule out pseudoresistance → presurgical workup → surgery, neurostimulation (vagus nerve, responsive)"
+    "~2 tolerated, appropriate drugs FAILED",
+    "• REFER to a comprehensive EPILEPSY CENTRE (a 3rd drug alongside)",
+    "• rule out pseudoresistance",
+    "• presurgical workup → surgery or neurostimulation (vagus nerve, responsive)"
+   ],
+   "h": 150
+  },
+  {
+   "id": "classify",
+   "x": 330,
+   "y": 1006,
+   "w": 340,
+   "kind": "plain",
+   "title": "Classify it",
+   "lines": [
+    "~ILAE 2017: by ONSET, then by CAUSE"
    ]
   },
   {
-   "id": "se_tx_0_0",
-   "x": 1337,
-   "y": 794,
-   "w": 290,
-   "h": 324,
-   "kind": "bad",
-   "title": "Treat as a NEUROLOGIC EMERGENCY",
-   "lines": []
-  },
-  {
-   "id": "epi_type_0_0",
-   "x": 1007,
-   "y": 1158,
-   "w": 290,
-   "h": 60,
-   "kind": "epi_w",
-   "title": "Classify by ONSET",
-   "lines": [
-    "~ ILAE 2017"
-   ]
-  },
-  {
-   "id": "epi_type_1_0",
-   "x": 1007.0,
-   "y": 1240,
-   "w": 140.0,
-   "h": 150,
-   "kind": "epi_w",
-   "title": "FOCAL",
+   "id": "focal",
+   "x": 15,
+   "y": 1130,
+   "w": 200,
+   "kind": "anti",
+   "title": "FOCAL onset",
    "lines": [
     "• aware or impaired awareness",
     "• motor or non-motor",
     "• focal → bilateral tonic-clonic"
-   ]
+   ],
+   "h": 204
   },
   {
-   "id": "epi_type_1_1",
-   "x": 1157.0,
-   "y": 1240,
-   "w": 140.0,
-   "h": 150,
-   "kind": "epi_w",
-   "title": "GENERALIZED",
+   "id": "gen",
+   "x": 230,
+   "y": 1130,
+   "w": 200,
+   "kind": "anti",
+   "title": "GENERALIZED onset",
    "lines": [
     "• motor: tonic-clonic, myoclonic",
-    "• non-motor = ABSENCE",
-    "• 3-Hz spike-and-wave"
-   ]
+    "• non-motor: ABSENCE",
+    "• EEG: 3-Hz spike-and-wave"
+   ],
+   "h": 204
   },
   {
-   "id": "epi_type_2_0",
-   "x": 1007,
-   "y": 1412,
-   "w": 290,
-   "h": 60,
-   "kind": "epi_w",
+   "id": "unk",
+   "x": 445,
+   "y": 1130,
+   "w": 200,
+   "kind": "anti",
    "title": "UNKNOWN onset",
    "lines": [
-    "not seen (e.g. found already seizing)"
-   ]
+    "onset not seen",
+    "~e.g. found already seizing"
+   ],
+   "h": 204
   },
   {
-   "id": "epi_cause_0_0",
-   "x": 1007.0,
-   "y": 1512,
-   "w": 140.0,
-   "h": 114,
-   "kind": "epi_w",
-   "title": "STRUCTURAL",
+   "id": "cause",
+   "x": 660,
+   "y": 1130,
+   "w": 325,
+   "kind": "ana",
+   "title": "By CAUSE",
    "lines": [
-    "• stroke, trauma, tumour",
-    "• mesial temporal sclerosis"
-   ]
-  },
-  {
-   "id": "epi_cause_0_1",
-   "x": 1157.0,
-   "y": 1512,
-   "w": 140.0,
-   "h": 114,
-   "kind": "epi_w",
-   "title": "GENETIC",
-   "lines": [
-    "• inherited",
-    "• de novo",
-    "• polygenic"
-   ]
-  },
-  {
-   "id": "epi_cause_1_0",
-   "x": 1007.0,
-   "y": 1648,
-   "w": 140.0,
-   "h": 96,
-   "kind": "epi_w",
-   "title": "INFECTIOUS",
-   "lines": [
-    "• encephalitis, meningitis",
-    "• neurocysticercosis"
-   ]
-  },
-  {
-   "id": "epi_cause_1_1",
-   "x": 1157.0,
-   "y": 1648,
-   "w": 140.0,
-   "h": 96,
-   "kind": "epi_w",
-   "title": "IMMUNE",
-   "lines": [
-    "• anti-NMDA receptor, LGI-1",
-    "• Hu, Ri, Yo, GAD65"
-   ]
-  },
-  {
-   "id": "epi_cause_2_0",
-   "x": 1007.0,
-   "y": 1766,
-   "w": 140.0,
-   "h": 60,
-   "kind": "epi_w",
-   "title": "METABOLIC",
-   "lines": [
-    "inborn errors"
-   ]
-  },
-  {
-   "id": "epi_cause_2_1",
-   "x": 1157.0,
-   "y": 1766,
-   "w": 140.0,
-   "h": 60,
-   "kind": "epi_w",
-   "title": "UNKNOWN",
-   "lines": []
-  },
-  {
-   "id": "epi_comorb_0_0",
-   "x": 1007,
-   "y": 1866,
-   "w": 290,
-   "h": 114,
-   "kind": "warn",
-   "title": "Comorbidities",
-   "lines": [
-    "• non-epileptic seizures",
-    "• depression, anxiety, ADHD",
-    "• migraine",
-    "• cognitive impairment"
-   ]
-  },
-  {
-   "id": "epi_comorb_1_0",
-   "x": 1007,
-   "y": 2002,
-   "w": 290,
-   "h": 60,
-   "kind": "bad",
-   "title": "Mortality: SUDEP",
-   "lines": [
-    "sudden unexpected death in epilepsy"
-   ]
+    "• **STRUCTURAL**: stroke, trauma, tumour, mesial temporal sclerosis",
+    "• **GENETIC**: inherited, de novo, polygenic",
+    "• **INFECTIOUS**: encephalitis, meningitis, neurocysticercosis",
+    "• **IMMUNE**: anti-NMDA receptor, LGI-1, Hu, Ri, Yo, GAD65",
+    "• **METABOLIC**: inborn errors",
+    "• **UNKNOWN**"
+   ],
+   "h": 204
   }
  ],
  "edges": [
   {
-   "from": "root",
-   "to": "g_ne",
-   "path": "M836.0 142V167H190.0V192"
+   "from": "_any1",
+   "to": "start"
   },
   {
-   "from": "root",
-   "to": "g_prov",
-   "path": "M836.0 142V167H520.0V192"
+   "from": "start",
+   "to": "urgent"
   },
   {
-   "from": "root",
-   "to": "g_unprov",
-   "path": "M836.0 142V167H1001.0V192"
+   "from": "still",
+   "to": "se",
+   "path": "M650 345H685",
+   "label": "yes",
+   "label_at": [
+    672,
+    336
+   ]
   },
   {
-   "from": "root",
-   "to": "g_se",
-   "path": "M836.0 142V167H1482.0V192"
+   "from": "urgent",
+   "to": "still"
   },
   {
-   "from": "g_unprov",
-   "to": "p_unprov"
+   "from": "seizure",
+   "to": "ne",
+   "path": "M350 437H315",
+   "label": "no",
+   "label_at": [
+    328,
+    428
+   ]
   },
   {
-   "from": "epi_tx_0_0",
-   "to": "epi_tx_1_0"
+   "from": "still",
+   "to": "seizure",
+   "label": "no",
+   "label_at": [
+    522,
+    391
+   ]
   },
   {
-   "from": "epi_type_0_0",
-   "to": "epi_type_1_0",
-   "from_dx": -75.0
+   "from": "provoked",
+   "to": "prov",
+   "path": "M650 529H685",
+   "label": "yes",
+   "label_at": [
+    672,
+    520
+   ]
   },
   {
-   "from": "epi_type_0_0",
-   "to": "epi_type_1_1",
-   "from_dx": 75.0
+   "from": "seizure",
+   "to": "provoked",
+   "label": "yes",
+   "label_at": [
+    522,
+    483
+   ]
   },
   {
-   "from": "epi_type_1_0",
-   "to": "epi_type_2_0",
-   "to_dx": -75.0
+   "from": "provoked",
+   "to": "unprov",
+   "label": "no",
+   "label_at": [
+    522,
+    583
+   ]
   },
   {
-   "from": "epi_type_1_1",
-   "to": "epi_type_2_0",
-   "to_dx": 75.0
-  },
-  {
-   "from": "epi_cause_0_0",
-   "to": "epi_cause_1_0"
-  },
-  {
-   "from": "epi_cause_0_1",
-   "to": "epi_cause_1_1"
-  },
-  {
-   "from": "epi_cause_1_0",
-   "to": "epi_cause_2_0"
-  },
-  {
-   "from": "epi_cause_1_1",
-   "to": "epi_cause_2_1"
-  },
-  {
-   "from": "epi_comorb_0_0",
-   "to": "epi_comorb_1_0"
-  },
-  {
-   "from": "ne_head_0_0",
-   "to": "ne_clue_0_0"
-  },
-  {
-   "from": "ne_clue_0_0",
-   "to": "ne_tx_0_0"
-  },
-  {
-   "from": "g_ne",
-   "to": "ne_head_0_0",
-   "from_dx": 0
-  },
-  {
-   "from": "prov_head_0_0",
-   "to": "prov_clue_0_0"
-  },
-  {
-   "from": "prov_clue_0_0",
-   "to": "prov_tx_0_0"
-  },
-  {
-   "from": "g_prov",
-   "to": "prov_head_0_0",
-   "from_dx": 0
-  },
-  {
-   "from": "single_head_0_0",
-   "to": "single_clue_0_0"
-  },
-  {
-   "from": "single_clue_0_0",
-   "to": "single_tx_0_0"
-  },
-  {
-   "from": "p_unprov",
-   "to": "single_head_0_0",
-   "from_dx": -151,
+   "from": "unprov",
+   "to": "single",
+   "path": "M440 748V780H165V812",
    "label": "normal MRI + EEG",
    "label_at": [
-    850.0,
-    428
+    235,
+    770
    ]
   },
   {
-   "from": "epi_head_0_0",
-   "to": "epi_clue_0_0"
-  },
-  {
-   "from": "epi_clue_0_0",
-   "to": "epi_tx_0_0"
-  },
-  {
-   "from": "epi_tx_1_0",
-   "to": "epi_type_0_0"
-  },
-  {
-   "from": "epi_type_2_0",
-   "to": "epi_cause_0_0",
-   "from_dx": -75.0
-  },
-  {
-   "from": "epi_type_2_0",
-   "to": "epi_cause_0_1",
-   "from_dx": 75.0
-  },
-  {
-   "from": "epi_cause_2_0",
-   "to": "epi_comorb_0_0",
-   "to_dx": -75.0
-  },
-  {
-   "from": "epi_cause_2_1",
-   "to": "epi_comorb_0_0",
-   "to_dx": 75.0
-  },
-  {
-   "from": "p_unprov",
-   "to": "epi_head_0_0",
-   "from_dx": 151,
+   "from": "unprov",
+   "to": "epi",
+   "path": "M560 748V780H500V812",
    "label": "lesion or discharges",
    "label_at": [
-    1152.0,
-    428
+    640,
+    800
    ]
   },
   {
-   "from": "se_head_0_0",
-   "to": "se_clue_0_0"
+   "from": "single",
+   "to": "epi",
+   "path": "M315 887H350"
   },
   {
-   "from": "se_clue_0_0",
-   "to": "se_tx_0_0"
+   "from": "epi",
+   "to": "dr",
+   "path": "M650 887H685"
   },
   {
-   "from": "g_se",
-   "to": "se_head_0_0",
-   "from_dx": 0
+   "from": "epi",
+   "to": "classify"
+  },
+  {
+   "from": "classify",
+   "to": "focal",
+   "path": "M500.0 1066V1098H115.0V1130"
+  },
+  {
+   "from": "classify",
+   "to": "gen",
+   "path": "M500.0 1066V1098H330.0V1130"
+  },
+  {
+   "from": "classify",
+   "to": "unk",
+   "path": "M500.0 1066V1098H545.0V1130"
+  },
+  {
+   "from": "classify",
+   "to": "cause",
+   "path": "M500.0 1066V1098H822.5V1130"
   }
  ],
- "panels": []
+ "panels": [
+  {
+   "x": 15,
+   "w": 480,
+   "title": "Choosing an antiseizure drug",
+   "items": [
+    "monotherapy vs polytherapy",
+    "comorbidities: headache, mood",
+    "dose range, titration",
+    "adherence, cost",
+    "age",
+    "PREGNANCY: teratogenic"
+   ],
+   "y": 1368,
+   "h": 176
+  },
+  {
+   "x": 505,
+   "w": 480,
+   "title": "Comorbidities",
+   "items": [
+    "non-epileptic seizures",
+    "depression, anxiety, ADHD",
+    "migraine",
+    "cognitive impairment",
+    "mortality: SUDEP (sudden unexpected death in epilepsy)"
+   ],
+   "y": 1368,
+   "h": 176
+  },
+  {
+   "x": 15,
+   "w": 970,
+   "title": "Case",
+   "cols": 3,
+   "items": [
+    "25 y, tonic-clonic seizure, onset unwitnessed",
+    "labs and CT normal",
+    "MRI: left temporal AVM + EEG discharge there"
+   ],
+   "y": 1564
+  }
+ ]
 }
