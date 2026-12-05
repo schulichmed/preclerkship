@@ -14,7 +14,7 @@
    {
     "title": "1 unprovoked seizure",
     "lines": [
-     "~+ recurrence risk ≥ 60% over 10 years"
+     "~+ recurrence risk ≥ 60% over 10 years: a lesion on MRI or discharges on EEG"
     ]
    },
    {
@@ -138,7 +138,7 @@
    "kind": "warn",
    "title": "Single unprovoked seizure",
    "lines": [
-    "risk BELOW 60%: no lesion, no discharges",
+    "risk BELOW 60%: no MRI lesion, no EEG discharges",
     "**DISCUSS** options",
     "~a 2nd unprovoked seizure > 24 h apart = epilepsy"
    ],
@@ -152,6 +152,7 @@
    "kind": "ok",
    "title": "Epilepsy",
    "lines": [
+    "risk ≥ 60%: an MRI lesion or EEG discharges",
     "**RECOMMEND** an antiseizure drug",
     "• 1st drug → 2nd drug (switch or combine)",
     "• monitor side effects, interactions, levels",
@@ -402,6 +403,21 @@
   {
    "x": 15,
    "w": 970,
+   "title": "Antiseizure drugs, by target",
+   "cols": 2,
+   "items": [
+    "SODIUM channel: phenytoin, carbamazepine, oxcarbazepine, lamotrigine, lacosamide",
+    "SV2A (vesicle release): levetiracetam",
+    "T-type CALCIUM channel: ethosuximide",
+    "GABA-A receptor: benzodiazepines, barbiturates",
+    "several mechanisms: valproate, topiramate",
+    "PREGNANCY: avoid valproate (highest malformation risk), phenytoin, several drugs together · better: levetiracetam, lamotrigine, carbamazepine"
+   ],
+   "y": 1582
+  },
+  {
+   "x": 15,
+   "w": 970,
    "title": "Case",
    "cols": 3,
    "items": [
@@ -409,7 +425,7 @@
     "labs and CT normal",
     "MRI: left temporal AVM + EEG discharge there"
    ],
-   "y": 1582
+   "y": 1758
   }
  ]
 }

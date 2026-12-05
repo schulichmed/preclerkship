@@ -112,10 +112,11 @@ edges.append({"from": "provoked", "to": "unprov", "label": "no", "label_at": [52
 # the three outcomes: discuss, recommend, refer
 o_y = u_bottom + 64
 outs = [("single", 15, "warn", "Single unprovoked seizure",
-         ["risk BELOW 60%: no lesion, no discharges", "**DISCUSS** options",
+         ["risk BELOW 60%: no MRI lesion, no EEG discharges", "**DISCUSS** options",
           "~a 2nd unprovoked seizure > 24 h apart = epilepsy"]),
         ("epi", 350, "ok", "Epilepsy",
-         ["**RECOMMEND** an antiseizure drug", "• 1st drug → 2nd drug (switch or combine)",
+         ["risk ≥ 60%: an MRI lesion or EEG discharges", "**RECOMMEND** an antiseizure drug",
+          "• 1st drug → 2nd drug (switch or combine)",
           "• monitor side effects, interactions, levels", "~how to choose: see the panel below"]),
         ("dr", 685, "bad", "Drug-resistant epilepsy",
          ["~2 tolerated, appropriate drugs FAILED",
@@ -162,6 +163,15 @@ comorb = {"x": 505, "w": 480, "title": "Comorbidities", "items": [
     "non-epileptic seizures", "depression, anxiety, ADHD", "migraine", "cognitive impairment",
     "mortality: SUDEP (sudden unexpected death in epilepsy)"]}
 ph = max(panel_h(drugs), panel_h(comorb))
+meds = {"x": 15, "w": 970, "title": "Antiseizure drugs, by target", "cols": 2, "items": [
+    "SODIUM channel: phenytoin, carbamazepine, oxcarbazepine, lamotrigine, lacosamide",
+    "SV2A (vesicle release): levetiracetam",
+    "T-type CALCIUM channel: ethosuximide",
+    "GABA-A receptor: benzodiazepines, barbiturates",
+    "several mechanisms: valproate, topiramate",
+    "PREGNANCY: avoid valproate (highest malformation risk), phenytoin, several drugs together "
+    "· better: levetiracetam, lamotrigine, carbamazepine"]}
+mh = panel_h(meds)
 case = {"x": 15, "w": 970, "title": "Case", "cols": 3, "items": [
     "25 y, tonic-clonic seizure, onset unwitnessed", "labs and CT normal",
     "MRI: left temporal AVM + EEG discharge there"]}
@@ -176,12 +186,13 @@ spec = {
            "classified by onset and by cause, with the definition of epilepsy (any one of three) across the top"),
  "any_of": {"heading": "Epilepsy is diagnosed by ANY ONE of these:", "items": [
      {"title": "2 unprovoked seizures", "lines": ["~more than 24 h apart"]},
-     {"title": "1 unprovoked seizure", "lines": ["~+ recurrence risk ≥ 60% over 10 years"]},
+     {"title": "1 unprovoked seizure",
+      "lines": ["~+ recurrence risk ≥ 60% over 10 years: a lesion on MRI or discharges on EEG"]},
      {"title": "An epilepsy SYNDROME"}]},
  "nodes": nodes,
  "edges": edges,
  "panels": [dict(drugs, y=panel_y, h=ph), dict(comorb, y=panel_y, h=ph),
-            dict(case, y=panel_y + ph + 20)],
+            dict(meds, y=panel_y + ph + 20), dict(case, y=panel_y + ph + 20 + mh + 20)],
 }
 Path(sys.argv[1]).write_text(json.dumps(spec, indent=1, ensure_ascii=False), encoding="utf-8")
 print("wrote", sys.argv[1])
