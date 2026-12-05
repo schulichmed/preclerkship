@@ -163,15 +163,18 @@ comorb = {"x": 505, "w": 480, "title": "Comorbidities", "items": [
     "non-epileptic seizures", "depression, anxiety, ADHD", "migraine", "cognitive impairment",
     "mortality: SUDEP (sudden unexpected death in epilepsy)"]}
 ph = max(panel_h(drugs), panel_h(comorb))
-meds = {"x": 15, "w": 970, "title": "Antiseizure drugs, by target", "cols": 2, "items": [
+when = {"x": 15, "w": 480, "title": "Short-term vs long-term", "items": [
+    "SHORT-TERM, to stop a seizure: a benzodiazepine, e.g. LORAZEPAM",
+    "LONG-TERM, to prevent seizures: LEVETIRACETAM, LAMOTRIGINE, CARBAMAZEPINE",
+    "PREGNANCY: avoid valproate (highest malformation risk), phenytoin, several drugs together "
+    "· better: levetiracetam, lamotrigine, carbamazepine"]}
+meds = {"x": 505, "w": 480, "title": "Antiseizure drugs, by target", "items": [
     "SODIUM channel: phenytoin, carbamazepine, oxcarbazepine, lamotrigine, lacosamide",
     "SV2A (vesicle release): levetiracetam",
     "T-type CALCIUM channel: ethosuximide",
     "GABA-A receptor: benzodiazepines, barbiturates",
-    "several mechanisms: valproate, topiramate",
-    "PREGNANCY: avoid valproate (highest malformation risk), phenytoin, several drugs together "
-    "· better: levetiracetam, lamotrigine, carbamazepine"]}
-mh = panel_h(meds)
+    "several mechanisms: valproate, topiramate"]}
+mh = max(panel_h(when), panel_h(meds))
 case = {"x": 15, "w": 970, "title": "Case", "cols": 3, "items": [
     "25 y, tonic-clonic seizure, onset unwitnessed", "labs and CT normal",
     "MRI: left temporal AVM + EEG discharge there"]}
@@ -192,7 +195,8 @@ spec = {
  "nodes": nodes,
  "edges": edges,
  "panels": [dict(drugs, y=panel_y, h=ph), dict(comorb, y=panel_y, h=ph),
-            dict(meds, y=panel_y + ph + 20), dict(case, y=panel_y + ph + 20 + mh + 20)],
+            dict(when, y=panel_y + ph + 20, h=mh), dict(meds, y=panel_y + ph + 20, h=mh),
+            dict(case, y=panel_y + ph + 20 + mh + 20)],
 }
 Path(sys.argv[1]).write_text(json.dumps(spec, indent=1, ensure_ascii=False), encoding="utf-8")
 print("wrote", sys.argv[1])
