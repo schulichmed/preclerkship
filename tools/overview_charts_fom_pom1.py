@@ -39,6 +39,7 @@ PREFIXES = {
 VAULT_DIRS = {"fom": "99 - FoM/Block */Week */*.md", "pom1": "99 - PoM 1/*/Week */*.md"}
 SVG_SIZE = re.compile(r'<svg\b[^>]*?\bwidth="([\d.]+)"[^>]*?\bheight="([\d.]+)"')
 SHARED = "../../../pom2/charts/"
+COURSE = {"fom": "FoM", "pom1": "PoM 1"}
 
 log = logging.getLogger("overviews")
 
@@ -120,7 +121,9 @@ def main() -> None:
         out.parent.mkdir(parents=True, exist_ok=True)
         page = ic.page(spec, title, stems, svg, block)
         out.write_text(page.replace('href="../chart.css"', f'href="{SHARED}chart.css"')
-                           .replace('src="../chart.js"', f'src="{SHARED}chart.js"'))
+                           .replace('src="../chart.js"', f'src="{SHARED}chart.js"')
+                           .replace('src="../theme.js"', f'src="{SHARED}theme.js"')
+                           .replace('index.html">PoM 2</a>', f'index.html">{COURSE[course]}</a>'))
         entries[course].append({"id": chart_id, "block": block, "week": week_n, "num": num, "title": title, "covers": stems})
 
     for course, docs in notes.items():
@@ -129,6 +132,8 @@ def main() -> None:
         if rows:
             (REPO / course / "charts/index.html").write_text(
                 ic.index(rows).replace('href="chart.css"', 'href="../../pom2/charts/chart.css"')
+                              .replace('src="theme.js"', 'src="../../pom2/charts/theme.js"')
+                              .replace('index.html">PoM 2</a>', f'index.html">{COURSE[course]}</a>')
                               .replace('<a href="../../index.html">PoM 2</a>', f'<a href="../index.html">{"FoM" if course == "fom" else "PoM 1"}</a>')
                               .replace("endocrinology, reproduction and musculoskeletal", "Foundations of Medicine" if course == "fom" else "PoM 1"))
         for block, doc in docs.items():
