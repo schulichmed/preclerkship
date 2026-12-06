@@ -14,7 +14,7 @@
    {
     "title": "1 unprovoked seizure",
     "lines": [
-     "~+ recurrence risk ≥ 60% over 10 years"
+     "~+ risk ≥ 60% in 10 years: MRI lesion or EPILEPTIFORM EEG discharges"
     ]
    },
    {
@@ -79,24 +79,28 @@
    "w": 300,
    "kind": "plain",
    "title": "Was it a seizure?",
-   "lines": []
+   "lines": [
+    "~seizure: aura · out 1 min to several · eyes turn to one side · SIDE-of-tongue biting · incontinence · confused minutes to hours, Todd's paresis"
+   ]
   },
   {
    "id": "ne",
    "x": 15,
-   "y": 416,
+   "y": 398,
    "w": 300,
    "kind": "bad",
    "title": "Non-epileptic event",
    "lines": [
     "the history does not fit a seizure",
+    "• **SYNCOPE**: lightheaded, nauseated, palpitations first · out 10–60 s · eyes may roll up · confused < 5 min · tongue biting none, incontinence rare",
+    "~also psychogenic · raised ICP (acute hydrocephalus) · brainstem TIA (rare)",
     "**Do NOT treat**: look for another cause"
    ]
   },
   {
    "id": "provoked",
    "x": 350,
-   "y": 526,
+   "y": 598,
    "w": 300,
    "kind": "plain",
    "title": "Was it PROVOKED?",
@@ -105,7 +109,7 @@
   {
    "id": "prov",
    "x": 685,
-   "y": 490,
+   "y": 562,
    "w": 300,
    "kind": "bad",
    "title": "Provoked seizure",
@@ -119,7 +123,7 @@
   {
    "id": "unprov",
    "x": 270,
-   "y": 634,
+   "y": 706,
    "w": 460,
    "kind": "plain",
    "title": "UNPROVOKED: how likely is ANOTHER?",
@@ -133,36 +137,50 @@
   {
    "id": "single",
    "x": 15,
-   "y": 830,
+   "y": 902,
    "w": 300,
    "kind": "warn",
    "title": "Single unprovoked seizure",
    "lines": [
-    "risk BELOW 60%: no lesion, no discharges",
+    "risk BELOW 60%: no MRI lesion, no epileptiform EEG discharges",
     "**DISCUSS** options",
     "~a 2nd unprovoked seizure > 24 h apart = epilepsy"
    ],
-   "h": 150
+   "h": 132
   },
   {
    "id": "epi",
    "x": 350,
-   "y": 830,
+   "y": 902,
    "w": 300,
    "kind": "ok",
    "title": "Epilepsy",
    "lines": [
+    "risk ≥ 60%: an MRI lesion or EPILEPTIFORM discharges on EEG",
+    "~classify it (below) and treat it (right)"
+   ],
+   "h": 132
+  },
+  {
+   "id": "tx",
+   "x": 685,
+   "y": 902,
+   "w": 300,
+   "kind": "ok",
+   "title": "Treatment",
+   "lines": [
     "**RECOMMEND** an antiseizure drug",
+    "• SHORT-TERM, to stop a seizure: a benzodiazepine, e.g. LORAZEPAM",
+    "• LONG-TERM, to prevent seizures: LEVETIRACETAM, LAMOTRIGINE, CARBAMAZEPINE",
     "• 1st drug → 2nd drug (switch or combine)",
     "• monitor side effects, interactions, levels",
-    "~how to choose: see the panel below"
-   ],
-   "h": 150
+    "~how to choose: see the panels below"
+   ]
   },
   {
    "id": "dr",
    "x": 685,
-   "y": 830,
+   "y": 1150,
    "w": 300,
    "kind": "bad",
    "title": "Drug-resistant epilepsy",
@@ -171,13 +189,12 @@
     "• REFER to a comprehensive EPILEPSY CENTRE (a 3rd drug alongside)",
     "• rule out pseudoresistance",
     "• presurgical workup → surgery or neurostimulation (vagus nerve, responsive)"
-   ],
-   "h": 150
+   ]
   },
   {
    "id": "classify",
    "x": 330,
-   "y": 1024,
+   "y": 1078,
    "w": 340,
    "kind": "plain",
    "title": "Classify it",
@@ -188,7 +205,7 @@
   {
    "id": "focal",
    "x": 15,
-   "y": 1148,
+   "y": 1356,
    "w": 200,
    "kind": "anti",
    "title": "FOCAL onset",
@@ -202,7 +219,7 @@
   {
    "id": "gen",
    "x": 230,
-   "y": 1148,
+   "y": 1356,
    "w": 200,
    "kind": "anti",
    "title": "GENERALIZED onset",
@@ -216,7 +233,7 @@
   {
    "id": "unk",
    "x": 445,
-   "y": 1148,
+   "y": 1356,
    "w": 200,
    "kind": "anti",
    "title": "UNKNOWN onset",
@@ -229,7 +246,7 @@
   {
    "id": "cause",
    "x": 660,
-   "y": 1148,
+   "y": 1356,
    "w": 325,
    "kind": "ana",
    "title": "By CAUSE",
@@ -270,11 +287,11 @@
   {
    "from": "seizure",
    "to": "ne",
-   "path": "M350 455H315",
+   "path": "M350 491H315",
    "label": "no",
    "label_at": [
     328,
-    446
+    482
    ]
   },
   {
@@ -289,11 +306,11 @@
   {
    "from": "provoked",
    "to": "prov",
-   "path": "M650 547H685",
+   "path": "M650 619H685",
    "label": "yes",
    "label_at": [
     672,
-    538
+    610
    ]
   },
   {
@@ -302,7 +319,7 @@
    "label": "yes",
    "label_at": [
     522,
-    501
+    573
    ]
   },
   {
@@ -311,38 +328,52 @@
    "label": "no",
    "label_at": [
     522,
-    601
+    673
    ]
   },
   {
    "from": "unprov",
    "to": "single",
-   "path": "M440 766V798H165V830",
+   "path": "M440 838V870H165V902",
    "label": "normal MRI + EEG",
    "label_at": [
     235,
-    788
+    860
    ]
   },
   {
    "from": "unprov",
    "to": "epi",
-   "path": "M560 766V798H500V830",
-   "label": "lesion or discharges",
+   "path": "M560 838V870H500V902",
+   "label": "lesion or epileptiform discharges",
    "label_at": [
-    640,
-    818
+    690,
+    860
    ]
   },
   {
    "from": "single",
    "to": "epi",
-   "path": "M315 905H350"
+   "path": "M315 968H350"
   },
   {
    "from": "epi",
+   "to": "tx",
+   "path": "M650 968H685",
+   "label": "treat",
+   "label_at": [
+    667,
+    959
+   ]
+  },
+  {
+   "from": "tx",
    "to": "dr",
-   "path": "M650 905H685"
+   "label": "2 drugs fail",
+   "label_at": [
+    880,
+    1128
+   ]
   },
   {
    "from": "epi",
@@ -351,22 +382,22 @@
   {
    "from": "classify",
    "to": "focal",
-   "path": "M500.0 1084V1116H115.0V1148"
+   "path": "M500.0 1138V1324H115.0V1356"
   },
   {
    "from": "classify",
    "to": "gen",
-   "path": "M500.0 1084V1116H330.0V1148"
+   "path": "M500.0 1138V1324H330.0V1356"
   },
   {
    "from": "classify",
    "to": "unk",
-   "path": "M500.0 1084V1116H545.0V1148"
+   "path": "M500.0 1138V1324H545.0V1356"
   },
   {
    "from": "classify",
    "to": "cause",
-   "path": "M500.0 1084V1116H822.5V1148"
+   "path": "M500.0 1138V1324H822.5V1356"
   }
  ],
  "panels": [
@@ -380,10 +411,10 @@
     "dose range, titration",
     "adherence, cost",
     "age",
-    "PREGNANCY: teratogenic"
+    "PREGNANCY: teratogenic · avoid valproate (highest malformation risk), phenytoin, several drugs together · better: levetiracetam, lamotrigine, carbamazepine"
    ],
-   "y": 1386,
-   "h": 176
+   "y": 1594,
+   "h": 216
   },
   {
    "x": 505,
@@ -396,8 +427,22 @@
     "cognitive impairment",
     "mortality: SUDEP (sudden unexpected death in epilepsy)"
    ],
-   "y": 1386,
-   "h": 176
+   "y": 1594,
+   "h": 216
+  },
+  {
+   "x": 15,
+   "w": 970,
+   "title": "Antiseizure drugs, by target",
+   "cols": 2,
+   "items": [
+    "SODIUM channel: phenytoin, carbamazepine, oxcarbazepine, lamotrigine, lacosamide",
+    "SV2A (vesicle release): levetiracetam",
+    "T-type CALCIUM channel: ethosuximide",
+    "GABA-A receptor: benzodiazepines, barbiturates",
+    "several mechanisms: valproate, topiramate"
+   ],
+   "y": 1830
   },
   {
    "x": 15,
@@ -409,7 +454,7 @@
     "labs and CT normal",
     "MRI: left temporal AVM + EEG discharge there"
    ],
-   "y": 1582
+   "y": 1966
   }
  ]
 }
