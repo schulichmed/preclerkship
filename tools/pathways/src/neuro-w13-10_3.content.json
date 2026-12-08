@@ -1,0 +1,638 @@
+{
+ "name": "where is the lesion overview",
+ "page_title": "Where is the lesion? Localization and weakness combined",
+ "title": "Where is the lesion: describe the problem, localize it, then give a differential. Rule out incoordination (the cerebellar system), then upper motor neuron levels (cortex, subcortex, brainstem, spinal cord) and lower motor neuron levels (anterior horn cell, root, plexus, nerve, neuromuscular junction, muscle), each with its pattern of weakness, signs and causes; both legs weak and difficulty speaking underneath. Combines the neurological localization and weakness localization charts.",
+ "col_w": 158,
+ "root": {
+  "title": "1 · DESCRIBE → 2 · LOCALIZE → 3 · DIFFERENTIAL",
+  "lines": [
+   "describe: onset (acute, subacute, chronic) · progressive, intermittent or stable · deficits (cognitive, motor, sensory, coordination)",
+   "the TEMPO predicts the lesion: hyperacute → ischemic stroke, hemorrhage · acute → trauma · subacute → inflammation, infection, tumour · chronic → tumour · localizing helps plan the right investigations",
+   "WEAKNESS: loss of voluntary movement from a break anywhere, cerebrum to muscle fibre · first rule out mimics: incoordination (cerebellar) · apraxia (cortical) · severe sensory loss (proprioceptive failure)",
+   "history: where (one limb, one side, both) · how (abrupt or gradual) · what is hard · sensory, speech or swallowing, pain, bowel or bladder",
+   "key clues: UMN vs LMN · associated signs · the PATTERN of weakness · exam: catch mild + side-to-side differences",
+   "power (MRC): 0 none · 1 flicker · 2 gravity eliminated · 3 full ANTIGRAVITY · 4 some resistance (4-, 4, 4+) · 5 full"
+  ]
+ },
+ "groups": [
+  {
+   "id": "g_coord",
+   "cols": [
+    0,
+    0
+   ],
+   "title": "INCOORDINATION",
+   "lines": [
+    "a weakness mimic: rule it out first"
+   ]
+  },
+  {
+   "id": "g_umn",
+   "cols": [
+    1,
+    4
+   ],
+   "title": "UPPER MOTOR NEURON (UMN)",
+   "lines": [
+    "• corticospinal tract cut: reflexes no longer suppressed",
+    "• spasticity · hyperreflexia · upgoing plantar (Babinski)",
+    "• no atrophy · no fasciculations",
+    "• PYRAMIDAL: arm extensors and leg flexors weak first",
+    "• e.g. triceps < biceps · dorsiflexion < plantar flexion"
+   ]
+  },
+  {
+   "id": "g_lmn",
+   "cols": [
+    5,
+    10
+   ],
+   "title": "LOWER MOTOR NEURON (LMN)",
+   "lines": [
+    "• atrophy: nerve no longer brings neurotrophic factors",
+    "• fasciculations possible (anterior horn cell, nerve): a motor unit fires on its own",
+    "• reflexes normal, ↓ or absent · tone normal · downgoing plantar",
+    "• the pattern fits the level"
+   ]
+  }
+ ],
+ "sections": [
+  "head",
+  "pat",
+  "clue",
+  "tx"
+ ],
+ "row_names": {
+  "pat": "PATTERN",
+  "clue": "LOOK FOR · SENSORY · PAIN",
+  "tx": "WHERE · CAUSES"
+ },
+ "columns": [
+  {
+   "id": "cereb",
+   "colour": "teal",
+   "head": [
+    [
+     [
+      "h",
+      "Cerebellar system",
+      [
+       "coordinates all movement"
+      ]
+     ]
+    ]
+   ],
+   "pat": [
+    [
+     [
+      "t",
+      "Ataxia, not weakness",
+      [
+       "~think alcohol intoxication"
+      ]
+     ]
+    ]
+   ],
+   "clue": [
+    [
+     [
+      "w",
+      "Cerebellar signs",
+      [
+       "• nystagmus",
+       "• dysarthria, dysphagia",
+       "• finger-to-nose, heel-to-shin ataxia",
+       "• rapid alternating movements (dysdiadochokinesia)",
+       "• gait, tandem walking"
+      ]
+     ]
+    ]
+   ],
+   "tx": [
+    [
+     [
+      "w",
+      "Slurred speech + right finger-to-nose ataxia",
+      [
+       "→ right cerebellum, or its pathway (internal capsule, thalamus, pons)",
+       "case: mother slurring words, language intact"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "cortex",
+   "colour": "purple",
+   "head": [
+    [
+     [
+      "h",
+      "Cortex",
+      [
+       "cortical signs"
+      ]
+     ]
+    ]
+   ],
+   "pat": [
+    [
+     [
+      "t",
+      "Hemiparesis, pyramidal",
+      [
+       "• face, arm > leg → middle cerebral artery (MCA)",
+       "• leg > face, arm → anterior cerebral artery (ACA)"
+      ]
+     ]
+    ]
+   ],
+   "clue": [
+    [
+     [
+      "w",
+      "Any ONE cortical sign",
+      [
+       "• aphasia",
+       "• neglect",
+       "• homonymous hemianopia",
+       "• headache, seizures",
+       "• sensory: potentially",
+       "• no pain"
+      ]
+     ]
+    ]
+   ],
+   "tx": [
+    [
+     [
+      "w",
+      "MCA: face + arm >> leg",
+      [
+       "• frontal → mostly motor",
+       "• parietal → mostly sensory",
+       "case: sudden (45 min), no speech but follows commands, right face droop, right arm NOT antigravity, leg only drifts, fields full, no neglect → expressive aphasia → LEFT frontal lobe, left MCA"
+      ]
+     ]
+    ],
+    [
+     [
+      "w",
+      "Stroke · tumour · multiple sclerosis (MS)",
+      []
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "subcortex",
+   "colour": "blue",
+   "head": [
+    [
+     [
+      "h",
+      "Subcortex",
+      [
+       "white matter tracts"
+      ]
+     ]
+    ]
+   ],
+   "pat": [
+    [
+     [
+      "t",
+      "Hemiparesis, pyramidal",
+      [
+       "• face = arm = leg → internal capsule"
+      ]
+     ]
+    ]
+   ],
+   "clue": [
+    [
+     [
+      "w",
+      "NO cortical signs",
+      [
+       "• PURE motor hemiparesis, or",
+       "• PURE sensory hemibody (face, arm, leg)",
+       "• ataxic hemiparesis"
+      ]
+     ]
+    ]
+   ],
+   "tx": [
+    [
+     [
+      "w",
+      "Internal capsule",
+      [
+       "motor AND sensory both possible"
+      ]
+     ]
+    ],
+    [
+     [
+      "w",
+      "Stroke · tumour · MS",
+      []
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "stem",
+   "colour": "magenta",
+   "head": [
+    [
+     [
+      "h",
+      "Brainstem",
+      [
+       "intrinsic brainstem lesion"
+      ]
+     ]
+    ]
+   ],
+   "pat": [
+    [
+     [
+      "t",
+      "Hemiparesis, pyramidal",
+      [
+       "~less often all four limbs"
+      ]
+     ]
+    ]
+   ],
+   "clue": [
+    [
+     [
+      "w",
+      "Cranial nerves, NO cortical signs",
+      [
+       "• vertigo + another symptom",
+       "• diplopia + another symptom",
+       "• cerebellar findings",
+       "• CROSSED: face one side, body the other"
+      ]
+     ]
+    ]
+   ],
+   "tx": [
+    [
+     [
+      "w",
+      "Stroke · MS · tumour",
+      []
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "cord",
+   "colour": "orange",
+   "head": [
+    [
+     [
+      "h",
+      "Spinal cord",
+      []
+     ]
+    ]
+   ],
+   "pat": [
+    [
+     [
+      "t",
+      "Paraparesis or quadriparesis",
+      [
+       "pyramidal, both sides below the lesion",
+       "case: weak legs · knees, ankles brisk · toes up · pinprick lost to the scapula"
+      ]
+     ]
+    ]
+   ],
+   "clue": [
+    [
+     [
+      "w",
+      "SENSORY LEVEL",
+      [
+       "• neck or back pain",
+       "• urinary symptoms"
+      ]
+     ]
+    ]
+   ],
+   "tx": [
+    [
+     [
+      "w",
+      "Trauma · disc herniation · tumour · epidural hemorrhage · MS",
+      []
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "ahc",
+   "colour": "slate",
+   "head": [
+    [
+     [
+      "h",
+      "Anterior horn cell",
+      []
+     ]
+    ]
+   ],
+   "pat": [
+    [
+     [
+      "t",
+      "Segmental",
+      [
+       "~LMN pattern"
+      ]
+     ]
+    ]
+   ],
+   "clue": [
+    [
+     [
+      "w",
+      "NO sensory loss",
+      [
+       "• no pain"
+      ]
+     ]
+    ]
+   ],
+   "tx": [
+    [
+     [
+      "w",
+      "Polio and polio-like",
+      [
+       "ALS: UMN signs too"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "root",
+   "colour": "olive",
+   "head": [
+    [
+     [
+      "h",
+      "Root(s)",
+      []
+     ]
+    ]
+   ],
+   "pat": [
+    [
+     [
+      "t",
+      "MYOTOMAL",
+      [
+       "• that root's reflex ↓",
+       "• several roots: more than one level, sometimes both sides"
+      ]
+     ]
+    ]
+   ],
+   "clue": [
+    [
+     [
+      "w",
+      "DERMATOMAL loss",
+      [
+       "• neck or back pain radiating into a limb"
+      ]
+     ]
+    ]
+   ],
+   "tx": [
+    [
+     [
+      "w",
+      "Disc herniation · foraminal stenosis",
+      [
+       "several (painful, sensory): cauda equina, infectious polyradiculitis, leptomeningeal cancer"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "plex",
+   "colour": "brown",
+   "head": [
+    [
+     [
+      "h",
+      "Plexus",
+      []
+     ]
+    ]
+   ],
+   "pat": [
+    [
+     [
+      "t",
+      "One limb",
+      [
+       "more muscles than one nerve or one root"
+      ]
+     ]
+    ]
+   ],
+   "clue": [
+    [
+     [
+      "w",
+      "Painful",
+      [
+       "• sensory usually"
+      ]
+     ]
+    ]
+   ],
+   "tx": [
+    [
+     [
+      "w",
+      "Trauma · tumour · inflammatory",
+      [
+       "e.g. brachial neuritis"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "nerve",
+   "colour": "teal",
+   "head": [
+    [
+     [
+      "h",
+      "Nerve",
+      []
+     ]
+    ]
+   ],
+   "pat": [
+    [
+     [
+      "t",
+      "One nerve, or many",
+      [
+       "• ONE nerve: that nerve's muscles (ulnar, radial, common peroneal, sciatic)",
+       "• MANY (polyneuropathy): length-dependent, symmetric, DISTAL, feet first",
+       "• or mononeuritis multiplex",
+       "case: 80 y, numb feet · ankle reflexes absent · pinprick lost to the knee"
+      ]
+     ]
+    ]
+   ],
+   "clue": [
+    [
+     [
+      "w",
+      "That nerve's area",
+      [
+       "or GLOVE AND STOCKING, prominent",
+       "• pain +/-"
+      ]
+     ]
+    ]
+   ],
+   "tx": [
+    [
+     [
+      "w",
+      "Nerve palsies · Guillain-Barré syndrome (GBS)",
+      []
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "nmj",
+   "colour": "blue",
+   "head": [
+    [
+     [
+      "h",
+      "Neuromuscular junction",
+      []
+     ]
+    ]
+   ],
+   "pat": [
+    [
+     [
+      "t",
+      "FLUCTUATING, descending",
+      [
+       "eyes first (ptosis, diplopia) → speech, swallowing"
+      ]
+     ]
+    ]
+   ],
+   "clue": [
+    [
+     [
+      "w",
+      "Sensation normal",
+      [
+       "• reflexes usually normal",
+       "• no pain"
+      ]
+     ]
+    ]
+   ],
+   "tx": [
+    [
+     [
+      "w",
+      "Myasthenia gravis",
+      []
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "muscle",
+   "colour": "purple",
+   "head": [
+    [
+     [
+      "h",
+      "Muscle",
+      []
+     ]
+    ]
+   ],
+   "pat": [
+    [
+     [
+      "t",
+      "Symmetric PROXIMAL",
+      [
+       "trunk, paraspinals, shoulder and hip girdle",
+       "case: 50 y, stairs + dressing hard · neck, deltoids, triceps, hips weak · reflexes, tone, sensation normal"
+      ]
+     ]
+    ]
+   ],
+   "clue": [
+    [
+     [
+      "w",
+      "No sensory loss",
+      [
+       "• reflexes often normal",
+       "• no pain"
+      ]
+     ]
+    ]
+   ],
+   "tx": [
+    [
+     [
+      "w",
+      "Polymyositis · dermatomyositis · muscular dystrophies",
+      []
+     ]
+    ]
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "title": "BOTH LEGS WEAK: could be any of",
+   "items": [
+    "parasagittal cortex (meningioma) · spinal cord · anterior horn cell · multilevel lumbosacral roots (stenosis) · polyneuropathy · myopathy",
+    "UMN signs → spinal cord: examine for a SENSORY LEVEL to aim the imaging",
+    "case: 58 y, 1 y worsening balance, left leg gives way, urinary frequency · arms normal · legs 4/4+, knees + ankles 3, toes UP · vibration ↓ at toes, pinprick ↓ over legs"
+   ],
+   "cols": 1
+  },
+  {
+   "title": "DIFFICULTY SPEAKING: dysarthria (slurred speech) or aphasia?",
+   "items": [
+    "dysarthria: language NORMAL (naming, comprehension, repetition, fluency intact) · any lost → APHASIA",
+    "anywhere on the speech path · CNS: cortex (mouth area), subcortex, thalamus, brainstem, cerebellum · PNS: nerve (recurrent laryngeal), neuromuscular junction (myasthenia), muscle",
+    "the company decides: cranial nerves, UMN or LMN, weakness, ataxia, sensory"
+   ],
+   "cols": 1
+  }
+ ]
+}

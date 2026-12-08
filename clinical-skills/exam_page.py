@@ -626,7 +626,19 @@ def landmarks(exam: Exam, key: str) -> str:
     alt = f"{html.escape(next(r[1] for r in exam.regions.values() if r[0] == key))} diagram" if caption else f"Landmarks to feel: {key}"
     return (f'<figure class="lm"><a href="img/{name}" target="_blank" rel="noopener">'
             f'<img src="img/{name}" alt="{alt}" loading="lazy"></a>'
-            f'<figcaption>{html.escape(caption) if caption else "Landmarks to feel · tap to enlarge"}</figcaption></figure>')
+            f'<figcaption>{html.escape(caption) if caption else "Landmarks to feel · tap to enlarge"}</figcaption></figure>'
+            + landmark_live(exam, key))
+
+
+def landmark_live(exam: Exam, key: str) -> str:
+    """The button under a landmark chart that also exists as an interactive page (region_text's
+    landmark_interactive: its path from the page), filled and labelled like the notes' one."""
+    href = exam.region_text.get(key, {}).get("landmark_interactive")
+    if not href:
+        return ""
+    return (f'<a class="lm-live" href="{html.escape(href)}" target="_blank" rel="noopener" '
+            f'title="In a new tab: focus a column or box, walk the chart\'s questions, or test yourself">'
+            f'▶ Interactive: focus, walk, test yourself</a>')
 
 
 def region_pictures(exam: Exam, key: str) -> str:
@@ -809,6 +821,7 @@ html{scroll-behavior:smooth}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px}
 @media (max-width:760px){.split{grid-template-columns:1fr}}
 .aside .lm{margin:0}.aside .lm img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+.lm-live{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:999px;background:var(--c,#4d5590);color:#fff;font-weight:600;font-size:12.5px;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.18)}.lm-live:hover{filter:brightness(1.1)}
 .aside figcaption{font-size:12px;color:var(--muted);margin-top:2px}
 .test.wide{grid-column:1/-1}
 .xprose{font-size:13.5px}.xprose ul{margin:4px 0;padding-left:20px}.xprose li{margin:2px 0}.xprose p{margin:6px 0}

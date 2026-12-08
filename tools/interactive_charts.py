@@ -331,6 +331,7 @@ def main() -> None:
         spec = json.loads(src.read_text())
         lec_id = re.sub(r"_\d+$", "", chart_id)
         week, num, name = names.get(lec_id, (int(re.search(r"-w(\d+)", lec_id).group(1)), "", lec_id))
+        name = spec.get("page_title", name)   # a second chart for one lecture can name its own page
         svg_name = spec["name"] + ".svg"
         svg, drawn[svg_name] = draw(args.repo, chart_id, spec, args.vault)
         covers = notes_embedding(args.vault, svg_name)
