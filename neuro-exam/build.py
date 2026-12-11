@@ -143,7 +143,8 @@ EXAM = exam_page.Exam(
     general_title="General approach", general_week="Every neuro exam",
     spine_heading="What to look for", spine_title="Before the manoeuvres", pearls_heading="Pearls", count_noun="manoeuvres",
     region_text={"lesion": {"count_noun": "levels", "spine_title": "The approach",
-                            "landmark_caption": "The approach to a neurological problem · tap to enlarge"}},
+                            "landmark_caption": "The approach and where weakness comes from, level by level · tap to enlarge",
+                            "landmark_interactive": "../pom2/charts/neuro-w13-10_3/"}},
 )
 
 # Hamzah Algodi's own demonstration videos (his permission, 2026-11); shown on the spine cards
