@@ -142,15 +142,27 @@ def para(lines):
     return u"".join(u"<p>%s</p>" % inline(l.strip()) for l in lines if l.strip())
 
 
+# A list item, bulleted (- or *) or numbered (1. or 1)). The outline notes
+# number the steps of a process and hang them under a bullet, or bullet the
+# parts of a numbered step, so one list can hold both kinds.
+LIST_ITEM = re.compile(r"^(\s*)(?:([-*])|(\d+)[.)])\s+(.*)$")
+
+
+def is_list_line(l):
+    return LIST_ITEM.match(l) is not None
+
+
 def bullets(lines):
     """A markdown list, nested by indent: the outline notes hang the
-    indications, contraindications and complications of a procedure under it."""
-    items = []                       # (depth, html)
+    indications, contraindications and complications of a procedure under it.
+    Each level is a <ul> or an <ol> by its first item, so numbered steps under
+    a bullet stay numbered instead of falling back to "1." paragraphs."""
+    items = []                       # (depth, start number or None, html)
     indents = []
     for l in lines:
         if not l.strip():
             continue
-        m = re.match(r"^(\s*)[-*]\s+(.*)$", l.expandtabs(4))
+        m = LIST_ITEM.match(l.expandtabs(4))
         if not m:
             continue
         width = len(m.group(1))
@@ -158,22 +170,39 @@ def bullets(lines):
             indents.pop()
         if not indents or width > indents[-1]:
             indents.append(width)
-        items.append((len(indents) - 1, inline(m.group(2))))
+        num = int(m.group(3)) if m.group(3) else None
+        items.append((len(indents) - 1, num, inline(m.group(4))))
 
-    out, depth = [u"<ul>"], 0
-    for i, (d, h) in enumerate(items):
+    def opener(num):
+        if num is None:
+            return u"<ul>"
+        return u"<ol>" if num == 1 else u'<ol start="%d">' % num
+
+    if not items:
+        return u"<ul></ul>"
+    tags = [u"</ol>" if items[0][1] is not None else u"</ul>"]
+    out, depth = [opener(items[0][1])], 0
+    for i, (d, num, h) in enumerate(items):
         d = min(d, depth + 1)        # an item cannot open two levels at once
         if i and d > depth:
-            out[-1] = out[-1][:-len(u"</li>")] + u"<ul>"
+            out[-1] = out[-1][:-len(u"</li>")] + opener(num)
+            tags.append(u"</ol>" if num is not None else u"</ul>")
         while depth > d:
-            out.append(u"</ul></li>")
+            out.append(tags.pop() + u"</li>")
             depth -= 1
         depth = d
+        # a bullet after numbered steps at the same indent (or the reverse)
+        # starts a new list, as markdown does, rather than taking the next number
+        closer = u"</ol>" if num is not None else u"</ul>"
+        if tags[-1] != closer:
+            out.append(tags.pop())
+            out.append(opener(num))
+            tags.append(closer)
         out.append(u"<li>%s</li>" % h)
     while depth > 0:
-        out.append(u"</ul></li>")
+        out.append(tags.pop() + u"</li>")
         depth -= 1
-    out.append(u"</ul>")
+    out.append(tags.pop())
     return u"".join(out)
 
 
@@ -287,7 +316,7 @@ def parse_callout(lines):
     title = inline(m.group(2).strip()) if m else ""
     body = [re.sub(r"^\s*>\s?", "", l) for l in lines[1:]]
     bl = [l for l in body if l.strip()]
-    if bl and all(re.match(r"^\s*[-*]\s+", l) for l in bl):
+    if bl and all(is_list_line(l) for l in bl):
         return {"t": "callout", "kind": kind, "title": title, "html": bullets(bl)}
     return {"t": "callout", "kind": kind, "title": title, "html": para(bl)}
 
@@ -345,7 +374,7 @@ def chart_of(path):
                 continue
             flush()
             stripped = [l for l in lines if l.strip()]
-            is_list = bool(stripped) and all(re.match(r"^\s*[-*]\s+", l) for l in stripped)
+            is_list = bool(stripped) and all(is_list_line(l) for l in stripped)
             pending = ("list" if is_list else "text", lines)
             continue
 
