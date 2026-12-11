@@ -120,13 +120,21 @@ function buildMap(host) {
   });
   /* a section shared by adjacent columns (column_pathway.py "spans"): one block below them */
   if (SPANS.length) row++;
+  /* spans that share columns stack in their own rows instead of landing on the same grid cell */
+  var base = row, maxRow = row, placed = [];
   SPANS.forEach(function (sp, i) {
     var b = el("div", "spanblk"); b.dataset.span = String(i);
     var sec = el("div", "sec"); sec.dataset.row = sp.section;
     sec.appendChild(el("div", "rowlabel", (S.row_names || {})[sp.section] || sp.section));
     var wrap = el("div", "stagewrap"); stages(wrap, { colour: "slate", s: sp.rows }, "s", false); sec.appendChild(wrap);
-    b.appendChild(sec); put(b, sp.cols);
+    b.appendChild(sec);
+    var c0 = sp.cols ? sp.cols[0] : 0, c1 = sp.cols ? sp.cols[1] : 1e9;
+    row = base;
+    while (placed.some(function (p) { return p.row === row && p.c0 <= c1 && c0 <= p.c1; })) row++;
+    placed.push({ row: row, c0: c0, c1: c1 }); maxRow = Math.max(maxRow, row);
+    put(b, sp.cols);
   });
+  row = maxRow;
   if (cut < ROWS.length) {
     row++;
     S.columns.filter(spanned).forEach(function (c) {
@@ -210,6 +218,27 @@ function drawLinks() {
   SPANS.forEach(function (sp, i) {
     var first = g.querySelector('[data-span="' + i + '"] .stage'); if (!first) return;
     var t = box(first).t;
+    /* stacked under an earlier span on the same columns: one arrow from that span, not lines through it */
+    var prev = -1;
+    SPANS.forEach(function (o, j) { if (j < i && o.cols[0] <= sp.cols[1] && sp.cols[0] <= o.cols[1]) prev = j; });
+    if (prev > -1) {
+      var pb = g.querySelectorAll('[data-span="' + prev + '"] .stage'), me = box(g.querySelector('[data-span="' + i + '"]'));
+      if (pb.length) path("M" + me.x + " " + box(pb[pb.length - 1]).b + "V" + (t - 1), "span:" + i, true);
+      return;
+    }
+    if (SPANS.some(function (o, j) { return j > i && o.cols[0] <= sp.cols[1] && sp.cols[0] <= o.cols[1]; })) {
+      /* the continuation below starts under the last span on these columns */
+      var last = i; SPANS.forEach(function (o, j) { if (j > i && o.cols[0] <= sp.cols[1] && sp.cols[0] <= o.cols[1]) last = j; });
+      var lastAll = g.querySelectorAll('[data-span="' + last + '"] .stage');
+      S.columns.slice(sp.cols[0], sp.cols[1] + 1).forEach(function (c) {
+        var col = q("c:" + c.id), st = col && col.querySelectorAll(".stage"); if (!st || !st.length) return;
+        var x = box(col.querySelector(".colhead")).x;
+        path("M" + x + " " + box(st[st.length - 1]).b + "V" + (t - 1), "c:" + c.id, true);
+        var cont = g.querySelector('.col.cont[data-k="c:' + c.id + '"] .stage');
+        if (cont && lastAll.length) path("M" + x + " " + box(lastAll[lastAll.length - 1]).b + "V" + (box(cont).t - 1), "c:" + c.id, true);
+      });
+      return;
+    }
     S.columns.slice(sp.cols[0], sp.cols[1] + 1).forEach(function (c) {
       var col = q("c:" + c.id), st = col && col.querySelectorAll(".stage"); if (!st || !st.length) return;
       var x = box(col.querySelector(".colhead")).x;
