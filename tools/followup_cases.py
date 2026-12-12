@@ -28,11 +28,13 @@ Spec fields
     preamble  {"title", "html"} - "The case" or "The case - <name>", or the
               parent's own shared preamble copied exactly
 
-Only an empty preamble is filled: a question that has gained one of its own
+Only an empty preamble, or one that is only a "(case text as above)" pointer,
+is filled: a question that has gained one of its own
 since the spec was written is reported and left alone.
 """
 
 import json
+import re
 from pathlib import Path
 
 SPEC_DIR = Path("tools/followup_cases")
@@ -45,6 +47,17 @@ def load_specs() -> list[dict]:
         with open(path, encoding="utf-8") as fh:
             specs.extend(json.load(fh))
     return specs
+
+
+# A vault case box that only points back at an earlier question carries no
+# case; it is replaced like an empty one.
+PLACEHOLDERS = ("(case text as above)",)
+
+
+def is_placeholder(preamble: dict) -> bool:
+    """True when the preamble's text is only a pointer to an earlier case."""
+    text = re.sub(r"<[^>]+>", "", preamble.get("html", "")).strip().lower()
+    return text in PLACEHOLDERS
 
 
 def main() -> None:
@@ -64,7 +77,7 @@ def main() -> None:
                 continue
             if q.get("preamble") == s["preamble"]:
                 continue
-            if q.get("preamble"):
+            if q.get("preamble") and not is_placeholder(q["preamble"]):
                 print(f"  KEPT    {s['qid']}: it has a preamble of its own now")
                 continue
             q["preamble"] = s["preamble"]
