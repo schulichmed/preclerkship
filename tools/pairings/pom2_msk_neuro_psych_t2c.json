@@ -141,7 +141,35 @@
  {
   "qid": "hippo-msk-Q53",
   "bank": "pom2/data/questions/msk.json",
-  "skip": "one row needs two answers (key \"D - i & ii\": ILD -> SLE and scleroderma) and the bank already red-flags that key as wrong"
+  "stem": "<p><strong>Match each complication to the connective tissue disease it is most characteristic of.</strong></p>",
+  "pairs": {
+   "leftLabel": "Complication",
+   "rightLabel": "Disease",
+   "items": [
+    {
+     "left": "Aspiration, arrhythmia, adenocarcinoma",
+     "right": "Inflammatory myositis"
+    },
+    {
+     "left": "MALT lymphoma",
+     "right": "Sjogren's"
+    },
+    {
+     "left": "Hypertension, atherosclerosis, diabetes and strokes",
+     "right": "SLE"
+    },
+    {
+     "left": "Renal crisis",
+     "right": "Scleroderma"
+    }
+   ]
+  },
+  "answer": "<p><strong>The pairings:</strong></p><table><thead><tr><th>Complication</th><th>Disease</th></tr></thead><tbody><tr><td>Aspiration, arrhythmia, adenocarcinoma</td><td>Inflammatory myositis</td></tr><tr><td>MALT lymphoma</td><td>Sjogren's</td></tr><tr><td>Hypertension, atherosclerosis, diabetes and strokes</td><td>SLE</td></tr><tr><td>Renal crisis</td><td>Scleroderma</td></tr></tbody></table><p><em>From 06 - Connective Tissue Disorders</em> (Week 11). Each complication is a signature of one disease:</p><ul><li><strong>Inflammatory myositis</strong>: swallowing muscle (aspiration) and cardiac muscle (arrhythmia) involvement, and dermatomyositis in older adults may be paraneoplastic (adenocarcinoma of the ovary, stomach, lung or cervix).</li><li><strong>Sjogren's</strong>: higher risk of B-cell lymphoma, specifically <strong>MALT lymphoma</strong>.</li><li><strong>SLE</strong>: about a <strong>50-fold rise in cardiovascular events</strong>; accelerated atherosclerosis is the later cause of death, worsened by steroids.</li><li><strong>Scleroderma</strong>: renal crisis in about 15% of diffuse disease (anti-RNA polymerase), now less deadly thanks to ACE inhibitors.</li></ul><p>The source also listed <strong>interstitial lung disease</strong> and keyed it to SLE and scleroderma. The lecture ties ILD to scleroderma (anti-Scl-70), myositis (anti-Jo-1) and, rarely, Sjogren's, and not to SLE, so it has no single match and is left out of the pairing.</p>",
+  "drop_flags": [
+   "A matching question scored as one letter",
+   "The key looks wrong on D"
+  ],
+  "note": "HippoNotes prose key \"A - iii, B - iv, C - i, D - i & ii, E - ii\" (letters=complications, numerals=disease list); row D (ILD) dropped, see 06 - Connective Tissue Disorders. Reader report #401."
  },
  {
   "qid": "hippo-msk-Q55",
