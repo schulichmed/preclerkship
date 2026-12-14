@@ -579,10 +579,27 @@ def problems_for(exam: Exam, rows: list[dict], num: int, key: str) -> list[dict]
     return [{"name": k, "tests": v} for k, v in problems.items()]
 
 
+def frame_style(exam: Exam, name: str) -> str:
+    """Return a style attribute with the animation page's frame aspect ratio, or "" if it sets none.
+
+    Parameters
+    ----------
+    exam : Exam
+        The exam whose img/ folder holds the page.
+    name : str
+        The animation page's file name in img/.
+    """
+    text = (exam.folder / "img" / name).read_text(encoding="utf-8")
+    m = re.search(r'<meta name="frame-aspect" content="(\d+)/(\d+)">', text)
+    return f' style="aspect-ratio:{m.group(1)}/{m.group(2)}"' if m else ""
+
+
 def card(exam: Exam, t: dict) -> str:
     """Render one test card."""
     # a picture ending in .html is an animation page (with its own play/pause), shown in an iframe
-    media = (f'<iframe class="anim" src="img/{t["img"]}" title="{html.escape(t["name"])} animation" loading="lazy"></iframe>'
+    # shaped by the page's <meta name="frame-aspect" content="w/h">
+    media = (f'<iframe class="anim" src="img/{t["img"]}" title="{html.escape(t["name"])} animation" loading="lazy"'
+             f'{frame_style(exam, t["img"])}></iframe>'
              if t.get("img", "").endswith(".html") else
              f'<img src="img/{t["img"]}" alt="{html.escape(t["name"])}" loading="lazy">')
     img = (f'<details class="acc moves pic"><summary>Picture</summary><div>{media}</div></details>'
