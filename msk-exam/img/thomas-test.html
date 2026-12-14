@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="frame-aspect" content="370/290">
+<title>Thomas test animation</title>
+<!--
+Purpose: Looping side-view animation of the Thomas test for the MSK exam page's "Thomas test"
+         picture. Alternates a normal loop (thigh stays on the table) with a positive loop
+         (hip flexion contracture: the thigh lifts once the lumbar lordosis is flattened).
+         Only control: play/pause.
+Mechanism shown: a tight iliopsoas is hidden at rest by extra lumbar lordosis (anterior pelvic
+         tilt). Hugging the other knee tilts the pelvis back and flattens the low back, so the
+         contracture can no longer be hidden and the tested thigh rises.
+Shown in: msk-exam/index.html, inside the test card's Picture accordion (iframe), via
+          clinical-skills/exam_page.py card().
+-->
+<style>
+:root{color-scheme:light;--ink:#17140f;--soft:#5c564d;--red:#c8371e;--tight:#8e2414;--bone:#efe6d2;--boneline:#7d7058;--skin:#e2d8cc;--skin2:#d3c7b8;--blue:#1f5fd1;--line:#e4ded6;--table:#b9c3cc}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:var(--ink);font:14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column}
+svg{flex:1;min-height:0;width:100%;display:block}
+.bar{display:flex;align-items:center;gap:10px;padding:6px 8px;border-top:1px solid var(--line)}
+button{font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif;min-height:36px;min-width:76px;padding:0 12px;border-radius:8px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#cap{color:var(--soft);font-size:13px}
+#cap b{color:var(--ink)}
+</style>
+</head>
+<body>
+<svg id="fig" viewBox="0 98 370 192" role="img" aria-label="Side view of a patient lying on their back for the Thomas test. They hug one knee to the chest, flattening the low back. Normally the other thigh stays on the table; with a hip flexion contracture (tight iliopsoas) it lifts off."></svg>
+<div class="bar"><button id="play" type="button">Pause</button><span id="cap"></span></div>
+<script>
+{
+const svg=document.getElementById('fig'),$=id=>document.getElementById(id);
+const S={t:0,play:!matchMedia('(prefers-reduced-motion: reduce)').matches,speed:.19};
+const TAB=250,H={x:184,y:236},T=86,SH=86,C=25;   // table top, hip joint, thigh, shank, contracture (deg)
+const rad=d=>d*Math.PI/180,clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>v*v*(3-2*v),lerp=(a,b,t)=>a+(b-a)*t;
+const P=o=>`${o.x.toFixed(1)},${o.y.toFixed(1)}`;
+const lab=(x,y,an,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${an}" font-size="${o.fs||12}" font-weight="${o.fw||700}" fill="${o.fill||'var(--ink)'}">${t}</text>`;
+const lead=(a,b,c)=>`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${c}" stroke-width="1.2"/><circle cx="${b.x}" cy="${b.y}" r="2.6" fill="${c}" stroke="#fff"/>`;
+
+function draw(){
+  const pos=Math.floor(S.t)%2===1,u=S.t%1;
+  // hug: knee to chest, then back down
+  const h=u<.7?ease(clamp((u-.1)/.3)):ease(1-clamp((u-.76)/.18));
+  // lumbar gap: normal lordosis 5, masking lordosis 11 when positive; flattens as the pelvis tilts back
+  const gap=(pos?11:5)*(1-h);
+  const tilt=lerp(pos?C*.6:6,-4,h);                  // pelvic tilt (deg, + = anterior)
+  const a=pos?C*h:0;                                 // tested thigh lift above the table (deg)
+  // tested (near) leg: thigh up a, heel stays on the table
+  const K={x:H.x+T*Math.cos(rad(a)),y:H.y-T*Math.sin(rad(a))};
+  const dy=H.y-K.y,F={x:K.x+Math.sqrt(SH*SH-dy*dy),y:H.y};
+  // hugged (far) leg: hip flexes to 120, knee to 135
+  const al=rad(120*h),kf=rad(135*h);
+  const K2={x:H.x+T*Math.cos(al),y:H.y-T*Math.sin(al)};
+  const F2={x:K2.x+SH*Math.cos(al-kf),y:K2.y-SH*Math.sin(al-kf)};
+  // arm from shoulder to the hugged shin
+  const sh={x:78,y:222},rest={x:150,y:238},grip={x:lerp(K2.x,F2.x,.22),y:lerp(K2.y,F2.y,.22)+2};
+  const hand={x:lerp(rest.x,grip.x,h),y:lerp(rest.y,grip.y,h)};
+  const elbow={x:(sh.x+hand.x)/2-6*h,y:Math.max(sh.y,hand.y)+10-18*h};
+  // body outline with the lumbar arch
+  const back=`M38,${TAB} L118,${TAB} Q148,${TAB-2*gap} 176,${TAB} L214,${TAB}`;
+  const body=`M28,214 Q60,206 112,210 Q160,212 ${H.x+6},${H.y-20} L214,${TAB} L176,${TAB} Q148,${TAB-2*gap} 118,${TAB} L38,${TAB} Q22,238 28,214Z`;
+  // iliopsoas: lumbar spine -> over the front of the hip -> lesser trochanter
+  const L={x:150,y:232},LT={x:H.x+16*Math.cos(rad(a)),y:H.y-16*Math.sin(rad(a))+5};
+  const ip=`M${P(L)} Q${H.x-6},${H.y-24} ${P(LT)}`;
+  const tight=pos;
+
+  let s=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker></defs>
+  <rect x="0" y="${TAB}" width="370" height="12" rx="3" fill="var(--table)"/>
+  <rect x="20" y="${TAB+12}" width="8" height="24" fill="var(--table)"/><rect x="342" y="${TAB+12}" width="8" height="24" fill="var(--table)"/>
+  <g stroke="var(--skin2)" stroke-linecap="round" fill="none">
+    <polyline points="${P(H)} ${P(K2)} ${P(F2)}" stroke-width="30"/>
+  </g>
+  <g stroke="var(--boneline)" stroke-linecap="round" fill="none" opacity=".55"><polyline points="${P(H)} ${P(K2)} ${P(F2)}" stroke-width="6"/></g>
+  <path d="${body}" fill="var(--skin)"/>
+  <circle cx="22" cy="226" r="19" fill="var(--skin)"/>
+  <path d="M60,228 Q100,226 120,228 Q148,${232-2*gap} 176,232" fill="none" stroke="var(--boneline)" stroke-width="4" stroke-dasharray="6 3" stroke-linecap="round"/>
+  <g transform="translate(${H.x-8} ${H.y-8}) rotate(${-tilt})"><ellipse cx="0" cy="0" rx="24" ry="12" fill="var(--bone)" stroke="var(--boneline)" stroke-width="1.4"/><circle cx="-22" cy="-4" r="2.5" fill="var(--boneline)"/><circle cx="22" cy="-6" r="2.5" fill="var(--boneline)"/></g>
+  <g stroke="var(--skin)" stroke-linecap="round" fill="none">
+    <polyline points="${P(H)} ${P(K)} ${P(F)}" stroke-width="30"/>
+  </g>
+  <g stroke="var(--boneline)" stroke-linecap="round" fill="none"><polyline points="${P(H)} ${P(K)} ${P(F)}" stroke-width="9"/></g>
+  <g stroke="var(--bone)" stroke-linecap="round" fill="none"><polyline points="${P(H)} ${P(K)} ${P(F)}" stroke-width="6"/></g>
+  <circle cx="${H.x}" cy="${H.y}" r="6" fill="var(--bone)" stroke="var(--boneline)"/>
+  <path d="${ip}" fill="none" stroke="${tight?'var(--tight)':'var(--red)'}" stroke-width="${tight?6:5}" stroke-linecap="round" opacity=".9"/>
+  <polyline points="${P(sh)} ${P(elbow)} ${P(hand)}" fill="none" stroke="var(--skin2)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="${hand.x}" cy="${hand.y}" r="7" fill="var(--skin2)"/>`;
+
+  // labels
+  const ipt=tight?'Iliopsoas (tight)':'Iliopsoas',ipc=tight?'var(--tight)':'var(--red)';
+  s+=lab(362,284,'end',ipt,{fill:ipc})+lead({x:362-ipt.length*6.7-4,y:280},{x:(L.x+H.x)/2-4,y:H.y-17},ipc);
+  const lt=h<.4?(gap>7?'Extra lordosis masks it':'Normal lumbar curve'):'Low back flat on table';
+  s+=lab(12,284,'start',lt,{fw:h<.4?400:700,fill:h<.4?'var(--soft)':'var(--blue)'})+lead({x:12+lt.length*6.5+4,y:280},{x:148,y:TAB-Math.max(1,gap)},'var(--blue)');
+  if(h>.5) s+=lab(K2.x-20,K2.y+4,'end','Hugs knee',{fw:700})+lab(K2.x-20,K2.y+18,'end','to chest',{fw:700});
+  if(h>.6){
+    if(pos){
+      const r=44,e={x:H.x+r*Math.cos(rad(a)),y:H.y-r*Math.sin(rad(a))};
+      s+=`<path d="M${H.x+r},${H.y} A${r},${r} 0 0 0 ${P(e)}" fill="none" stroke="var(--blue)" stroke-width="2"/>`
+        +`<line x1="${H.x}" y1="${H.y}" x2="${H.x+r+30}" y2="${H.y}" stroke="var(--blue)" stroke-width="1.2" stroke-dasharray="4 3"/>`
+        +lab(362,110,'end','Thigh lifts off the table',{fs:13,fw:800,fill:'var(--blue)'})
+        +lab(362,126,'end','= hip flexion contracture',{fw:400,fill:'var(--soft)'})
+        +`<path d="M300,132 Q296,152 ${K.x-6},${K.y-18}" fill="none" stroke="var(--blue)" stroke-width="2" marker-end="url(#ar)"/>`;
+    } else {
+      s+=lab(362,186,'end','Thigh stays on the table',{fs:13,fw:800,fill:'var(--blue)'})
+        +lab(362,202,'end','no contracture',{fw:400,fill:'var(--soft)'});
+    }
+  }
+  svg.innerHTML=s;
+  $('cap').innerHTML=pos?'<b>Positive</b> · other thigh lifts: hip flexion contracture':'<b>Normal</b> · other thigh stays flat on the table';
+}
+
+$('play').addEventListener('click',()=>{S.play=!S.play;$('play').textContent=S.play?'Pause':'Play'});
+$('play').textContent=S.play?'Pause':'Play';
+if(!S.play)S.t=1.55;   // still frame: positive, knee hugged
+let last=performance.now();
+function tick(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(S.play){S.t=(S.t+dt*S.speed)%2;draw()}
+  requestAnimationFrame(tick);
+}
+draw();requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

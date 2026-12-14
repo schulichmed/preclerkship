@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="frame-aspect" content="320/410">
+<title>Trendelenburg gait animation</title>
+<!--
+Purpose: Looping animation of Trendelenburg gait (posterior view) for the MSK exam page's
+         "Trendelenburg sign" picture. Right gluteus medius/minimus weak; alternates
+         3 uncompensated steps (left hip drops) with 3 compensated steps (trunk lurch to
+         the right). Only control: play/pause.
+Shown in: msk-exam/index.html, inside the test card's Picture accordion (iframe), via
+          clinical-skills/exam_page.py card().
+-->
+<style>
+:root{color-scheme:light;--ink:#17140f;--soft:#5c564d;--red:#c8371e;--weak:#f3c6bb;--min:#8e2414;--nerve:#e3a600;--piri:#b0673a;--bone:#efe6d2;--boneline:#7d7058;--skin:#e2d8cc;--blue:#1f5fd1;--line:#e4ded6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:var(--ink);font:14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column}
+svg{flex:1;min-height:0;width:100%;display:block}
+.bar{display:flex;align-items:center;gap:10px;padding:6px 8px;border-top:1px solid var(--line)}
+button{font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif;min-height:36px;min-width:76px;padding:0 12px;border-radius:8px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#cap{color:var(--soft);font-size:13px}
+#cap b{color:var(--ink)}
+</style>
+</head>
+<body>
+<svg id="fig" viewBox="10 20 320 360" role="img" aria-label="Posterior view of a person walking with weak right gluteus medius and minimus: during right single-leg stance the left side of the pelvis drops; in the compensated pattern the trunk leans over the right hip instead"></svg>
+<div class="bar"><button id="play" type="button">Pause</button><span id="cap"></span></div>
+<script>
+{
+const svg=document.getElementById('fig'),$=id=>document.getElementById(id);
+const S={t:.25,play:!matchMedia('(prefers-reduced-motion: reduce)').matches,weak:'R',speed:.45};
+const G=440,HY=232,HW=40,T=96,SH=100,TL=128,CX=200,K=1;
+const VB=[10,20,320,360],XL=VB[0]+8,XR=VB[0]+VB[2]-8,YT=VB[1];
+const rad=d=>d*Math.PI/180,lerp=(a,b,t)=>a+(b-a)*t;
+const mode=()=>Math.floor(S.t/3)%2?'c':'u';   // 3 steps each, switching at double support
+
+function pose(p,m){
+  const w=Math.sin(2*Math.PI*p);
+  const lR=Math.max(0,w)**1.3,lL=Math.max(0,-w)**1.3;
+  const weak=s=>S.weak===s;
+  const drop=s=>weak(s)?(m==='u'?15:3):4;          // normal swing-side drop about 4-5 degrees
+  const leanAmt=s=>weak(s)&&m==='c'?14:1;
+  const tilt=lR*drop('R')-lL*drop('L');            // + = left side lower
+  const lean=lR*leanAmt('R')-lL*leanAmt('L');      // + = toward right
+  const a=rad(tilt);
+  const cx=CX+(lR-lL)*(10+(m==='c'?Math.abs(lean)*.5:0));
+  const cy=HY+HW*Math.abs(Math.sin(a))+2*Math.cos(4*Math.PI*p);   // pelvis pivots about the stance hip
+  const hipR={x:cx+HW*Math.cos(a),y:cy-HW*Math.sin(a)};
+  const hipL={x:cx-HW*Math.cos(a),y:cy+HW*Math.sin(a)};
+  const footR={x:CX+30+(lR<.01?(hipR.x-CX-40)*.6:0),y:G-30*lL};
+  const footL={x:CX-30+(lL<.01?(hipL.x-CX+40)*.6:0),y:G-30*lR};
+  return {w,lR,lL,tilt,lean,a,cx,cy,hipR,hipL,footR,footL};
+}
+function knee(h,f,side){
+  const d=Math.hypot(f.x-h.x,f.y-h.y),k=T/(T+SH),bend=Math.max(0,T+SH-d);
+  return {x:lerp(h.x,f.x,k)+side*Math.min(8,bend*.35),y:lerp(h.y,f.y,k)};
+}
+const rot=(c,v,ang)=>({x:c.x+v.x*Math.cos(ang)-v.y*Math.sin(ang),y:c.y+v.x*Math.sin(ang)+v.y*Math.cos(ang)});
+const P=o=>`${o.x.toFixed(1)},${o.y.toFixed(1)}`;
+
+function draw(){
+  const m=mode(),p=S.t%1,q=pose(p,m),a=-q.a,C={x:q.cx,y:q.cy};
+  const kR=knee(q.hipR,q.footR,1),kL=knee(q.hipL,q.footL,-1);
+  const base={x:q.cx,y:q.cy-18},lr=rad(q.lean);
+  const neck={x:base.x+TL*Math.sin(lr),y:base.y-TL*Math.cos(lr)};
+  const sh=s=>({x:neck.x+s*54*Math.cos(lr),y:neck.y+s*54*Math.sin(lr)+10});
+  const shR=sh(1),shL=sh(-1);
+  const head={x:neck.x+34*Math.sin(lr),y:neck.y-34*Math.cos(lr)};
+  const hand=(s,o)=>({x:o.x+s*8+90*Math.sin(lr*.4),y:o.y+118});
+  const hR=hand(1,shR),hL=hand(-1,shL);
+  const sg=L=>L==='L'?-1:1,loc=(L,x,y)=>rot(C,{x:sg(L)*x,y},a);
+  const troch=(L,h)=>({x:h.x+sg(L)*22,y:h.y+2});
+  // gluteus medius: outer ilium between anterior and posterior gluteal lines -> lateral greater trochanter
+  const med=(L,h)=>{const r=(x,y)=>P(loc(L,x,y));return `M${r(20,-46)} Q${r(34,-66)} ${r(60,-44)} Q${r(70,-16)} ${P(troch(L,h))} Q${r(34,-20)} ${r(20,-46)}Z`};
+  // gluteus minimus: deep, between anterior and inferior gluteal lines -> anterior greater trochanter
+  const min=(L,h)=>{const r=(x,y)=>P(loc(L,x,y));return `M${r(36,-38)} Q${r(50,-50)} ${r(62,-32)} Q${r(64,-10)} ${P({x:h.x+sg(L)*17,y:h.y-1})} Q${r(40,-14)} ${r(36,-38)}Z`};
+  // piriformis: anterior sacrum -> greater sciatic foramen -> tip of greater trochanter
+  const piri=(L,h)=>`M${P(loc(L,8,-8))} Q${P(loc(L,28,-6))} ${P({x:h.x+sg(L)*20,y:h.y-3})}`;
+  // superior gluteal nerve: greater sciatic foramen above piriformis, between medius and minimus, on to TFL
+  const nerve=L=>{const r=(x,y)=>P(loc(L,x,y));return {
+    d1:`M${r(14,-18)} Q${r(22,-20)} ${r(30,-22)}`,
+    d2:`M${r(30,-22)} Q${r(36,-40)} ${r(48,-50)} M${r(30,-22)} Q${r(44,-28)} ${r(56,-24)} M${r(56,-24)} Q${r(64,-20)} ${r(70,-14)}`,
+    cut:loc(L,24,-21),pt:loc(L,30,-22),tfl:loc(L,70,-14)}};
+  const nerveSvg=L=>{const n=nerve(L),bad=S.weak===L;
+    return `<g fill="none" stroke-linecap="round"><path d="${n.d1}" stroke="var(--nerve)" stroke-width="3.2"/>
+    <path d="${n.d2}" ${bad?'stroke="var(--boneline)" stroke-dasharray="3 3"':'stroke="var(--nerve)"'} stroke-width="2.4"/>
+    ${bad?`<path d="M${n.cut.x-5},${n.cut.y-5}l10,10m0,-10l-10,10" stroke="var(--red)" stroke-width="3"/>`:''}</g>`};
+  const ilium=k=>{const v=(x,y)=>`${k*x} ${y}`;
+    return `M${v(14,-34)} Q${v(30,-68)} ${v(58,-48)} L${v(64,-30)} Q${v(56,-18)} ${v(54,-8)} Q${v(58,8)} ${v(46,20)} L${v(38,36)} Q${v(28,40)} ${v(24,32)} L${v(22,10)} Q${v(30,-2)} ${v(16,-14)}Z`};
+  const weakS=S.weak,loadW=weakS==='R'?q.lR:q.lL;
+  const mstroke=s=>weakS===s?'stroke="var(--red)" stroke-dasharray="4 3" stroke-width="1.5"':'stroke="none"';
+  const lab=(x,y,an,t,o={})=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}" font-size="${o.fs||12}" font-weight="${o.fw||700}" fill="${o.fill||'var(--ink)'}"${o.to?` data-to="${o.to.x.toFixed(1)},${o.to.y.toFixed(1)}" data-c="${o.c}"`:''}>${t}</text>`;
+  const TOP=YT+40,LH=15;
+  // healthy-side anatomy labels, each near its target's height
+  const anat=()=>{
+    const L=weakS==='L'?'R':'L',n=nerve(L),hip=L==='L'?q.hipL:q.hipR,x=L==='L'?XL:XR,an=L==='L'?'start':'end';
+    const it=[['Glut. medius','var(--red)',loc(L,46,-52)],['Glut. minimus','var(--min)',loc(L,58,-30)],
+      ['Sup. gluteal n.','var(--nerve)',n.pt],['to TFL','var(--nerve)',n.tfl],['Piriformis','var(--piri)',loc(L,26,-6)]];
+    let out=lab(x,TOP,an,'Glut. maximus removed',{fs:11,fw:400,fill:'var(--soft)'}),top=TOP+LH*1.3,y=top;
+    it.sort((u,v)=>u[2].y-v[2].y);
+    const ys=it.map(v=>{const yy=Math.max(v[2].y+4,y);y=yy+LH;return yy});
+    const over=ys[ys.length-1]-(hip.y+6);
+    if(over>0)ys.forEach((v,i)=>ys[i]=Math.max(top+i*LH,v-over));
+    it.forEach((v,i)=>out+=lab(x,ys[i],an,v[0],{to:v[2],c:v[1]}));
+    return out;
+  };
+  const sideCol=()=>{
+    const x=weakS==='L'?XL:XR,an=weakS==='L'?'start':'end';let y=TOP,out='';
+    if(Math.abs(q.lean)>7){out+=lab(x,y,an,'Trunk lurches over',{fs:13,fw:800,fill:'var(--blue)'})+lab(x,y+LH,an,'the weak stance hip',{fw:400,fill:'var(--soft)'});y+=LH*2.5}
+    if(loadW>.5){const to={to:loc(weakS,48,-50),c:'var(--red)'};
+      out+=lab(x,y,an,'Weak glut med/min',{fs:13,fw:800,fill:'var(--red)'})+lab(x,y+LH,an,"stance side can't hold",{fw:400,fill:'var(--soft)',...to})}
+    return out;
+  };
+  const lowSide=q.tilt>0?'L':'R',lowHip=lowSide==='L'?q.hipL:q.hipR,highHip=lowSide==='L'?q.hipR:q.hipL;
+  const showDrop=Math.abs(q.tilt)>7,showLean=Math.abs(q.lean)>7;
+  const dx=lowSide==='L'?-38:38;
+
+  svg.innerHTML=`
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker></defs>
+  <text x="${XL}" y="${YT+16}" font-size="13" fill="var(--soft)" font-weight="600">Left</text>
+  <text x="${XR}" y="${YT+16}" font-size="13" fill="var(--soft)" font-weight="600" text-anchor="end">Right</text>
+  <g stroke="var(--skin)" stroke-linecap="round" fill="none">
+    <polyline points="${P(shL)} ${P({x:lerp(shL.x,hL.x,.5)-4,y:lerp(shL.y,hL.y,.5)})} ${P(hL)}" stroke-width="22"/>
+    <polyline points="${P(shR)} ${P({x:lerp(shR.x,hR.x,.5)+4,y:lerp(shR.y,hR.y,.5)})} ${P(hR)}" stroke-width="22"/>
+    <polyline points="${P(q.hipL)} ${P(kL)} ${P(q.footL)}" stroke-width="40"/>
+    <polyline points="${P(q.hipR)} ${P(kR)} ${P(q.footR)}" stroke-width="40"/>
+    <polygon points="${P(shL)} ${P(shR)} ${P(rot(C,{x:60,y:-30},a))} ${P(rot(C,{x:64,y:12},a))} ${P(rot(C,{x:-64,y:12},a))} ${P(rot(C,{x:-60,y:-30},a))}" fill="var(--skin)" stroke-width="18" stroke-linejoin="round"/>
+  </g>
+  <circle cx="${head.x}" cy="${head.y}" r="25" fill="var(--skin)"/>
+  <line x1="${base.x}" y1="${base.y+6}" x2="${neck.x}" y2="${neck.y}" stroke="var(--boneline)" stroke-width="5" stroke-dasharray="7 3" stroke-linecap="round"/>
+  <g transform="translate(${C.x} ${C.y}) rotate(${-q.tilt})">
+    <path d="${ilium(-1)} ${ilium(1)}" fill="var(--bone)" stroke="var(--boneline)" stroke-width="1.5"/>
+    <path d="M-16 -38 L16 -38 L7 16 L2 26 L-2 26 L-7 16Z" fill="var(--bone)" stroke="var(--boneline)" stroke-width="1.2"/>
+    <path d="M-8 -26h16M-7 -14h14M-6 -2h12" stroke="var(--boneline)" stroke-width="1"/>
+  </g>
+  ${[['var(--boneline)',12,11],['var(--bone)',9,8]].map(([c,w1,w2])=>`<g stroke="${c}" stroke-linecap="round" fill="none">
+    <polyline points="${P(q.hipL)} ${P({x:q.hipL.x-18,y:q.hipL.y+8})} ${P(kL)}" stroke-width="${w1}"/>
+    <polyline points="${P(q.hipR)} ${P({x:q.hipR.x+18,y:q.hipR.y+8})} ${P(kR)}" stroke-width="${w1}"/>
+    <line x1="${kL.x}" y1="${kL.y}" x2="${q.footL.x}" y2="${q.footL.y-6}" stroke-width="${w2}"/>
+    <line x1="${kR.x}" y1="${kR.y}" x2="${q.footR.x}" y2="${q.footR.y-6}" stroke-width="${w2}"/></g>`).join('')}
+  ${['L','R'].map(L=>{const h=L==='L'?q.hipL:q.hipR,t=troch(L,h);return `<circle cx="${h.x}" cy="${h.y}" r="9" fill="var(--bone)" stroke="var(--boneline)"/><circle cx="${t.x}" cy="${t.y}" r="6.5" fill="var(--bone)" stroke="var(--boneline)"/>`}).join('')}
+  ${['L','R'].map(L=>`<path d="${min(L,L==='L'?q.hipL:q.hipR)}" fill="${weakS===L?'var(--weak)':'var(--min)'}" ${mstroke(L)}/>`).join('')}
+  ${['L','R'].map(L=>`<path d="${med(L,L==='L'?q.hipL:q.hipR)}" fill="${weakS===L?'var(--weak)':'var(--red)'}" ${mstroke(L)} opacity=".72"/>`).join('')}
+  ${['L','R'].map(L=>`<path d="${piri(L,L==='L'?q.hipL:q.hipR)}" fill="none" stroke="var(--piri)" stroke-width="6" stroke-linecap="round" opacity=".85"/>`).join('')}
+  ${nerveSvg('L')+nerveSvg('R')}
+  ${anat()}
+  <line x1="${highHip.x-80*(lowSide==='L'?1:-1)}" x2="${lowHip.x-30*(lowSide==='L'?1:-1)}" y1="${highHip.y}" y2="${highHip.y}" stroke="var(--blue)" stroke-dasharray="5 4" stroke-width="1.5" opacity="${showDrop?1:.35}"/>
+  ${showDrop?`<line x1="${lowHip.x+dx}" y1="${highHip.y}" x2="${lowHip.x+dx}" y2="${lowHip.y+4}" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#ar)"/>
+  ${lab(lowSide==='L'?XL:XR,lowHip.y+30,lowSide==='L'?'start':'end','Pelvis drops',{fs:13,fw:800,fill:'var(--blue)'})}
+  ${lab(lowSide==='L'?XL:XR,lowHip.y+30+LH,lowSide==='L'?'start':'end','swing side (healthy)',{fw:400,fill:'var(--soft)'})}`:''}
+  ${sideCol()}
+  ${showLean?`<path d="M${P({x:neck.x-q.lean*.2,y:neck.y-62})} q${q.lean>0?30:-30} -6 ${q.lean>0?46:-46} 14" fill="none" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#ar)"/>`:''}`;
+
+  // leader lines from each label's edge to the structure it names
+  let lead='';
+  for(const t of svg.querySelectorAll('text[data-to]')){
+    const [tx,ty]=t.dataset.to.split(',').map(Number),b=t.getBBox(),end=t.getAttribute('text-anchor')==='end';
+    const sx=end?b.x-3:b.x+b.width+3,sy=b.y+b.height*.55,c=t.dataset.c;
+    lead+=`<line x1="${sx}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="${c}" stroke-width="1.2"/><circle cx="${tx}" cy="${ty}" r="2.6" fill="${c}" stroke="#fff"/>`;
+  }
+  svg.insertAdjacentHTML('beforeend',lead);
+
+  $('cap').innerHTML=m==='u'
+    ?'<b>Uncompensated</b> · weak right hip: left side drops in right stance'
+    :'<b>Compensated</b> · trunk lurches over the weak right hip';
+}
+
+$('play').addEventListener('click',()=>{S.play=!S.play;$('play').textContent=S.play?'Pause':'Play'});
+$('play').textContent=S.play?'Pause':'Play';
+let last=performance.now();
+function tick(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(S.play){S.t=(S.t+dt*S.speed)%6;draw()}
+  requestAnimationFrame(tick);
+}
+draw();requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

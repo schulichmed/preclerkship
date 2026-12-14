@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="frame-aspect" content="370/325">
+<title>Ober's test animation</title>
+<!--
+Purpose: Looping animation of Ober's test for the MSK exam page's "Ober's test" picture, seen
+         from behind a patient lying on the good side, tested leg on top (top = lateral side of
+         the tested thigh). The examiner steadies the pelvis, bends the top knee to 90 degrees,
+         takes the hip back (extension) and up (abduction), then lets go. Alternates a normal
+         loop (leg drops toward the table, past horizontal) with a positive loop (tight IT band /
+         TFL: the leg stays up). Only control: play/pause.
+Shown in: msk-exam/index.html, inside the test card's Picture accordion (iframe), via
+          clinical-skills/exam_page.py card().
+-->
+<style>
+:root{color-scheme:light;--ink:#17140f;--soft:#5c564d;--red:#c8371e;--tight:#8e2414;--itb:#c9b27c;--bone:#efe6d2;--boneline:#7d7058;--skin:#e2d8cc;--skin2:#d3c7b8;--hand:#c7a98c;--blue:#1f5fd1;--line:#e4ded6;--table:#b9c3cc}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:var(--ink);font:14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column}
+svg{flex:1;min-height:0;width:100%;display:block}
+.bar{display:flex;align-items:center;gap:10px;padding:6px 8px;border-top:1px solid var(--line)}
+button{font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif;min-height:36px;min-width:76px;padding:0 12px;border-radius:8px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#cap{color:var(--soft);font-size:13px}
+#cap b{color:var(--ink)}
+</style>
+</head>
+<body>
+<svg id="fig" viewBox="0 70 370 262" role="img" aria-label="View from behind a patient lying on their good side for Ober's test. The examiner steadies the pelvis, bends the top knee, takes the top leg back and up, then lets go. Normally the leg drops toward the table; with a tight IT band it stays up."></svg>
+<div class="bar"><button id="play" type="button">Pause</button><span id="cap"></span></div>
+<script>
+{
+const svg=document.getElementById('fig'),$=id=>document.getElementById(id);
+const S={t:0,play:!matchMedia('(prefers-reduced-motion: reduce)').matches,speed:.2};
+const TAB=298,C={x:176,y:244},HW=38,T=100;          // table top, pelvis centre, half hip width, thigh
+const H={x:C.x,y:C.y-HW},B={x:C.x,y:C.y+HW};       // top (tested) hip, bottom hip
+const DOWN=-10,UP=25,STUCK=21;                       // thigh angle above horizontal (deg)
+const rad=d=>d*Math.PI/180,clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>v*v*(3-2*v),lerp=(a,b,t)=>a+(b-a)*t;
+const P=o=>`${o.x.toFixed(1)},${o.y.toFixed(1)}`;
+const lab=(x,y,an,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${an}" font-size="${o.fs||12}" font-weight="${o.fw||700}" fill="${o.fill||'var(--ink)'}">${t}</text>`;
+const lead=(a,b,c)=>`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${c}" stroke-width="1.2"/><circle cx="${b.x}" cy="${b.y}" r="2.6" fill="${c}" stroke="#fff"/>`;
+// posterior view of one hip bone, local x lateral (k = side), y superior negative
+const ilium=k=>{const v=(x,y)=>`${k*x} ${y}`;
+  return `M${v(14,-34)} Q${v(30,-68)} ${v(58,-48)} L${v(64,-30)} Q${v(56,-18)} ${v(54,-8)} Q${v(58,8)} ${v(46,20)} L${v(38,36)} Q${v(28,40)} ${v(24,32)} L${v(22,10)} Q${v(30,-2)} ${v(16,-14)}Z`};
+
+function draw(){
+  const pos=Math.floor(S.t)%2===1,u=S.t%1;
+  const rest=pos?STUCK:DOWN;
+  // .08-.32 examiner lifts (back and up), .32-.44 hold, .44 release
+  const lift=ease(clamp((u-.08)/.24));
+  const fall=pos?ease(clamp((u-.44)/.12)):clamp((u-.44)/.14)**2;     // gravity: speeds up
+  const back=u>.9?ease(clamp((u-.9)/.1)):0;
+  let ang=u<.44?lerp(rest,UP,lift):lerp(UP,pos?STUCK:DOWN,fall);
+  if(u>.9)ang=lerp(ang,rest,back);
+  const held=u>.06&&u<.46;
+  const a=rad(ang);
+  const K={x:H.x+T*Math.cos(a),y:H.y-T*Math.sin(a)};
+  // knee bent 90 degrees with the hip extended: shank points back toward the viewer, seen short
+  const F={x:K.x+16*Math.cos(a-rad(60)),y:K.y-16*Math.sin(a-rad(60))};
+  // bottom leg: hip and knee bent forward (away from the viewer), seen foreshortened
+  const BK={x:B.x+62,y:B.y+4},BF={x:B.x+20,y:B.y+10};
+  // IT band: iliac crest / TFL down the lateral (upper) thigh to just below the knee
+  const n={x:-Math.sin(a),y:-Math.cos(a)};
+  const off=(p,d)=>({x:p.x+n.x*d,y:p.y+n.y*d});
+  const crest={x:C.x-50,y:C.y-60},tfl={x:C.x-30,y:C.y-64};
+  const m1=off({x:lerp(H.x,K.x,.35),y:lerp(H.y,K.y,.35)},13),m2=off({x:lerp(H.x,K.x,.95),y:lerp(H.y,K.y,.95)},12);
+  const gerdy=off({x:K.x+7*Math.cos(a-rad(60)),y:K.y-7*Math.sin(a-rad(60))},6);
+  const itb=`M${P(crest)} Q${P(off(H,22))} ${P(m1)} L${P(m2)} Q${P(off(K,13))} ${P(gerdy)}`;
+  const tight=pos;
+  // examiner: one hand on the iliac crest, the other cradling the knee until release
+  const handK=held?{x:K.x-4,y:K.y+18}:{x:K.x+20,y:K.y+48+(u-.46)*40};
+  const armFrom={x:K.x+60,y:K.y+70};
+
+  let s=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker></defs>
+  <rect x="0" y="${TAB}" width="370" height="12" rx="3" fill="var(--table)"/>
+  <polyline points="${P(B)} ${P(BK)} ${P(BF)}" fill="none" stroke="var(--skin2)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34,${C.y-64} Q22,${C.y} 34,${C.y+52} L${C.x-20},${C.y+54} Q${C.x+30},${C.y} ${C.x-20},${C.y-56} L${C.x-80},${C.y-58}Z" fill="var(--skin)"/>
+  <circle cx="14" cy="${C.y}" r="24" fill="var(--skin)"/>
+  <line x1="34" y1="${C.y}" x2="${C.x-36}" y2="${C.y}" stroke="var(--boneline)" stroke-width="4" stroke-dasharray="6 3" stroke-linecap="round"/>
+  <g transform="translate(${C.x} ${C.y}) rotate(-90)">
+    <path d="${ilium(-1)} ${ilium(1)}" fill="var(--bone)" stroke="var(--boneline)" stroke-width="1.4"/>
+    <path d="M-16 -38 L16 -38 L7 16 L2 26 L-2 26 L-7 16Z" fill="var(--bone)" stroke="var(--boneline)" stroke-width="1.2"/>
+  </g>
+  <circle cx="${B.x}" cy="${B.y}" r="8" fill="var(--bone)" stroke="var(--boneline)"/>
+  <line x1="${H.x}" y1="${H.y}" x2="${H.x+T+40}" y2="${H.y}" stroke="var(--blue)" stroke-width="1.2" stroke-dasharray="4 4" opacity=".6"/>
+  <polyline points="${P(H)} ${P(K)} ${P(F)}" fill="none" stroke="var(--skin)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="${P(H)} ${P(K)}" fill="none" stroke="var(--boneline)" stroke-width="9" stroke-linecap="round"/>
+  <polyline points="${P(H)} ${P(K)}" fill="none" stroke="var(--bone)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="${F.x}" cy="${F.y}" r="9" fill="var(--skin2)"/>
+  <circle cx="${H.x}" cy="${H.y}" r="8" fill="var(--bone)" stroke="var(--boneline)"/>
+  <path d="${itb}" fill="none" stroke="${tight?'var(--tight)':'var(--itb)'}" stroke-width="${tight?5:4}" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M${P(tfl)} Q${P(off(H,26))} ${P(off({x:lerp(H.x,K.x,.2),y:lerp(H.y,K.y,.2)},14))}" fill="none" stroke="${tight?'var(--tight)':'var(--red)'}" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+  <ellipse cx="${C.x-60}" cy="${C.y-66}" rx="20" ry="9" fill="var(--hand)" transform="rotate(-8 ${C.x-60} ${C.y-66})"/>
+  <line x1="${C.x-70}" y1="${C.y-72}" x2="-6" y2="${C.y-124}" stroke="var(--hand)" stroke-width="12" stroke-linecap="round"/>
+  <line x1="${P(armFrom).split(',')[0]}" y1="${armFrom.y}" x2="${handK.x}" y2="${handK.y}" stroke="var(--hand)" stroke-width="12" stroke-linecap="round" opacity="${held?1:.45}"/>
+  <ellipse cx="${handK.x}" cy="${handK.y}" rx="18" ry="9" fill="var(--hand)" opacity="${held?1:.45}"/>`;
+
+  // labels
+  s+=lab(12,86,'start','Examiner steadies the pelvis',{fw:400,fill:'var(--soft)'});
+  const it=tight?'IT band / TFL (tight)':'IT band / TFL',ic=tight?'var(--tight)':'#9a7f3c';
+  s+=lab(362,132,'end',it,{fill:ic})+lead({x:362-it.length*6.6-4,y:128},m2,ic);
+  s+=lab(12,326,'start','Good side down, its hip and knee bent',{fw:400,fill:'var(--soft)'});
+  s+=lab(362,H.y-5,'end','horizontal',{fs:11,fw:400,fill:'var(--blue)'});
+  if(u>.06&&u<.44) s+=lab(362,86,'end','Knee bent 90°: take the',{fw:700})+lab(362,101,'end','leg back and up',{fw:700});
+  if(u>=.44&&u<.5) s+=lab(362,86,'end','Let go',{fs:13,fw:800});
+  if(u>=.5&&u<.92){
+    if(pos) s+=lab(362,86,'end','Leg stays up',{fs:13,fw:800,fill:'var(--blue)'})+lab(362,101,'end','tight IT band: positive',{fw:400,fill:'var(--soft)'});
+    else s+=lab(362,86,'end','Leg drops toward table',{fs:13,fw:800,fill:'var(--blue)'})+lab(362,101,'end','past horizontal: normal',{fw:400,fill:'var(--soft)'});
+    s+=`<path d="M${K.x+40},${K.y-34} q4,${pos?12:20} -10,${pos?20:30}" fill="none" stroke="var(--blue)" stroke-width="2" marker-end="url(#ar)" opacity="${pos?0:1}"/>`;
+  }
+  svg.innerHTML=s;
+  $('cap').innerHTML=pos?'<b>Positive</b> · leg stays up: tight IT band':'<b>Normal</b> · leg drops toward the table';
+}
+
+$('play').addEventListener('click',()=>{S.play=!S.play;$('play').textContent=S.play?'Pause':'Play'});
+$('play').textContent=S.play?'Pause':'Play';
+const qt=new URLSearchParams(location.search).get('t');if(qt!==null){S.t=+qt;S.play=false}
+else if(!S.play)S.t=1.7;
+$('play').textContent=S.play?'Pause':'Play';   // still frame: positive, released, leg stays up
+let last=performance.now();
+function tick(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(S.play){S.t=(S.t+dt*S.speed)%2;draw()}
+  requestAnimationFrame(tick);
+}
+draw();requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
