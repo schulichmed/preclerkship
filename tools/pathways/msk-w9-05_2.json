@@ -1,7 +1,7 @@
 {
  "name": "hip pain overview",
- "width": 1344,
- "title": "Hip pain sorted by where the patient points: anterior or groin pain inside the joint (hip osteoarthritis, labral tear), lateral pain (greater trochanter bursitis and greater trochanteric pain syndrome) and posterior buttock pain (piriformis syndrome), each with its presentation, exam, investigations and treatment in order, plus the socks question that separates lateral hip osteoarthritis from greater trochanteric pain syndrome",
+ "width": 1096,
+ "title": "Hip pain sorted by where the patient points: anterior or groin pain inside the joint (hip osteoarthritis, labral tear), lateral pain (greater trochanteric pain syndrome, which takes in trochanteric bursitis) and posterior buttock pain (piriformis syndrome), each with its presentation, exam, investigations and treatment in order, plus the socks question that separates lateral hip osteoarthritis from greater trochanteric pain syndrome",
  "kinds": {
   "oa_h": [
    "#1f6f8b",
@@ -37,24 +37,6 @@
    "#ffffff",
    "#6a4aa8",
    "#6a4aa8",
-   "#18212e"
-  ],
-  "bur_h": [
-   "#b5600f",
-   "#b5600f",
-   "#ffffff",
-   "#ffffff"
-  ],
-  "bur_t": [
-   "#fbe8d3",
-   "#b5600f",
-   "#b5600f",
-   "#18212e"
-  ],
-  "bur_w": [
-   "#ffffff",
-   "#b5600f",
-   "#b5600f",
    "#18212e"
   ],
   "gt_h": [
@@ -97,41 +79,33 @@
  "bands": [
   {
    "x": 40,
-   "y": 288,
+   "y": 306,
    "w": 246,
-   "h": 1076,
+   "h": 1212,
    "fill": "#eef7fa",
    "stroke": "#1f6f8b"
   },
   {
    "x": 288,
-   "y": 288,
+   "y": 306,
    "w": 246,
-   "h": 1076,
+   "h": 1212,
    "fill": "#f5f1fb",
    "stroke": "#6a4aa8"
   },
   {
    "x": 564,
-   "y": 288,
+   "y": 306,
    "w": 246,
-   "h": 1076,
+   "h": 1212,
    "fill": "#fdf4ea",
    "stroke": "#b5600f"
   },
   {
-   "x": 812,
-   "y": 288,
+   "x": 840,
+   "y": 306,
    "w": 246,
-   "h": 1076,
-   "fill": "#fdf4ea",
-   "stroke": "#b5600f"
-  },
-  {
-   "x": 1088,
-   "y": 288,
-   "w": 246,
-   "h": 1076,
+   "h": 1212,
    "fill": "#eff5fc",
    "stroke": "#1f5f9e"
   }
@@ -139,25 +113,25 @@
  "row_labels": [
   {
    "x": 23,
-   "y": 434,
-   "h": 150,
+   "y": 488,
+   "h": 250,
    "text": "PRESENTS AS"
   },
   {
    "x": 23,
-   "y": 624,
+   "y": 778,
    "h": 98,
    "text": "EXAM"
   },
   {
    "x": 23,
-   "y": 762,
+   "y": 916,
    "h": 204,
    "text": "INVESTIGATIONS"
   },
   {
    "x": 23,
-   "y": 1006,
+   "y": 1160,
    "h": 350,
    "text": "TREATMENT"
   }
@@ -165,7 +139,7 @@
  "nodes": [
   {
    "id": "root",
-   "x": 307,
+   "x": 183,
    "y": 10,
    "w": 760,
    "kind": "dark",
@@ -180,7 +154,7 @@
    "x": 45,
    "y": 138,
    "w": 484,
-   "h": 78,
+   "h": 96,
    "kind": "plain",
    "title": "ANTERIOR / GROIN",
    "lines": [
@@ -191,8 +165,8 @@
    "id": "g_lat",
    "x": 569,
    "y": 138,
-   "w": 484,
-   "h": 78,
+   "w": 236,
+   "h": 96,
    "kind": "plain",
    "title": "LATERAL",
    "lines": [
@@ -202,10 +176,10 @@
   },
   {
    "id": "g_post",
-   "x": 1093,
+   "x": 845,
    "y": 138,
    "w": 236,
-   "h": 78,
+   "h": 96,
    "kind": "plain",
    "title": "POSTERIOR / BUTTOCK",
    "lines": []
@@ -213,9 +187,9 @@
   {
    "id": "oa_head_0_0",
    "x": 45,
-   "y": 296,
+   "y": 314,
    "w": 236,
-   "h": 98,
+   "h": 134,
    "kind": "oa_h",
    "title": "Hip osteoarthritis (OA)",
    "lines": [
@@ -225,9 +199,9 @@
   {
    "id": "lab_head_0_0",
    "x": 293,
-   "y": 296,
+   "y": 314,
    "w": 236,
-   "h": 98,
+   "h": 134,
    "kind": "lab_h",
    "title": "Labral tear",
    "lines": [
@@ -235,36 +209,24 @@
    ]
   },
   {
-   "id": "bur_head_0_0",
-   "x": 569,
-   "y": 296,
-   "w": 236,
-   "h": 98,
-   "kind": "bur_h",
-   "title": "Greater trochanter bursitis",
-   "lines": [
-    "female > male",
-    "IT band rubs over the trochanter"
-   ]
-  },
-  {
    "id": "gt_head_0_0",
-   "x": 817,
-   "y": 296,
+   "x": 569,
+   "y": 314,
    "w": 236,
-   "h": 98,
+   "h": 134,
    "kind": "gt_h",
    "title": "Greater trochanteric pain syndrome (GTPS)",
    "lines": [
-    "gluteus medius + minimus tendinopathy"
+    "gluteus medius + minimus tendinopathy ± trochanteric bursitis",
+    "female > male · IT band rubs over the trochanter"
    ]
   },
   {
    "id": "pir_head_0_0",
-   "x": 1093,
-   "y": 296,
+   "x": 845,
+   "y": 314,
    "w": 236,
-   "h": 98,
+   "h": 134,
    "kind": "pir_h",
    "title": "Piriformis syndrome",
    "lines": [
@@ -274,9 +236,9 @@
   {
    "id": "oa_clue_0_0",
    "x": 45,
-   "y": 434,
+   "y": 488,
    "w": 236,
-   "h": 150,
+   "h": 250,
    "kind": "oa_t",
    "title": "Groin pain, the 'C' sign",
    "lines": [
@@ -288,9 +250,9 @@
   {
    "id": "lab_clue_0_0",
    "x": 293,
-   "y": 434,
+   "y": 488,
    "w": 236,
-   "h": 150,
+   "h": 250,
    "kind": "lab_t",
    "title": "Vague groin pain",
    "lines": [
@@ -299,12 +261,12 @@
    ]
   },
   {
-   "id": "bur_clue_0_0",
+   "id": "gt_clue_0_0",
    "x": 569,
-   "y": 434,
+   "y": 488,
    "w": 236,
-   "h": 150,
-   "kind": "bur_t",
+   "h": 96,
+   "kind": "gt_t",
    "title": "Pain over the trochanter",
    "lines": [
     "• CAN'T LIE ON THAT SIDE",
@@ -313,24 +275,25 @@
    ]
   },
   {
-   "id": "gt_clue_0_0",
-   "x": 817,
-   "y": 434,
+   "id": "gt_clue_1_0",
+   "x": 569,
+   "y": 606,
    "w": 236,
-   "h": 150,
-   "kind": "gt_t",
-   "title": "Like bursitis, but CHRONIC",
+   "h": 132,
+   "kind": "gt_w",
+   "title": "Acute or CHRONIC",
    "lines": [
-    "• insidious, or a flare after overuse",
+    "• acute: bursitis, after a recent rise in activity",
+    "• chronic: insidious, or a flare after overuse",
     "• tendinosis + flares of bursitis"
    ]
   },
   {
    "id": "pir_clue_0_0",
-   "x": 1093,
-   "y": 434,
+   "x": 845,
+   "y": 488,
    "w": 236,
-   "h": 150,
+   "h": 250,
    "kind": "pir_t",
    "title": "Buttock pain",
    "lines": [
@@ -341,7 +304,7 @@
   {
    "id": "oa_exam_0_0",
    "x": 45,
-   "y": 624,
+   "y": 778,
    "w": 236,
    "h": 98,
    "kind": "oa_w",
@@ -354,7 +317,7 @@
   {
    "id": "lab_exam_0_0",
    "x": 293,
-   "y": 624,
+   "y": 778,
    "w": 236,
    "h": 98,
    "kind": "lab_w",
@@ -362,33 +325,22 @@
    "lines": []
   },
   {
-   "id": "bur_exam_0_0",
-   "x": 569,
-   "y": 624,
-   "w": 236,
-   "h": 98,
-   "kind": "bur_w",
-   "title": "POINT TENDERNESS",
-   "lines": [
-    "• Ober's test +"
-   ]
-  },
-  {
    "id": "gt_exam_0_0",
-   "x": 817,
-   "y": 624,
+   "x": 569,
+   "y": 778,
    "w": 236,
    "h": 98,
    "kind": "gt_w",
-   "title": "SINGLE LEG STANCE test",
+   "title": "POINT TENDERNESS",
    "lines": [
-    "• painful within 30 s"
+    "• Ober's test +",
+    "• SINGLE LEG STANCE test: painful within 30 s"
    ]
   },
   {
    "id": "pir_exam_0_0",
-   "x": 1093,
-   "y": 624,
+   "x": 845,
+   "y": 778,
    "w": 236,
    "h": 98,
    "kind": "pir_w",
@@ -401,7 +353,7 @@
   {
    "id": "oa_inv_0_0",
    "x": 45,
-   "y": 762,
+   "y": 916,
    "w": 236,
    "h": 204,
    "kind": "oa_t",
@@ -416,7 +368,7 @@
   {
    "id": "lab_inv_0_0",
    "x": 293,
-   "y": 762,
+   "y": 916,
    "w": 236,
    "h": 204,
    "kind": "lab_t",
@@ -426,31 +378,22 @@
    ]
   },
   {
-   "id": "bur_inv_0_0",
-   "x": 569,
-   "y": 762,
-   "w": 236,
-   "h": 204,
-   "kind": "bur_t",
-   "title": "A CLINICAL diagnosis",
-   "lines": [
-    "ask: recent rise in activity?"
-   ]
-  },
-  {
    "id": "gt_inv_0_0",
-   "x": 817,
-   "y": 762,
+   "x": 569,
+   "y": 916,
    "w": 236,
    "h": 204,
    "kind": "gt_t",
-   "title": "X-ray · ?ultrasound · ?MRI",
-   "lines": []
+   "title": "A CLINICAL diagnosis",
+   "lines": [
+    "• ask: recent rise in activity?",
+    "• X-ray · ?ultrasound · ?MRI"
+   ]
   },
   {
    "id": "pir_inv_0_0",
-   "x": 1093,
-   "y": 762,
+   "x": 845,
+   "y": 916,
    "w": 236,
    "h": 204,
    "kind": "pir_t",
@@ -462,7 +405,7 @@
   {
    "id": "oa_tx_0_0",
    "x": 45,
-   "y": 1006,
+   "y": 1160,
    "w": 236,
    "h": 114,
    "kind": "ok",
@@ -476,7 +419,7 @@
   {
    "id": "oa_tx_1_0",
    "x": 45,
-   "y": 1142,
+   "y": 1296,
    "w": 236,
    "h": 132,
    "kind": "ok",
@@ -489,7 +432,7 @@
   {
    "id": "oa_tx_2_0",
    "x": 45,
-   "y": 1296,
+   "y": 1450,
    "w": 236,
    "h": 60,
    "kind": "warn",
@@ -501,7 +444,7 @@
   {
    "id": "lab_tx_0_0",
    "x": 293,
-   "y": 1006,
+   "y": 1160,
    "w": 236,
    "h": 164,
    "kind": "ok",
@@ -511,7 +454,7 @@
   {
    "id": "lab_tx_1_0",
    "x": 293,
-   "y": 1192,
+   "y": 1346,
    "w": 236,
    "h": 164,
    "kind": "warn",
@@ -519,56 +462,34 @@
    "lines": []
   },
   {
-   "id": "bur_tx_0_0",
+   "id": "gt_tx_0_0",
    "x": 569,
-   "y": 1006,
+   "y": 1160,
    "w": 236,
-   "h": 172,
+   "h": 139,
    "kind": "ok",
-   "title": "1 · Physio",
+   "title": "1 · Physio + LOAD MANAGEMENT",
    "lines": [
-    "stretch IT band, strengthen abductors"
+    "• stretch IT band, STRENGTHEN the hip abductors",
+    "• weight management"
    ]
   },
   {
-   "id": "bur_tx_1_0",
+   "id": "gt_tx_1_0",
    "x": 569,
-   "y": 1200,
+   "y": 1321,
    "w": 236,
-   "h": 156,
+   "h": 85,
    "kind": "ok",
    "title": "2 · PRICE, NSAIDs, steroid injection",
    "lines": []
   },
   {
-   "id": "gt_tx_0_0",
-   "x": 817,
-   "y": 1006,
-   "w": 236,
-   "h": 133,
-   "kind": "ok",
-   "title": "1 · Physio + LOAD MANAGEMENT",
-   "lines": [
-    "STRENGTHEN the hip abductors",
-    "weight management"
-   ]
-  },
-  {
-   "id": "gt_tx_1_0",
-   "x": 817,
-   "y": 1161,
-   "w": 236,
-   "h": 77,
-   "kind": "ok",
-   "title": "2 · NSAIDs, steroid injection",
-   "lines": []
-  },
-  {
    "id": "gt_tx_2_0",
-   "x": 817,
-   "y": 1260,
+   "x": 569,
+   "y": 1428,
    "w": 236,
-   "h": 95,
+   "h": 83,
    "kind": "warn",
    "title": "3 · Shock-wave · ?surgery",
    "lines": [
@@ -577,8 +498,8 @@
   },
   {
    "id": "pir_tx_0_0",
-   "x": 1093,
-   "y": 1006,
+   "x": 845,
+   "y": 1160,
    "w": 236,
    "h": 107,
    "kind": "ok",
@@ -589,8 +510,8 @@
   },
   {
    "id": "pir_tx_1_0",
-   "x": 1093,
-   "y": 1135,
+   "x": 845,
+   "y": 1289,
    "w": 236,
    "h": 109,
    "kind": "ok",
@@ -599,8 +520,8 @@
   },
   {
    "id": "pir_tx_2_0",
-   "x": 1093,
-   "y": 1266,
+   "x": 845,
+   "y": 1420,
    "w": 236,
    "h": 89,
    "kind": "warn",
@@ -612,17 +533,21 @@
   {
    "from": "root",
    "to": "g_ant",
-   "path": "M687.0 88V113H287.0V138"
+   "path": "M563.0 88V113H287.0V138"
   },
   {
    "from": "root",
    "to": "g_lat",
-   "path": "M687.0 88V113H811.0V138"
+   "path": "M563.0 88V113H687.0V138"
   },
   {
    "from": "root",
    "to": "g_post",
-   "path": "M687.0 88V113H1211.0V138"
+   "path": "M563.0 88V113H963.0V138"
+  },
+  {
+   "from": "gt_clue_0_0",
+   "to": "gt_clue_1_0"
   },
   {
    "from": "oa_tx_0_0",
@@ -635,10 +560,6 @@
   {
    "from": "lab_tx_0_0",
    "to": "lab_tx_1_0"
-  },
-  {
-   "from": "bur_tx_0_0",
-   "to": "bur_tx_1_0"
   },
   {
    "from": "gt_tx_0_0",
@@ -699,32 +620,11 @@
    "from_dx": 124
   },
   {
-   "from": "bur_head_0_0",
-   "to": "bur_clue_0_0"
-  },
-  {
-   "from": "bur_clue_0_0",
-   "to": "bur_exam_0_0"
-  },
-  {
-   "from": "bur_exam_0_0",
-   "to": "bur_inv_0_0"
-  },
-  {
-   "from": "bur_inv_0_0",
-   "to": "bur_tx_0_0"
-  },
-  {
-   "from": "g_lat",
-   "to": "bur_head_0_0",
-   "from_dx": -124
-  },
-  {
    "from": "gt_head_0_0",
    "to": "gt_clue_0_0"
   },
   {
-   "from": "gt_clue_0_0",
+   "from": "gt_clue_1_0",
    "to": "gt_exam_0_0"
   },
   {
@@ -738,7 +638,7 @@
   {
    "from": "g_lat",
    "to": "gt_head_0_0",
-   "from_dx": 124
+   "from_dx": 0
   },
   {
    "from": "pir_head_0_0",
