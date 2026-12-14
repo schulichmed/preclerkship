@@ -52,12 +52,11 @@
    "inv": [[["w", "Bone cell death", ["blood supply lost"]]]],
    "tx": [[["ok", "Surgical", []]]]
   },
-  {"id": "pta", "colour": "olive", "home": {"chart": "msk-w11-04_2", "col": "oa", "name": "Osteoarthritis"},
-   "head": [[["h", "Post-traumatic arthritis", ["after a joint fracture · ANKLE"]]]],
-   "pres": [[["w", "→ Osteoarthritis", []]]],
-   "inv": [],
-   "tx": []
-  },
+  {"id": "pta", "colour": "olive",
+   "head": [[["h", "Post-traumatic arthritis", ["arthritis after a peri-articular fracture"]]]],
+   "pres": [[["t", "Pain, worse weight-bearing", ["• less range of motion"]]]],
+   "inv": [[["w", "Where", ["• ANKLE: over 50% of ankle fractures", "• the most common cause of ankle arthritis", "• uncommon at hip, knee"]]]],
+   "tx": [[["ok", "As for osteoarthritis", ["pain control · physiotherapy · surgery last"]]]]},
   {"id": "ho", "colour": "slate",
    "head": [[["h", "Heterotopic ossification", ["bone where it should not be"]]]],
    "pres": [[["t", "Stiffness → ankylosis", ["• hip, knee, elbow", "• early: red, swollen, tender"]]], [["w", "Risk", ["• head injury · burns"]]]],

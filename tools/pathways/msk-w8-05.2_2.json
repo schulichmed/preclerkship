@@ -99,7 +99,7 @@
    "x": 40,
    "y": 290,
    "w": 236,
-   "h": 782,
+   "h": 832,
    "fill": "#fdf4ea",
    "stroke": "#b5600f"
   },
@@ -107,7 +107,7 @@
    "x": 278,
    "y": 290,
    "w": 236,
-   "h": 782,
+   "h": 832,
    "fill": "#fcf0f6",
    "stroke": "#a3336b"
   },
@@ -115,7 +115,7 @@
    "x": 544,
    "y": 290,
    "w": 236,
-   "h": 782,
+   "h": 832,
    "fill": "#eff5fc",
    "stroke": "#1f5f9e"
   },
@@ -123,7 +123,7 @@
    "x": 810,
    "y": 290,
    "w": 236,
-   "h": 398,
+   "h": 832,
    "fill": "#eef7fa",
    "stroke": "#1f6f8b"
   },
@@ -131,7 +131,7 @@
    "x": 1076,
    "y": 290,
    "w": 236,
-   "h": 782,
+   "h": 832,
    "fill": "#f5f1fb",
    "stroke": "#6a4aa8"
   }
@@ -139,20 +139,20 @@
  "row_labels": [
   {
    "x": 23,
-   "y": 418,
+   "y": 434,
    "h": 262,
    "text": "PRESENTS AS"
   },
   {
    "x": 23,
-   "y": 720,
+   "y": 736,
    "h": 124,
    "text": "ASSESS"
   },
   {
    "x": 23,
-   "y": 884,
-   "h": 180,
+   "y": 900,
+   "h": 214,
    "text": "TREATMENT"
   }
  ],
@@ -222,7 +222,7 @@
    "x": 45,
    "y": 298,
    "w": 226,
-   "h": 80,
+   "h": 96,
    "kind": "dis_h",
    "title": "Elbow dislocation",
    "lines": [
@@ -235,7 +235,7 @@
    "x": 283,
    "y": 298,
    "w": 226,
-   "h": 80,
+   "h": 96,
    "kind": "nm_h",
    "title": "Radial head subluxation",
    "lines": [
@@ -248,7 +248,7 @@
    "x": 549,
    "y": 298,
    "w": 226,
-   "h": 80,
+   "h": 96,
    "kind": "ucl_h",
    "title": "Ulnar collateral ligament injury",
    "lines": [
@@ -260,11 +260,12 @@
    "x": 815,
    "y": 298,
    "w": 226,
-   "h": 80,
+   "h": 96,
    "kind": "oa_h",
    "title": "Osteoarthritis of the elbow",
    "lines": [
-    "locking · post-traumatic"
+    "post-traumatic: earlier onset",
+    "inflammatory: rheumatology charts"
    ]
   },
   {
@@ -272,7 +273,7 @@
    "x": 1081,
    "y": 298,
    "w": 226,
-   "h": 80,
+   "h": 96,
    "kind": "bur_h",
    "title": "Olecranon bursitis",
    "lines": [
@@ -282,7 +283,7 @@
   {
    "id": "dis_pres_0_0",
    "x": 45,
-   "y": 418,
+   "y": 434,
    "w": 226,
    "h": 262,
    "kind": "dis_t",
@@ -294,7 +295,7 @@
   {
    "id": "nm_pres_0_0",
    "x": 283,
-   "y": 418,
+   "y": 434,
    "w": 226,
    "h": 262,
    "kind": "nm_t",
@@ -307,7 +308,7 @@
   {
    "id": "ucl_pres_0_0",
    "x": 549,
-   "y": 418,
+   "y": 434,
    "w": 226,
    "h": 262,
    "kind": "ucl_t",
@@ -320,17 +321,20 @@
   {
    "id": "oa_pres_0_0",
    "x": 815,
-   "y": 418,
+   "y": 434,
    "w": 226,
    "h": 262,
-   "kind": "oa_w",
-   "title": "→ Osteoarthritis",
-   "lines": []
+   "kind": "oa_t",
+   "title": "Gradual, achy, with flares",
+   "lines": [
+    "• stiffness, loss of range of motion",
+    "• locking"
+   ]
   },
   {
    "id": "bur_pres_0_0",
    "x": 1081,
-   "y": 418,
+   "y": 434,
    "w": 226,
    "h": 80,
    "kind": "bur_t",
@@ -342,7 +346,7 @@
   {
    "id": "bur_pres_1_0",
    "x": 1081,
-   "y": 520,
+   "y": 536,
    "w": 226,
    "h": 78,
    "kind": "bad",
@@ -355,7 +359,7 @@
   {
    "id": "bur_pres_2_0",
    "x": 1081,
-   "y": 620,
+   "y": 636,
    "w": 226,
    "h": 60,
    "kind": "bur_w",
@@ -367,7 +371,7 @@
   {
    "id": "dis_inv_0_0",
    "x": 45,
-   "y": 720,
+   "y": 736,
    "w": 226,
    "h": 124,
    "kind": "bad",
@@ -380,7 +384,7 @@
   {
    "id": "nm_inv_0_0",
    "x": 283,
-   "y": 720,
+   "y": 736,
    "w": 226,
    "h": 124,
    "kind": "nm_w",
@@ -392,7 +396,7 @@
   {
    "id": "ucl_inv_0_0",
    "x": 549,
-   "y": 720,
+   "y": 736,
    "w": 226,
    "h": 124,
    "kind": "ucl_w",
@@ -402,9 +406,22 @@
    ]
   },
   {
+   "id": "oa_inv_0_0",
+   "x": 815,
+   "y": 736,
+   "w": 226,
+   "h": 124,
+   "kind": "oa_w",
+   "title": "X-ray",
+   "lines": [
+    "• loss of joint space · osteophytes",
+    "• subchondral sclerosis or cysts"
+   ]
+  },
+  {
    "id": "bur_inv_0_0",
    "x": 1081,
-   "y": 720,
+   "y": 736,
    "w": 226,
    "h": 60,
    "kind": "bur_w",
@@ -416,7 +433,7 @@
   {
    "id": "bur_inv_1_0",
    "x": 1081,
-   "y": 802,
+   "y": 818,
    "w": 226,
    "h": 42,
    "kind": "bad",
@@ -426,9 +443,9 @@
   {
    "id": "dis_tx_0_0",
    "x": 45,
-   "y": 884,
+   "y": 900,
    "w": 226,
-   "h": 79,
+   "h": 96,
    "kind": "ok",
    "title": "1 · Closed reduction",
    "lines": [
@@ -438,9 +455,9 @@
   {
    "id": "dis_tx_1_0",
    "x": 45,
-   "y": 985,
+   "y": 1018,
    "w": 226,
-   "h": 79,
+   "h": 96,
    "kind": "warn",
    "title": "2 · Open reduction (ORIF)",
    "lines": [
@@ -450,9 +467,9 @@
   {
    "id": "nm_tx_0_0",
    "x": 283,
-   "y": 884,
+   "y": 900,
    "w": 226,
-   "h": 180,
+   "h": 214,
    "kind": "ok",
    "title": "Closed reduction",
    "lines": [
@@ -463,9 +480,9 @@
   {
    "id": "ucl_tx_0_0",
    "x": 549,
-   "y": 884,
+   "y": 900,
    "w": 226,
-   "h": 78,
+   "h": 95,
    "kind": "ok",
    "title": "1 · Conservative",
    "lines": [
@@ -476,9 +493,9 @@
   {
    "id": "ucl_tx_1_0",
    "x": 549,
-   "y": 984,
+   "y": 1017,
    "w": 226,
-   "h": 80,
+   "h": 97,
    "kind": "warn",
    "title": "2 · Tommy John reconstruction",
    "lines": [
@@ -486,11 +503,37 @@
    ]
   },
   {
+   "id": "oa_tx_0_0",
+   "x": 815,
+   "y": 900,
+   "w": 226,
+   "h": 132,
+   "kind": "ok",
+   "title": "1 · Conservative",
+   "lines": [
+    "• no cure: a grumbling course",
+    "• ice · physiotherapy · occupational therapy",
+    "• anti-inflammatory, acetaminophen, steroid injection"
+   ]
+  },
+  {
+   "id": "oa_tx_1_0",
+   "x": 815,
+   "y": 1054,
+   "w": 226,
+   "h": 60,
+   "kind": "warn",
+   "title": "2 · Intolerable end stage",
+   "lines": [
+    "debridement or arthroplasty"
+   ]
+  },
+  {
    "id": "bur_tx_0_0",
    "x": 1081,
-   "y": 884,
+   "y": 900,
    "w": 226,
-   "h": 88,
+   "h": 105,
    "kind": "ok",
    "title": "1 · Not scary: conservative",
    "lines": [
@@ -501,9 +544,9 @@
   {
    "id": "bur_tx_1_0",
    "x": 1081,
-   "y": 994,
+   "y": 1027,
    "w": 226,
-   "h": 70,
+   "h": 87,
    "kind": "bad",
    "title": "Septic → ANTIBIOTICS",
    "lines": [
@@ -551,6 +594,10 @@
   {
    "from": "ucl_tx_0_0",
    "to": "ucl_tx_1_0"
+  },
+  {
+   "from": "oa_tx_0_0",
+   "to": "oa_tx_1_0"
   },
   {
    "from": "bur_tx_0_0",
@@ -610,6 +657,14 @@
   {
    "from": "oa_head_0_0",
    "to": "oa_pres_0_0"
+  },
+  {
+   "from": "oa_pres_0_0",
+   "to": "oa_inv_0_0"
+  },
+  {
+   "from": "oa_inv_0_0",
+   "to": "oa_tx_0_0"
   },
   {
    "from": "g_oa",

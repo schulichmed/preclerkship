@@ -1,6 +1,6 @@
 {
  "name": "hip pain overview",
- "title": "Hip pain sorted by where the patient points: anterior or groin pain inside the joint (hip osteoarthritis, labral tear), lateral pain (greater trochanter bursitis and greater trochanteric pain syndrome) and posterior buttock pain (piriformis syndrome), each with its presentation, exam, investigations and treatment in order, plus the socks question that separates lateral hip osteoarthritis from greater trochanteric pain syndrome",
+ "title": "Hip pain sorted by where the patient points: anterior or groin pain inside the joint (hip osteoarthritis, labral tear), lateral pain (greater trochanteric pain syndrome, which takes in trochanteric bursitis) and posterior buttock pain (piriformis syndrome), each with its presentation, exam, investigations and treatment in order, plus the socks question that separates lateral hip osteoarthritis from greater trochanteric pain syndrome",
  "col_w": 236,
  "root": {
   "title": "'My hip hurts': ask WHERE",
@@ -11,19 +11,18 @@
  },
  "groups": [
   {"id": "g_ant", "cols": [0, 1], "title": "ANTERIOR / GROIN", "lines": ["usually inside the joint"]},
-  {"id": "g_lat", "cols": [2, 3], "title": "LATERAL", "lines": ["• hip OA: SOCKS hard, sitting", "• GTPS: STANDING on one leg hurts"]},
-  {"id": "g_post", "cols": [4, 4], "title": "POSTERIOR / BUTTOCK", "lines": []}
+  {"id": "g_lat", "cols": [2, 2], "title": "LATERAL", "lines": ["• hip OA: SOCKS hard, sitting", "• GTPS: STANDING on one leg hurts"]},
+  {"id": "g_post", "cols": [3, 3], "title": "POSTERIOR / BUTTOCK", "lines": []}
  ],
  "sections": ["head", "clue", "exam", "inv", "tx"],
  "row_names": {"clue": "PRESENTS AS", "exam": "EXAM", "inv": "INVESTIGATIONS", "tx": "TREATMENT"},
  "columns": [
-  {"id": "oa", "colour": "teal", "home": {"chart": "msk-w11-04_2", "col": "oa", "name": "Osteoarthritis"},
-   "head": [[["h", "Hip osteoarthritis (OA)", ["groin, 'C' sign · socks hard"]]]],
-   "clue": [[["w", "→ Osteoarthritis", []]]],
-   "exam": [],
-   "inv": [],
-   "tx": []
-  },
+  {"id": "oa", "colour": "teal",
+   "head": [[["h", "Hip osteoarthritis (OA)", ["primary: idiopathic, elderly · secondary: post-traumatic, younger"]]]],
+   "clue": [[["t", "Groin pain, the 'C' sign", ["• worse with prolonged activity · night pain", "• morning stiffness < 30 min · stiff after long sitting", "• crepitus, locking · TROUBLE PUTTING SOCKS ON"]]]],
+   "exam": [[["w", "INTERNAL ROTATION lost first", ["• FABER, FADIR, Stinchfield", "• antalgic gait · leg length?"]]]],
+   "inv": [[["t", "A CLINICAL diagnosis", ["• X-ray confirms it, and changes may not match symptoms", "• NOT MRI (waitlist, adds nothing) · CT: more radiation · ultrasound poor for a deep joint", "case: 65, 2 years of groin pain, asks for an MRI → X-ray", "• CT or MRI not needed (secondary causes, surgical planning)"]]]],
+   "tx": [[["ok", "1 · Non-drug", ["• education, exercise, physio", "• weight management, work supports", "• tai chi, a cane"]]], [["ok", "2 · Drugs + injection", ["• oral anti-inflammatories (NSAIDs), Tylenol, duloxetine", "• image-guided injection: steroid, hyaluronic acid or platelet-rich plasma"]]], [["warn", "3 · Hip replacement", ["hemi, total or resurfacing"]]]]},
   {"id": "lab", "colour": "purple",
    "head": [[["h", "Labral tear", ["commonly ACTIVE FEMALES"]]]],
    "clue": [[["t", "Vague groin pain", ["• CLICKING, catching, snapping", "• locking"]]]],
@@ -31,19 +30,12 @@
    "inv": [[["t", "MR ARTHROGRAM", ["X-ray only to exclude others"]]]],
    "tx": [[["ok", "1 · The general hip pain approach", []]], [["warn", "2 · Arthroscopic repair or debridement", []]]]
   },
-  {"id": "bur", "colour": "orange",
-   "head": [[["h", "Greater trochanter bursitis", ["female > male", "IT band rubs over the trochanter"]]]],
-   "clue": [[["t", "Pain over the trochanter", ["• CAN'T LIE ON THAT SIDE", "• worse weight bearing", "• NO swelling or redness"]]]],
-   "exam": [[["w", "POINT TENDERNESS", ["• Ober's test +"]]]],
-   "inv": [[["t", "A CLINICAL diagnosis", ["ask: recent rise in activity?"]]]],
-   "tx": [[["ok", "1 · Physio", ["stretch IT band, strengthen abductors"]]], [["ok", "2 · PRICE, NSAIDs, steroid injection", []]]]
-  },
   {"id": "gt", "colour": "orange",
-   "head": [[["h", "Greater trochanteric pain syndrome (GTPS)", ["gluteus medius + minimus tendinopathy"]]]],
-   "clue": [[["t", "Like bursitis, but CHRONIC", ["• insidious, or a flare after overuse", "• tendinosis + flares of bursitis"]]]],
-   "exam": [[["w", "SINGLE LEG STANCE test", ["• painful within 30 s"]]]],
-   "inv": [[["t", "X-ray · ?ultrasound · ?MRI", []]]],
-   "tx": [[["ok", "1 · Physio + LOAD MANAGEMENT", ["STRENGTHEN the hip abductors", "weight management"]]], [["ok", "2 · NSAIDs, steroid injection", []]], [["warn", "3 · Shock-wave · ?surgery", ["weak evidence"]]]]
+   "head": [[["h", "Greater trochanteric pain syndrome (GTPS)", ["gluteus medius + minimus tendinopathy ± trochanteric bursitis", "female > male · IT band rubs over the trochanter"]]]],
+   "clue": [[["t", "Pain over the trochanter", ["• CAN'T LIE ON THAT SIDE", "• worse weight bearing", "• NO swelling or redness"]]], [["w", "Acute or CHRONIC", ["• acute: bursitis, after a recent rise in activity", "• chronic: insidious, or a flare after overuse", "• tendinosis + flares of bursitis"]]]],
+   "exam": [[["w", "POINT TENDERNESS", ["• Ober's test +", "• SINGLE LEG STANCE test: painful within 30 s"]]]],
+   "inv": [[["t", "A CLINICAL diagnosis", ["• ask: recent rise in activity?", "• X-ray · ?ultrasound · ?MRI"]]]],
+   "tx": [[["ok", "1 · Physio + LOAD MANAGEMENT", ["• stretch IT band, STRENGTHEN the hip abductors", "• weight management"]]], [["ok", "2 · PRICE, NSAIDs, steroid injection", []]], [["warn", "3 · Shock-wave · ?surgery", ["weak evidence"]]]]
   },
   {"id": "pir", "colour": "blue",
    "head": [[["h", "Piriformis syndrome", ["strain ± SCIATIC impingement"]]]],

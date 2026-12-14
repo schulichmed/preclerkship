@@ -24,12 +24,11 @@
  "row_names": {"clue": "LOOK FOR", "conf": "CONFIRM", "tx": "TREATMENT"},
  "dashed_sections": [],
  "columns": [
-  {"id": "oa", "colour": "brown", "home": {"chart": "msk-w11-04_2", "col": "oa", "name": "Osteoarthritis"},
-   "head": [[["h", "Osteoarthritis", ["DIP, PIP · Heberden's"]]]],
-   "clue": [[["w", "→ Osteoarthritis", []]]],
-   "conf": [],
-   "tx": []
-  },
+  {"id": "oa", "colour": "brown",
+   "head": [[["h", "Osteoarthritis", ["DEGENERATIVE, not inflammatory"]]]],
+   "clue": [[["t", "Weight-bearing joints, spine", ["• DIPs, PIPs, thumb base, big toe"]]], [["w", "Hands", ["Heberden's (DIP) and Bouchard's (PIP) nodes"]]]],
+   "conf": [[["w", "X-ray", ["osteophytes, subchondral sclerosis and cysts, ASYMMETRIC narrowing", "erosions only in erosive OA · deviation from extra bone"]]]],
+   "tx": []},
   {"id": "gout", "colour": "orange", "drop_from": "t_cr", "drop_label": "NEEDLES", "home": {"chart": "msk-w11-08_2", "col": "gout", "name": "Acute Monoarthritis"},
    "head": [[["h", "Gout", ["big toe · peaks in hours"]]]],
    "clue": [[["w", "→ Acute Monoarthritis", []]]],
