@@ -135,7 +135,7 @@
    "x": 40,
    "y": 270,
    "w": 216,
-   "h": 638,
+   "h": 878,
    "fill": "#eef7fa",
    "stroke": "#1f6f8b"
   },
@@ -143,7 +143,7 @@
    "x": 258,
    "y": 270,
    "w": 216,
-   "h": 232,
+   "h": 878,
    "fill": "#f2f5f8",
    "stroke": "#46607a"
   },
@@ -151,7 +151,7 @@
    "x": 504,
    "y": 270,
    "w": 216,
-   "h": 232,
+   "h": 878,
    "fill": "#faf4ee",
    "stroke": "#8a5a2b"
   },
@@ -167,7 +167,7 @@
    "x": 968,
    "y": 270,
    "w": 216,
-   "h": 638,
+   "h": 878,
    "fill": "#fdf4ea",
    "stroke": "#b5600f"
   },
@@ -175,7 +175,7 @@
    "x": 1186,
    "y": 270,
    "w": 216,
-   "h": 638,
+   "h": 878,
    "fill": "#f5f1fb",
    "stroke": "#6a4aa8"
   },
@@ -183,7 +183,7 @@
    "x": 1432,
    "y": 270,
    "w": 216,
-   "h": 638,
+   "h": 878,
    "fill": "#eff5fc",
    "stroke": "#1f5f9e"
   }
@@ -198,13 +198,13 @@
   {
    "x": 23,
    "y": 534,
-   "h": 80,
+   "h": 96,
    "text": "EXAM AND X-RAY"
   },
   {
    "x": 23,
-   "y": 654,
-   "h": 246,
+   "y": 670,
+   "h": 470,
    "text": "TREATMENT"
   }
  ],
@@ -290,7 +290,7 @@
    "kind": "aco_h",
    "title": "AC osteoarthritis",
    "lines": [
-    "gradual · no injury"
+    "wear and tear"
    ]
   },
   {
@@ -302,7 +302,7 @@
    "kind": "oa_h",
    "title": "Noninflammatory",
    "lines": [
-    "passive LOST · cuff intact"
+    "osteoarthritis · post-traumatic"
    ]
   },
   {
@@ -372,9 +372,11 @@
    "y": 396,
    "w": 206,
    "h": 98,
-   "kind": "aco_w",
-   "title": "→ Osteoarthritis",
-   "lines": []
+   "kind": "aco_t",
+   "title": "Gradual onset",
+   "lines": [
+    "no injury"
+   ]
   },
   {
    "id": "oa_pres_0_0",
@@ -382,9 +384,11 @@
    "y": 396,
    "w": 206,
    "h": 98,
-   "kind": "oa_w",
-   "title": "→ Osteoarthritis",
-   "lines": []
+   "kind": "oa_t",
+   "title": "Active AND passive ↓",
+   "lines": [
+    "rotator cuff strength INTACT"
+   ]
   },
   {
    "id": "inf_pres_0_0",
@@ -438,7 +442,7 @@
    "x": 45,
    "y": 534,
    "w": 206,
-   "h": 80,
+   "h": 96,
    "kind": "acs_w",
    "title": "X-ray: type I → V",
    "lines": [
@@ -446,11 +450,37 @@
    ]
   },
   {
+   "id": "aco_inv_0_0",
+   "x": 263,
+   "y": 534,
+   "w": 206,
+   "h": 96,
+   "kind": "aco_w",
+   "title": "Onset decides it",
+   "lines": [
+    "acute = instability · gradual = arthritis"
+   ]
+  },
+  {
+   "id": "oa_inv_0_0",
+   "x": 509,
+   "y": 534,
+   "w": 206,
+   "h": 96,
+   "kind": "oa_w",
+   "title": "X-ray",
+   "lines": [
+    "• ASYMMETRIC joint space",
+    "• osteophytes · cysts",
+    "• subchondral sclerosis"
+   ]
+  },
+  {
    "id": "tri_inv_0_0",
    "x": 973,
    "y": 534,
    "w": 206,
-   "h": 80,
+   "h": 96,
    "kind": "tri_w",
    "title": "X-ray before + after reduction",
    "lines": []
@@ -460,7 +490,7 @@
    "x": 1191,
    "y": 534,
    "w": 206,
-   "h": 80,
+   "h": 96,
    "kind": "atr_w",
    "title": "Ligament laxity",
    "lines": [
@@ -472,7 +502,7 @@
    "x": 1437,
    "y": 534,
    "w": 206,
-   "h": 80,
+   "h": 96,
    "kind": "adh_w",
    "title": "X-ray NORMAL, no trauma",
    "lines": [
@@ -482,9 +512,9 @@
   {
    "id": "acs_tx_0_0",
    "x": 45,
-   "y": 654,
+   "y": 670,
    "w": 206,
-   "h": 112,
+   "h": 224,
    "kind": "ok",
    "title": "Types I–III",
    "lines": [
@@ -494,9 +524,9 @@
   {
    "id": "acs_tx_1_0",
    "x": 45,
-   "y": 788,
+   "y": 916,
    "w": 206,
-   "h": 112,
+   "h": 224,
    "kind": "bad",
    "title": "Types IV–V",
    "lines": [
@@ -504,11 +534,83 @@
    ]
   },
   {
+   "id": "aco_tx_0_0",
+   "x": 263,
+   "y": 670,
+   "w": 206,
+   "h": 251,
+   "kind": "ok",
+   "title": "1 · Nonoperative",
+   "lines": [
+    "• education · activity modification",
+    "• ice, injections · analgesics"
+   ]
+  },
+  {
+   "id": "aco_tx_1_0",
+   "x": 263,
+   "y": 943,
+   "w": 206,
+   "h": 197,
+   "kind": "warn",
+   "title": "2 · Surgery",
+   "lines": []
+  },
+  {
+   "id": "oa_tx_0_0",
+   "x": 509,
+   "y": 670,
+   "w": 206,
+   "h": 96,
+   "kind": "ok",
+   "title": "1 · Nonoperative",
+   "lines": [
+    "education · activity modification · medications · physiotherapy"
+   ]
+  },
+  {
+   "id": "oa_tx_1_0",
+   "x": 509,
+   "y": 788,
+   "w": 206,
+   "h": 78,
+   "kind": "warn",
+   "title": "2 · Debridement",
+   "lines": [
+    "young: eases 'catching', NOT curative"
+   ]
+  },
+  {
+   "id": "oa_tx_2_0",
+   "x": 509,
+   "y": 888,
+   "w": 206,
+   "h": 114,
+   "kind": "warn",
+   "title": "3 · Replacement",
+   "lines": [
+    "anatomic (reverse rarely needed) · 85% good or excellent",
+    "90% last 10 years"
+   ]
+  },
+  {
+   "id": "oa_tx_3_0",
+   "x": 509,
+   "y": 1024,
+   "w": 206,
+   "h": 116,
+   "kind": "bad",
+   "title": "Replacement complications",
+   "lines": [
+    "infection · loosening · instability · fracture · progressive cuff disease"
+   ]
+  },
+  {
    "id": "tri_tx_0_0",
    "x": 973,
-   "y": 654,
+   "y": 670,
    "w": 206,
-   "h": 121,
+   "h": 242,
    "kind": "ok",
    "title": "1 · REDUCE",
    "lines": [
@@ -519,9 +621,9 @@
   {
    "id": "tri_tx_1_0",
    "x": 973,
-   "y": 797,
+   "y": 934,
    "w": 206,
-   "h": 103,
+   "h": 206,
    "kind": "warn",
    "title": "2 · Young or recurrent",
    "lines": [
@@ -531,9 +633,9 @@
   {
    "id": "atr_tx_0_0",
    "x": 1191,
-   "y": 654,
+   "y": 670,
    "w": 206,
-   "h": 112,
+   "h": 224,
    "kind": "ok",
    "title": "1 · REHAB",
    "lines": [
@@ -543,9 +645,9 @@
   {
    "id": "atr_tx_1_0",
    "x": 1191,
-   "y": 788,
+   "y": 916,
    "w": 206,
-   "h": 112,
+   "h": 224,
    "kind": "warn",
    "title": "2 · Surgery uncommon",
    "lines": [
@@ -555,9 +657,9 @@
   {
    "id": "adh_tx_0_0",
    "x": 1437,
-   "y": 654,
+   "y": 670,
    "w": 206,
-   "h": 80,
+   "h": 155,
    "kind": "ok",
    "title": "1 · Education · pain control",
    "lines": [
@@ -567,9 +669,9 @@
   {
    "id": "adh_tx_1_0",
    "x": 1437,
-   "y": 756,
+   "y": 847,
    "w": 206,
-   "h": 60,
+   "h": 135,
    "kind": "warn",
    "title": "2 · Intra-articular steroid",
    "lines": [
@@ -579,9 +681,9 @@
   {
    "id": "adh_tx_2_0",
    "x": 1437,
-   "y": 838,
+   "y": 1004,
    "w": 206,
-   "h": 62,
+   "h": 137,
    "kind": "warn",
    "title": "3 · Manipulation or capsulectomy",
    "lines": []
@@ -611,6 +713,22 @@
   {
    "from": "acs_tx_0_0",
    "to": "acs_tx_1_0"
+  },
+  {
+   "from": "aco_tx_0_0",
+   "to": "aco_tx_1_0"
+  },
+  {
+   "from": "oa_tx_0_0",
+   "to": "oa_tx_1_0"
+  },
+  {
+   "from": "oa_tx_1_0",
+   "to": "oa_tx_2_0"
+  },
+  {
+   "from": "oa_tx_2_0",
+   "to": "oa_tx_3_0"
   },
   {
    "from": "tri_tx_0_0",
@@ -655,6 +773,14 @@
    "to": "aco_pres_0_0"
   },
   {
+   "from": "aco_pres_0_0",
+   "to": "aco_inv_0_0"
+  },
+  {
+   "from": "aco_inv_0_0",
+   "to": "aco_tx_0_0"
+  },
+  {
    "from": "g_ac",
    "to": "aco_head_0_0",
    "from_dx": 109,
@@ -667,6 +793,14 @@
   {
    "from": "oa_head_0_0",
    "to": "oa_pres_0_0"
+  },
+  {
+   "from": "oa_pres_0_0",
+   "to": "oa_inv_0_0"
+  },
+  {
+   "from": "oa_inv_0_0",
+   "to": "oa_tx_0_0"
   },
   {
    "from": "g_ar",

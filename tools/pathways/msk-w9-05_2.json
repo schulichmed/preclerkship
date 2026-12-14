@@ -99,7 +99,7 @@
    "x": 40,
    "y": 288,
    "w": 246,
-   "h": 250,
+   "h": 1076,
    "fill": "#eef7fa",
    "stroke": "#1f6f8b"
   },
@@ -107,7 +107,7 @@
    "x": 288,
    "y": 288,
    "w": 246,
-   "h": 752,
+   "h": 1076,
    "fill": "#f5f1fb",
    "stroke": "#6a4aa8"
   },
@@ -115,7 +115,7 @@
    "x": 564,
    "y": 288,
    "w": 246,
-   "h": 752,
+   "h": 1076,
    "fill": "#fdf4ea",
    "stroke": "#b5600f"
   },
@@ -123,7 +123,7 @@
    "x": 812,
    "y": 288,
    "w": 246,
-   "h": 752,
+   "h": 1076,
    "fill": "#fdf4ea",
    "stroke": "#b5600f"
   },
@@ -131,7 +131,7 @@
    "x": 1088,
    "y": 288,
    "w": 246,
-   "h": 752,
+   "h": 1076,
    "fill": "#eff5fc",
    "stroke": "#1f5f9e"
   }
@@ -140,25 +140,25 @@
   {
    "x": 23,
    "y": 434,
-   "h": 96,
+   "h": 150,
    "text": "PRESENTS AS"
   },
   {
    "x": 23,
-   "y": 570,
-   "h": 78,
+   "y": 624,
+   "h": 98,
    "text": "EXAM"
   },
   {
    "x": 23,
-   "y": 688,
-   "h": 60,
+   "y": 762,
+   "h": 204,
    "text": "INVESTIGATIONS"
   },
   {
    "x": 23,
-   "y": 788,
-   "h": 244,
+   "y": 1006,
+   "h": 350,
    "text": "TREATMENT"
   }
  ],
@@ -219,7 +219,7 @@
    "kind": "oa_h",
    "title": "Hip osteoarthritis (OA)",
    "lines": [
-    "groin, 'C' sign · socks hard"
+    "primary: idiopathic, elderly · secondary: post-traumatic, younger"
    ]
   },
   {
@@ -276,17 +276,21 @@
    "x": 45,
    "y": 434,
    "w": 236,
-   "h": 96,
-   "kind": "oa_w",
-   "title": "→ Osteoarthritis",
-   "lines": []
+   "h": 150,
+   "kind": "oa_t",
+   "title": "Groin pain, the 'C' sign",
+   "lines": [
+    "• worse with prolonged activity · night pain",
+    "• morning stiffness < 30 min · stiff after long sitting",
+    "• crepitus, locking · TROUBLE PUTTING SOCKS ON"
+   ]
   },
   {
    "id": "lab_clue_0_0",
    "x": 293,
    "y": 434,
    "w": 236,
-   "h": 96,
+   "h": 150,
    "kind": "lab_t",
    "title": "Vague groin pain",
    "lines": [
@@ -299,7 +303,7 @@
    "x": 569,
    "y": 434,
    "w": 236,
-   "h": 96,
+   "h": 150,
    "kind": "bur_t",
    "title": "Pain over the trochanter",
    "lines": [
@@ -313,7 +317,7 @@
    "x": 817,
    "y": 434,
    "w": 236,
-   "h": 96,
+   "h": 150,
    "kind": "gt_t",
    "title": "Like bursitis, but CHRONIC",
    "lines": [
@@ -326,7 +330,7 @@
    "x": 1093,
    "y": 434,
    "w": 236,
-   "h": 96,
+   "h": 150,
    "kind": "pir_t",
    "title": "Buttock pain",
    "lines": [
@@ -335,11 +339,24 @@
    ]
   },
   {
+   "id": "oa_exam_0_0",
+   "x": 45,
+   "y": 624,
+   "w": 236,
+   "h": 98,
+   "kind": "oa_w",
+   "title": "INTERNAL ROTATION lost first",
+   "lines": [
+    "• FABER, FADIR, Stinchfield",
+    "• antalgic gait · leg length?"
+   ]
+  },
+  {
    "id": "lab_exam_0_0",
    "x": 293,
-   "y": 570,
+   "y": 624,
    "w": 236,
-   "h": 78,
+   "h": 98,
    "kind": "lab_w",
    "title": "FABER, FADIR positive",
    "lines": []
@@ -347,9 +364,9 @@
   {
    "id": "bur_exam_0_0",
    "x": 569,
-   "y": 570,
+   "y": 624,
    "w": 236,
-   "h": 78,
+   "h": 98,
    "kind": "bur_w",
    "title": "POINT TENDERNESS",
    "lines": [
@@ -359,9 +376,9 @@
   {
    "id": "gt_exam_0_0",
    "x": 817,
-   "y": 570,
+   "y": 624,
    "w": 236,
-   "h": 78,
+   "h": 98,
    "kind": "gt_w",
    "title": "SINGLE LEG STANCE test",
    "lines": [
@@ -371,9 +388,9 @@
   {
    "id": "pir_exam_0_0",
    "x": 1093,
-   "y": 570,
+   "y": 624,
    "w": 236,
-   "h": 78,
+   "h": 98,
    "kind": "pir_w",
    "title": "Tender over piriformis",
    "lines": [
@@ -382,11 +399,26 @@
    ]
   },
   {
+   "id": "oa_inv_0_0",
+   "x": 45,
+   "y": 762,
+   "w": 236,
+   "h": 204,
+   "kind": "oa_t",
+   "title": "A CLINICAL diagnosis",
+   "lines": [
+    "• X-ray confirms it, and changes may not match symptoms",
+    "• NOT MRI (waitlist, adds nothing) · CT: more radiation · ultrasound poor for a deep joint",
+    "case: 65, 2 years of groin pain, asks for an MRI → X-ray",
+    "• CT or MRI not needed (secondary causes, surgical planning)"
+   ]
+  },
+  {
    "id": "lab_inv_0_0",
    "x": 293,
-   "y": 688,
+   "y": 762,
    "w": 236,
-   "h": 60,
+   "h": 204,
    "kind": "lab_t",
    "title": "MR ARTHROGRAM",
    "lines": [
@@ -396,9 +428,9 @@
   {
    "id": "bur_inv_0_0",
    "x": 569,
-   "y": 688,
+   "y": 762,
    "w": 236,
-   "h": 60,
+   "h": 204,
    "kind": "bur_t",
    "title": "A CLINICAL diagnosis",
    "lines": [
@@ -408,9 +440,9 @@
   {
    "id": "gt_inv_0_0",
    "x": 817,
-   "y": 688,
+   "y": 762,
    "w": 236,
-   "h": 60,
+   "h": 204,
    "kind": "gt_t",
    "title": "X-ray · ?ultrasound · ?MRI",
    "lines": []
@@ -418,9 +450,9 @@
   {
    "id": "pir_inv_0_0",
    "x": 1093,
-   "y": 688,
+   "y": 762,
    "w": 236,
-   "h": 60,
+   "h": 204,
    "kind": "pir_t",
    "title": "Electromyography (EMG)",
    "lines": [
@@ -428,11 +460,50 @@
    ]
   },
   {
+   "id": "oa_tx_0_0",
+   "x": 45,
+   "y": 1006,
+   "w": 236,
+   "h": 114,
+   "kind": "ok",
+   "title": "1 · Non-drug",
+   "lines": [
+    "• education, exercise, physio",
+    "• weight management, work supports",
+    "• tai chi, a cane"
+   ]
+  },
+  {
+   "id": "oa_tx_1_0",
+   "x": 45,
+   "y": 1142,
+   "w": 236,
+   "h": 132,
+   "kind": "ok",
+   "title": "2 · Drugs + injection",
+   "lines": [
+    "• oral anti-inflammatories (NSAIDs), Tylenol, duloxetine",
+    "• image-guided injection: steroid, hyaluronic acid or platelet-rich plasma"
+   ]
+  },
+  {
+   "id": "oa_tx_2_0",
+   "x": 45,
+   "y": 1296,
+   "w": 236,
+   "h": 60,
+   "kind": "warn",
+   "title": "3 · Hip replacement",
+   "lines": [
+    "hemi, total or resurfacing"
+   ]
+  },
+  {
    "id": "lab_tx_0_0",
    "x": 293,
-   "y": 788,
+   "y": 1006,
    "w": 236,
-   "h": 111,
+   "h": 164,
    "kind": "ok",
    "title": "1 · The general hip pain approach",
    "lines": []
@@ -440,9 +511,9 @@
   {
    "id": "lab_tx_1_0",
    "x": 293,
-   "y": 921,
+   "y": 1192,
    "w": 236,
-   "h": 111,
+   "h": 164,
    "kind": "warn",
    "title": "2 · Arthroscopic repair or debridement",
    "lines": []
@@ -450,9 +521,9 @@
   {
    "id": "bur_tx_0_0",
    "x": 569,
-   "y": 788,
+   "y": 1006,
    "w": 236,
-   "h": 119,
+   "h": 172,
    "kind": "ok",
    "title": "1 · Physio",
    "lines": [
@@ -462,9 +533,9 @@
   {
    "id": "bur_tx_1_0",
    "x": 569,
-   "y": 929,
+   "y": 1200,
    "w": 236,
-   "h": 103,
+   "h": 156,
    "kind": "ok",
    "title": "2 · PRICE, NSAIDs, steroid injection",
    "lines": []
@@ -472,9 +543,9 @@
   {
    "id": "gt_tx_0_0",
    "x": 817,
-   "y": 788,
+   "y": 1006,
    "w": 236,
-   "h": 98,
+   "h": 133,
    "kind": "ok",
    "title": "1 · Physio + LOAD MANAGEMENT",
    "lines": [
@@ -485,9 +556,9 @@
   {
    "id": "gt_tx_1_0",
    "x": 817,
-   "y": 908,
+   "y": 1161,
    "w": 236,
-   "h": 42,
+   "h": 77,
    "kind": "ok",
    "title": "2 · NSAIDs, steroid injection",
    "lines": []
@@ -495,9 +566,9 @@
   {
    "id": "gt_tx_2_0",
    "x": 817,
-   "y": 972,
+   "y": 1260,
    "w": 236,
-   "h": 60,
+   "h": 95,
    "kind": "warn",
    "title": "3 · Shock-wave · ?surgery",
    "lines": [
@@ -507,9 +578,9 @@
   {
    "id": "pir_tx_0_0",
    "x": 1093,
-   "y": 788,
+   "y": 1006,
    "w": 236,
-   "h": 72,
+   "h": 107,
    "kind": "ok",
    "title": "1 · Physio",
    "lines": [
@@ -519,9 +590,9 @@
   {
    "id": "pir_tx_1_0",
    "x": 1093,
-   "y": 882,
+   "y": 1135,
    "w": 236,
-   "h": 74,
+   "h": 109,
    "kind": "ok",
    "title": "2 · NSAIDs, guided steroid injection",
    "lines": []
@@ -529,9 +600,9 @@
   {
    "id": "pir_tx_2_0",
    "x": 1093,
-   "y": 978,
+   "y": 1266,
    "w": 236,
-   "h": 54,
+   "h": 89,
    "kind": "warn",
    "title": "3 · ?surgery",
    "lines": []
@@ -552,6 +623,14 @@
    "from": "root",
    "to": "g_post",
    "path": "M687.0 88V113H1211.0V138"
+  },
+  {
+   "from": "oa_tx_0_0",
+   "to": "oa_tx_1_0"
+  },
+  {
+   "from": "oa_tx_1_0",
+   "to": "oa_tx_2_0"
   },
   {
    "from": "lab_tx_0_0",
@@ -580,6 +659,18 @@
   {
    "from": "oa_head_0_0",
    "to": "oa_clue_0_0"
+  },
+  {
+   "from": "oa_clue_0_0",
+   "to": "oa_exam_0_0"
+  },
+  {
+   "from": "oa_exam_0_0",
+   "to": "oa_inv_0_0"
+  },
+  {
+   "from": "oa_inv_0_0",
+   "to": "oa_tx_0_0"
   },
   {
    "from": "g_ant",
