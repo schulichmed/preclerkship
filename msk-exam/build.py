@@ -78,7 +78,7 @@ TESTS = {
     "1st CMC grind test": ("Thumb base arthritis", "cmc-grind-test.jpg"),
     "Finkelstein's test": ("De Quervain's tenosynovitis", "finkelstein-s-test.jpg"),
     "Thomas test": ("Flexion contracture", "thomas-test-drawn.jpg"),
-    "Trendelenburg sign": ("Weak hip abductors", "trendelenburg-sign.jpg"),
+    "Trendelenburg sign": ("Weak hip abductors", "trendelenburg-gait.html"),
     "Stinchfield test": ("Inside the hip joint", "stinchfield-test.jpg"),
     "FABER test (Flexion, ABduction, External Rotation)": ("SI joint (or hip)", "faber-patrick-test.jpg"),
     "Thigh thrust": ("SI joint (or hip)", "thigh-thrust.jpg"),

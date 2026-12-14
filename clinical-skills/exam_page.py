@@ -581,8 +581,11 @@ def problems_for(exam: Exam, rows: list[dict], num: int, key: str) -> list[dict]
 
 def card(exam: Exam, t: dict) -> str:
     """Render one test card."""
-    img = (f'<details class="acc moves pic"><summary>Picture</summary>'
-           f'<div><img src="img/{t["img"]}" alt="{html.escape(t["name"])}" loading="lazy"></div></details>'
+    # a picture ending in .html is an animation page (with its own play/pause), shown in an iframe
+    media = (f'<iframe class="anim" src="img/{t["img"]}" title="{html.escape(t["name"])} animation" loading="lazy"></iframe>'
+             if t.get("img", "").endswith(".html") else
+             f'<img src="img/{t["img"]}" alt="{html.escape(t["name"])}" loading="lazy">')
+    img = (f'<details class="acc moves pic"><summary>Picture</summary><div>{media}</div></details>'
            if t.get("img") else "")
     steps = "".join(f"<li>{s}</li>" for s in t["steps"])
     words = " ".join([t["name"], re.sub(r"<[^>]+>", "", t["for"])]).lower()
@@ -801,7 +804,7 @@ html{scroll-behavior:smooth}
 .test{display:flex;flex-direction:column;background:var(--card);border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:10px;padding:10px 12px;position:relative;outline-offset:2px}
 .test h4{margin:0;font-size:15px}.test h4 .num{color:var(--c)}
 .test .for{margin:2px 0 6px;color:var(--muted);font-size:13px}
-.test img{display:block;width:100%;height:170px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.test img{display:block;width:100%;height:170px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid var(--line)}.test iframe.anim{display:block;width:100%;aspect-ratio:320/410;border:1px solid var(--line);border-radius:8px;background:#fff}
 .test .pic{margin:0 0 4px}
 .test .vids{margin-top:auto;padding-top:8px}
 .probs>.prob{display:flex;flex-direction:column}.probs>.prob>.tests{flex:1}
