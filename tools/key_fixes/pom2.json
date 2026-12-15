@@ -12,7 +12,8 @@
     "correct": [
       "B"
     ],
-    "why": "The source asks this as a write-in, which the bank could not score, so it is now multiple choice. The keyed option is the source's own answer; the other options were written for the bank."
+    "stem": "<p><strong>Your favourite anatomy professor was playing with her 2-year old while enjoying some down time, and held her by her hands while she \"walked up\" into her arms. Immediately afterwards, her 2-year old complained that \"my arm hurt\". Physical examination revealed the girl cradling her right arm in a semi-prone position against her body and she will not use it to eat her favourite snack or to colour. What is your diagnosis?</strong></p>",
+    "why": "The source asks this as a write-in, which the bank could not score, so it is now multiple choice. The keyed option is the source's own answer; the other options were written for the bank. The stem's figure pointed at a picture file that was never shipped, so it showed as a broken image; it is removed, since the history alone gives nursemaid's elbow (05.2 - Clinical Approach to the Elbow, Week 8). Reader report #603."
   },
   "hippo-msk-Q32": {
     "convert": "mcq",
@@ -71,15 +72,15 @@
     "write_in": true,
     "options": [
       "Huntington's is hypokinetic, from loss of dopaminergic neurons in the substantia nigra; Parkinson's is hyperkinetic, from striatal degeneration",
-      "Huntington's is hyperkinetic, from too little basal ganglia inhibition of the thalamus; Parkinson's is hypokinetic, from loss of dopaminergic neurons in the substantia nigra pars compacta",
-      "Both are hypokinetic disorders of the substantia nigra, differing only in age of onset",
-      "Huntington's is hyperkinetic, from cerebellar degeneration; Parkinson's is hypokinetic, from loss of cortical cholinergic neurons"
+      "Huntington's is hyperkinetic, from too little basal ganglia inhibition of the thalamus; Parkinson's is hypokinetic, from nigral dopamine loss",
+      "Both are hypokinetic, from loss of dopaminergic neurons in the substantia nigra; they differ mainly in their age of onset and inheritance",
+      "Huntington's is hyperkinetic, from degeneration of the cerebellar outflow; Parkinson's is hypokinetic, from loss of cortical cholinergic neurons"
     ],
     "correct": [
       "B"
     ],
     "stem": "<p><strong>Which statement correctly contrasts Huntington's disease with Parkinson's disease?</strong></p>",
-    "why": "The source asks this as a write-in, which the bank could not score, so it is now multiple choice. The keyed option is the source's own answer; the other options were written for the bank."
+    "why": "The source asks this as a write-in, which the bank could not score, so it is now multiple choice; the keyed option is the source's own answer and the others were written for the bank. The keyed option was much longer than the rest, so the options are now matched in length and form. 04 - Neurophysiology of the Cerebellum and Basal Ganglia (Week 13): Huntington disease is a hyperkinetic disorder of striatal degeneration, Parkinson disease a hypokinetic one; key B stands. Reader report #541."
   },
   "module-neuro-Q45": {
     "convert": "mcq",
@@ -235,7 +236,12 @@
     "correct": [
       "B"
     ],
-    "why": "The source asks this as a write-in, which the bank could not score, so it is now multiple choice. The keyed option is the source's own answer; the other options were written for the bank."
+    "stem": "<p><strong>Her CT head shows a bright (hyperdense) area within the right cerebellar hemisphere. What is the abnormality seen on the scan?</strong></p>",
+    "unscorable": false,
+    "drop_flags": [
+      "cannot be answered from what is shown"
+    ],
+    "why": "The source asks this as a write-in over a CT image that is not available here; it is now multiple choice, with the other options written for the bank, and the stem describes the scan in words. 13 - Neuroradiology (Week 13): on CT an acute hemorrhage is white and an acute infarct dark, and 10 - Approach to Localization (Week 13) gives this case as a right cerebellar hemorrhage. Key B stands and the question is scored again. Reader reports #517, #529."
   },
   "new-neuro-Q3": {
     "convert": "mcq",
@@ -256,17 +262,17 @@
     "convert": "mcq",
     "write_in": true,
     "options": [
-      "Any lesion along the speech-production pathway: cortex, subcortical white matter, thalamus, brainstem, cerebellum, peripheral nerve, neuromuscular junction or muscle",
-      "Only the dominant inferior frontal lobe (Broca's area)",
-      "Only the cerebellum",
-      "Only the hypoglossal nerve",
-      "Only the dominant superior temporal lobe (Wernicke's area)"
+      "Any level of the speech-production pathway: cortex, subcortex, thalamus, brainstem, cerebellum, nerve, neuromuscular junction or muscle",
+      "Only the language areas of the dominant hemisphere, Broca's area in the inferior frontal lobe and Wernicke's area in the temporal lobe",
+      "Only the cerebellum and its pathways, since slurred speech with intact language is always an ataxic dysarthria",
+      "Only the lower cranial nerves (IX, X and XII) and the muscles of the lips, tongue and palate that they supply",
+      "Only the brainstem, where the cranial nerve nuclei for the lips, tongue and palate lie close together"
     ],
     "correct": [
       "A"
     ],
     "stem": "<p><strong>Where can a lesion causing dysarthria be?</strong></p>",
-    "why": "The source asks this as a write-in, which the bank could not score, so it is now multiple choice. The keyed option is the source's own answer; the other options were written for the bank."
+    "why": "The source asks this as a write-in, which the bank could not score, so it is now multiple choice; the keyed option is the source's own answer and the others were written for the bank. The keyed option was much longer than the rest, so the options are now matched in length. 10 - Approach to Localization (Week 13): any lesion along the speech production pathway can cause dysarthria, so key A stands. Reader report #519."
   },
   "workbook-neuro-Q122": {
     "convert": "mcq",
@@ -940,5 +946,110 @@
       "C": "Legg-Calvé-Perthes disease"
     },
     "why": "The key stands: the question asks for the least likely diagnosis, and septic arthritis is the one that does not fit. 01 - MSK Infections (Week 11) places septic arthritis under acute monoarthritis, with fever, pain and a big loss of motion as its red flags, while this boy has a 4-week, gradual, intermittent course, looks well and still bears weight. Perthes fits best (09 - Child with a Limp, Week 10), so it is the most likely, not the least. \"least\" is now underlined so it is not misread, and option C spells Legg-Calvé-Perthes disease in full. Reader report #507."
+  },
+  "hippo-msk-Q20": {
+    "answer": "<p><strong>The correct answer is C.</strong> The ulnar nerve supplies the skin of the <strong>medial</strong> 1.5 digits (the little finger and half the ring finger), front and back, not the lateral 1.5. <em>01.1 - Anatomy of the Wrist and Hand - PART 2</em> (Week 9).</p><ul><li><strong>A</strong> True. Behind the medial epicondyle the ulnar nerve lies just under the skin, and the elbow (cubital tunnel) is its usual site of compression; the wrist is less common (<em>07.2 - Clinical Approach to the Neurovascular Supply of the Distal Upper Extremity</em>, Week 8).</li><li><strong>B</strong> True. Flexor pollicis brevis has two heads. Only the <strong>superficial head</strong> is median (recurrent branch, the F of LOAF); the <strong>deep head is supplied by the deep branch of the ulnar nerve</strong>, which also runs the hypothenar muscles and all the interossei (<em>08.1 - Anatomy of the Wrist and Hand - PART 1</em>, Week 8).</li><li><strong>D</strong> True. The ulnar nerve and ulnar artery pass together through Guyon's canal.</li></ul>",
+    "why": "The key stands. 08.1 - Anatomy of the Wrist and Hand - PART 1 (Week 8) and 01.1 - Anatomy of the Wrist and Hand - PART 2 (Week 9) give the deep head of flexor pollicis brevis to the deep branch of the ulnar nerve, and only its superficial head to the median, so B is true. The explanation now covers each option. Reader report #523."
+  },
+  "hippo-msk-Q56": {
+    "correct": [
+      "A",
+      "C"
+    ],
+    "multi": true,
+    "stem": "<p><strong>Which of the following are incorrect about pediatric conditions related to limp? Select all that apply.</strong></p>",
+    "option": {
+      "B": "In slipped capital femoral epiphysis, the femoral head slips posteriorly and inferiorly on the neck."
+    },
+    "answer": "<p><strong>The correct answers are A and C.</strong> <em>09 - Child with a Limp</em> (Week 10).</p><ul><li><strong>A</strong> Incorrect. Avascular necrosis of the femoral head in a child is Legg-Calvé-Perthes disease, and it is not simply watched until it resolves: the lecture refers it to orthopedics, keeps the range of motion with physiotherapy, takes weight off (crutches, brace, swimming, cycling), gives NSAIDs or acetaminophen, and operates (osteotomy) for some. Poorly treated, it ends in early osteoarthritis.</li><li><strong>C</strong> Incorrect. Transient synovitis is a clinical diagnosis: a well, afebrile child a week or so after a viral illness. Blood work, x-ray and ultrasound are usually normal, and they are done to rule out septic arthritis, which is urgent, not to make the diagnosis.</li><li><strong>B</strong> Correct. In a slipped capital femoral epiphysis the head ends up posterior and inferior on the neck.</li><li><strong>D</strong> Correct. Boys outnumber girls in Perthes (5:1) and transient synovitis (2:1), and slipped capital femoral epiphysis is also more common in boys.</li></ul>",
+    "refile": {
+      "week": 10,
+      "weekLabel": "Week 10 - Ankle & Foot, Nerve Injury, Fractures, Chronic Pain & Pediatric Orthopedics",
+      "review": [
+        {
+          "w": 10,
+          "n": "09",
+          "t": "Child with a Limp"
+        }
+      ]
+    },
+    "why": "Option A is false as well as C. 09 - Child with a Limp (Week 10) manages Legg-Calvé-Perthes disease (avascular necrosis of the femoral head) with orthopedic referral, physiotherapy for range of motion, offloading, analgesia and surgery for some, and warns of early osteoarthritis, so it does not just resolve; transient synovitis is diagnosed clinically, its tests done to rule out septic arthritis. The question now asks for all the incorrect statements and is filed under that lecture. Reader report #553."
+  },
+  "hippo-msk-Q64": {
+    "answer": "<p><strong>The correct answers are C and E.</strong> The question asks which findings do not point to calcium pyrophosphate disease (pseudogout). <em>08 - Acute Monoarthritis</em> (Week 11).</p><ul><li><strong>C</strong> A high uric acid points to gout, not pseudogout. It proves little even for gout, since most people with a high uric acid never have an attack.</li><li><strong>E</strong> An attack lasting 7-10 days fits either crystal: untreated gout settles in about 7-10 days, and untreated pseudogout lasts several days to a few weeks. It does not rule pseudogout out, but it does not point to it either, which is the question.</li><li><strong>A</strong> Chondrocalcinosis is calcium pyrophosphate seen in cartilage on x-ray, so it supports the diagnosis.</li><li><strong>B</strong> Pseudogout is typically a disease of older people with osteoarthritis.</li><li><strong>D</strong> Dehydration can set off a crystal attack, and hydration is part of the lecture's pseudogout treatment.</li></ul>",
+    "why": "The key stands: the question asks which findings do not necessarily support pseudogout. 08 - Acute Monoarthritis (Week 11) gives untreated gout about 7-10 days and pseudogout several days to a few weeks, so a 7-10 day attack fits both and does not point to pseudogout, though it does not rule it out. The explanation now says so and covers each option. Reader report #569."
+  },
+  "new-msk-Q38": {
+    "option": {
+      "A": "Orthopedic referral for knee arthroscopy (a scope to clean out the joint)",
+      "B": "Orthopedic referral for knee arthroplasty (total knee replacement)"
+    },
+    "why": "Options A and B differed by one word, arthroscopy and arthroplasty, and read as duplicates; each now says what the procedure is. 04 - Osteoarthritis (Week 11) recommends joint replacement for end-stage disease, while knee arthroscopy has strong evidence of no meaningful benefit. Key unchanged. Reader report #617."
+  },
+  "new-msk-Q55": {
+    "answer": "<p><strong>The correct answer is B.</strong> <em>08 - Pediatric Orthopedics</em> (Week 10): an avulsion fracture happens at an apophysis because the bone is growing fast and the muscle-tendon unit is under tension, so a quick burst of contraction pulls the apophysis off; common sites are the pelvis, the 5th metatarsal and the medial epicondyle, and treatment is often non-surgical. A sprint giving sudden anterior hip pain in a 14-year-old is that mechanism, and the films show it: a small crescent of bone has been pulled off the pelvis just above the hip joint (the anterior inferior iliac spine, where rectus femoris attaches), while the femoral head sits normally on its neck.</p><ul><li><strong>A</strong> Overuse apophysitis (Osgood-Schlatter, Sinding-Larsen, Sever's) is a gradual traction injury, not an acute event.</li><li><strong>C</strong> Osteochondritis dissecans is a repetitive-movement loss of blood flow under the joint cartilage, not a sudden injury at a tendon attachment.</li><li><strong>D</strong> A slipped capital femoral epiphysis would show a wide, irregular growth plate and a head that has slipped off the line of the neck (Klein's line misses it), usually in an overweight teenager with a gradual limp (<em>09 - Child with a Limp</em>, Week 10). Here the growth plate is intact and the loose fragment lies above the joint.</li></ul>",
+    "why": "The key stands. The films show a small fragment pulled off the pelvis just above the hip joint with the femoral head normally seated, an apophyseal avulsion; 08 - Pediatric Orthopedics (Week 10) uses this sprinting case for avulsion fractures at the pelvis, and 09 - Child with a Limp (Week 10) gives the widened growth plate and Klein's line that would mark a slipped capital femoral epiphysis. The explanation now walks through the image. Reader report #525."
+  },
+  "workbook-msk-Q68": {
+    "offcurriculum": {
+      "reason": "outdated",
+      "against": "PoM 2 MSK, Week 7: 01 - Introduction to MSK Anatomy"
+    },
+    "why": "Impairment, disability and handicap is the older WHO scheme. 01 - Introduction to MSK Anatomy (Week 7) teaches the current WHO International Classification of Functioning instead, treating activity and participation limits as well as the impairment, and no MSK lecture this year uses the term handicap. Moved to Off-curriculum. Reader report #555."
+  },
+  "workbook-msk-Q79": {
+    "option": {
+      "C": "Discharge her in a tensor bandage, since the x-ray is normal",
+      "D": "Immobilize the wrist as if fractured and arrange a CT or MRI"
+    },
+    "answer": "<p><strong>The correct answer is D.</strong> <em>08.2 - Clinical Approach to the Wrist and Hand - PART 1</em> (Week 8): a scaphoid fracture can hide on the first x-ray, so with snuffbox tenderness after a fall on the outstretched hand and normal films, <strong>treat it as fractured and get a CT or MRI</strong>. The lecture names both scans, and its own case was confirmed on CT. The scaphoid's blood flows retrograde, so a missed fracture can end in nonunion or avascular necrosis.</p><ul><li><strong>A</strong> Six weeks in a cast without a diagnosis treats blindly; imaging decides whether there is a fracture and whether it needs a cast or surgery.</li><li><strong>B</strong> A repeat x-ray at 1 week may still miss it, and this option leaves the wrist unprotected meanwhile.</li><li><strong>C</strong> A normal x-ray does not clear the scaphoid, so sending her home untreated risks the missed fracture the lecture warns about.</li></ul>",
+    "why": "CT (C) and MRI (D) were both right: 08.2 - Clinical Approach to the Wrist and Hand - PART 1 (Week 8) says to treat a suspected scaphoid fracture with normal x-rays as fractured and get a CT or MRI, and its own case was diagnosed on CT. D now offers that step with either scan, and C is now discharge on the normal x-ray. Key unchanged. Reader report #537."
+  },
+  "workbook-msk-Q83": {
+    "answer": "<p><strong>The correct answer is C.</strong> Most shoulder dislocations, posterior ones included, follow trauma, and this patient's came from a fall in a football game. <em>05.2 - Clinical Approach to Osteology and Joints of the Proximal Upper Extremity</em> (Week 7): traumatic instability is unidirectional and <strong>anterior far more often than posterior</strong>; the lecture does not list the causes of a posterior dislocation.</p><ul><li><strong>A, B</strong> Seizures and electric shock are the classic associations (with alcohol, the \"3 E's\"), because a violent contraction of the strong internal rotators drives the head backwards. Think of them whenever a posterior dislocation has no clear injury, but they are less common than trauma, which is the trap here.</li><li><strong>D</strong> A rotator cuff tear can come with a dislocation, but it does not cause a posterior one.</li></ul>",
+    "why": "The key stands. 05.2 - Clinical Approach to Osteology and Joints of the Proximal Upper Extremity (Week 7) teaches traumatic dislocation as anterior far more often than posterior but does not list the causes of a posterior one; seizures, electric shock and alcohol are the classic associations, yet trauma, as in this football fall, is still the commonest cause. The explanation drops an unsourced percentage and explains the 3 E's as the trap. Reader report #527."
+  },
+  "hippo-neuro-Q29": {
+    "offcurriculum": {
+      "reason": "not-covered",
+      "against": "PoM 2 Psychiatry, Week 19: 02 - Psychotic Disorders & Schizophrenia"
+    },
+    "why": "Psychiatry, not neurology: positive and negative symptoms of schizophrenia are taught in PoM 2 Psychiatry, Week 19, 02 - Psychotic Disorders & Schizophrenia, and no Neuro lecture covers them. Moved to Off-curriculum so it no longer sits in the localization week or counts toward the Neuro block; the key, C and D, stands. Reader report #539."
+  },
+  "hippo-neuro-Q31": {
+    "answer": "<p><strong>The correct answer is D.</strong> <em>From 06 - Cranial Nerve Anatomy and Function and 10 - Orbital Anatomy (Week 12).</em> Tears are driven by parasympathetic fibres from the facial nerve (CN VII): greater petrosal nerve → nerve of the pterygoid canal → <strong>pterygopalatine ganglion</strong>. The postganglionic fibres leave the ganglion on the <strong>zygomatic nerve, a branch of V2</strong>, and only then cross to the lacrimal nerve (V1) for the last stretch to the gland. An abscess of an upper tooth spreads back along <strong>V2</strong>, which supplies the upper teeth, toward the pterygopalatine fossa, so V2 is where it meets this pathway. Only his left eye makes tears, so the right-sided pathway is the one affected.</p><ul><li><strong>C, V1</strong> does carry the fibres the last part of the way, but an infection from a tooth does not travel along V1, which supplies the forehead, upper lid, eye and nose.</li><li><strong>E, V3</strong> supplies the lower teeth but carries no fibres to the lacrimal gland.</li><li><strong>A, CN III</strong> carries parasympathetics to the pupil and ciliary muscle, not the lacrimal gland. <strong>B, CN IV</strong> is purely motor, to superior oblique.</li></ul>",
+    "why": "The key, D, stands. 06 - Cranial Nerve Anatomy and Function (Week 12) sends the lacrimal parasympathetics from the pterygopalatine ganglion along the zygomatic branch of V2 before they join the lacrimal nerve of V1, and 10 - Orbital Anatomy names V1 for the final stretch. A tooth abscess spreads along V2, so V2 is where it meets the pathway; the answer now explains both legs. Reader report #633."
+  },
+  "hippo-neuro-Q42": {
+    "stem": "<p><strong>An injury to the optic nerve can cause blindness by also damaging an artery that travels with it. Which artery?</strong></p>",
+    "answer": "<p><strong>The correct answer is B.</strong> <em>From 10 - Orbital Anatomy (Week 12).</em> The <strong>central retinal artery</strong>, a branch of the ophthalmic artery, pierces the optic nerve and runs inside it to the optic disc, then spreads over the inner surface of the retina. An injury to the nerve can take the artery with it, and loss of the central retinal artery causes instant, complete blindness.</p>",
+    "why": "The stem asked which \"affected artery\" damage to the optic nerve leads to, which read backwards. 10 - Orbital Anatomy (Week 12): the central retinal artery runs inside the optic nerve, and its occlusion causes instant, complete blindness. The stem is reworded; key B stands. Reader report #565."
+  },
+  "hippo-neuro-Q49": {
+    "stem": "<p><strong>What type of memory impairment is seen in medial frontal syndrome?</strong></p>",
+    "answer": "<p><strong>The correct answer is A.</strong> <em>From 12 - Neuroanatomy of the Cortex (Week 12).</em> The medial frontal lobe holds the <strong>limbic association area</strong>, which handles memory and emotion, so a medial frontal lesion impairs memory itself: laying down new memories and recalling old ones (anterograde and retrograde). The lecture does not name a \"medial frontal syndrome\"; the answer follows from where the limbic association area sits.</p><ul><li><strong>B</strong>: utilization behaviour (picking up and using whatever object is in reach) is a frontal disinhibition sign, not a type of memory.</li><li><strong>C</strong>: working memory belongs to the <strong>prefrontal</strong> association area, with planning, decision-making and attention.</li><li><strong>D</strong>: spatial awareness comes from the posterior (parietal) association area, not the frontal lobe.</li></ul>",
+    "why": "The syndrome is not taught by name, but the key can be reasoned from 12 - Neuroanatomy of the Cortex (Week 12): the limbic association area in the medial frontal lobe handles memory and emotion, while working memory belongs to the prefrontal association area. The answer now shows that reasoning; key A stands. Reader report #635."
+  },
+  "hippo-neuro-Q73": {
+    "option": {
+      "D": "Epileptic seizures arise from abnormal excessive or synchronous neuronal activity, while non-epileptic seizures do not"
+    },
+    "answer": "<p><strong>The correct answer is D.</strong> <em>From 08 - Approach to Seizures (Week 14).</em> An epileptic seizure is a transient event caused by <strong>abnormal excessive or synchronous neuronal activity</strong> in the brain, the discharge an EEG records during the event. A non-epileptic seizure can look similar but has no such discharge behind it. A routine EEG between seizures can be normal in epilepsy, so the difference lies in the cause of the event, not in a routine test result.</p><ul><li><strong>A</strong>: a provoked seizure (fever, low glucose or sodium, alcohol, immediately after a head injury) is still an epileptic seizure, in someone who does not have epilepsy.</li><li><strong>B</strong>: epileptic seizures can be non-motor, such as an absence or behaviour arrest.</li><li><strong>C</strong>: recurrence defines epilepsy (2 unprovoked seizures more than 24 hours apart), not a single epileptic seizure, and non-epileptic events can recur too.</li></ul>",
+    "why": "The reader is right that epilepsy can be diagnosed with a normal EEG between seizures, so option D's \"abnormal EEG finding\" was too strong. 08 - Approach to Seizures (Week 14) defines an epileptic seizure by its cause, abnormal excessive or synchronous neuronal activity, and option D now says that. Key D stands. Reader report #619."
+  },
+  "hippo-neuro-Q87": {
+    "answer": "<p><strong>The correct answers are A, B, C and E.</strong> <em>From 02 - Brain Tumors (Week 15).</em> The lecture lists the symptoms of raised ICP as a decreased level of consciousness (pressure on the reticular activating system), headache, nausea and vomiting, and the <strong>Cushing response</strong>, hypertension with reflex bradycardia. It marks <strong>papilledema</strong> as coming only late.</p><ul><li><strong>D, papilledema</strong>: a late sign.</li><li><strong>F, herniation</strong>: the terminal stage, when the brain shifts from one compartment to another, with cranial nerve palsies, posterior cerebral artery compression or infarction, and possibly death.</li></ul><p>The full <strong>Cushing's triad</strong> (hypertension, bradycardia and <strong>apnea</strong>) is different: the lecture lists it under descending herniation, where it means the medulla is being compressed, and it is a late, pre-terminal sign. The Cushing response in this list is the blood pressure and heart rate change alone.</p>",
+    "why": "The key stands. 02 - Brain Tumors (Week 15) lists the Cushing response (hypertension with reflex bradycardia) among the symptoms of raised ICP and marks only papilledema as late; the full Cushing's triad with apnea is listed under herniation. The answer now draws that line. Reader report #579."
+  },
+  "new-neuro-Q205": {
+    "option": {
+      "B": "An aneurysm, occlusion or dissection of the left posterior inferior cerebellar artery (PICA) or vertebral artery"
+    },
+    "answer": "<p><strong>The correct answer is B.</strong> <em>From 10 - Approach to Localization (Week 13).</em> The lateral medulla is <strong>PICA</strong> territory, and the lecture's PICA-stroke picture matches this case: dysphagia or hoarseness, ↓ pain and temperature on the ipsilateral face and contralateral body, ipsilateral Horner, vertigo, nystagmus and ataxia. The case's own answer is a <strong>PICA aneurysm</strong>; occlusion of PICA or the vertebral artery, or a <span class=\"wl\">vertebral artery dissection</span>, is the more common cause in practice. Naming the syndrome gives the level of the lesion; the question asks which vessel supplies it.</p><ul><li><strong>A</strong>: The anterior spinal artery supplies the <strong>medial</strong> medulla (<span class=\"wl\">medial medullary syndrome</span>).</li><li><strong>C</strong>: The superior cerebellar artery supplies the upper cerebellum and dorsolateral pons/midbrain, with no CN IX/X signs.</li><li><strong>D</strong>: An AICA stroke is lateral <strong>pontine</strong>: ipsilateral facial paralysis and hearing or vestibular signs, not palate paralysis.</li></ul>",
+    "why": "The case names the syndrome, which gives the level; the question tests which artery supplies the lateral medulla, so that part is not a fault. Option B, though, was worded unlike the others and flagged itself as the answer, so it now matches them in form. 10 - Approach to Localization (Week 13) lists this picture as a PICA stroke; key B stands. Reader report #577."
+  },
+  "workbook-neuro-Q8": {
+    "answer": "<p><strong>The correct answer is F.</strong> All of these belong on the differential for new <span class=\"wl\">aphasia</span>. <em>From 03 - Approach to Stroke (Week 14):</em> ischemic stroke and intracerebral hemorrhage are the structural causes, and <strong>hypoglycemia</strong> can cause focal symptoms, especially over an old stroke, which is why the glucose is checked first. The workbook adds <strong>hypocalcemia</strong> on the same reasoning: a metabolic derangement can bring out a focal deficit, so the differential is not purely structural. That is what separates F from E.</p>",
+    "why": "The key is the workbook's own and no lecture contradicts it. 03 - Approach to Stroke (Week 14) teaches that hypoglycemia can cause focal symptoms over an old stroke; the workbook extends the same point to hypocalcemia, which the lecture does not name. The answer now says so plainly, and the key F stands. Reader report #588."
   }
 }
