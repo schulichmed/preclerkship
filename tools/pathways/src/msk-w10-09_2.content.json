@@ -1,6 +1,6 @@
 {
  "name": "child with a limp overview",
- "title": "A child with a limp or hip pain: first exclude a septic hip with the Kocher criteria, then age separates transient synovitis, Legg-Calve-Perthes disease and slipped capital femoral epiphysis; each column gives presentation, investigations and treatment",
+ "title": "A child with a limp or hip pain: first exclude infection: a septic hip (Kocher criteria, aspirate, drain) or osteomyelitis (blood cultures, MRI, IV antibiotics), then age separates transient synovitis, Legg-Calve-Perthes disease and slipped capital femoral epiphysis; each column gives presentation, investigations and treatment",
  "col_w": 236,
  "root": {
   "title": "A child with a limp: is it a SEPTIC hip? If not, AGE narrows the rest",
@@ -9,18 +9,24 @@
   ]
  },
  "groups": [
-  {"id": "g_sep", "cols": [0, 0], "title": "FEVER, unwell, will not walk", "lines": ["infection until proven otherwise"]},
-  {"id": "g_age", "cols": [1, 3], "title": "Afebrile and well: AGE decides", "lines": []}
+  {"id": "g_sep", "cols": [0, 1], "title": "FEVER, unwell, will not walk", "lines": ["infection until proven otherwise", "• in the JOINT or in the BONE?"]},
+  {"id": "g_age", "cols": [2, 4], "title": "Afebrile and well: AGE decides", "lines": []}
  ],
  "sections": ["head", "pres", "inv", "tx"],
  "row_names": {"pres": "PRESENTS AS", "inv": "INVESTIGATIONS", "tx": "TREATMENT"},
  "dashed_sections": ["pres"],
  "columns": [
-  {"id": "sep", "colour": "magenta", "home": {"chart": "msk-w11-08_2", "col": "sep", "name": "Acute Monoarthritis"},
-   "head": [[["h", "Septic hip or osteomyelitis", ["fever · can't walk · Kocher"]]]],
-   "pres": [[["w", "→ Acute Monoarthritis", ["osteomyelitis: MSK Infections"]]]],
-   "inv": [],
-   "tx": []
+  {"id": "sep", "colour": "magenta",
+   "head": [[["h", "Septic arthritis of the hip", ["infection IN the joint · an EMERGENCY", "S. aureus, streptococci"]]]],
+   "pres": [[["t", "Kocher criteria", ["• temperature > 38.5 °C", "• white count > 12 × 10⁹/L · ESR > 40 mm/h", "• cannot walk on it", "~ C-reactive protein added later"]]], [["bad", "NOT transient synovitis", ["until infection is excluded"]]]],
+   "inv": [[["t", "ASPIRATE the joint", ["• cell count · Gram stain · culture", "• blood cultures"]]]],
+   "tx": [[["bad", "1 · Orthopedics: drain it (I&D)", ["decompress, irrigate, debride"]]], [["ok", "2 · IV antibiotics", ["• blood cultures first", "• cefazolin · MRSA: vancomycin", "• S. aureus: 4-6 weeks"]]]]
+  },
+  {"id": "om", "colour": "purple",
+   "head": [[["h", "Osteomyelitis", ["infection of BONE, not the joint", "blood-borne in children"]]]],
+   "pres": [[["t", "Child under 12: the METAPHYSIS", ["the bone's most vascular part"]]], [["w", "Organisms", ["• S. aureus always", "• Salmonella in sickle cell disease", "• Kingella, other gram-negatives"]]]],
+   "inv": [[["t", "1 · Blood cultures", []]], [["t", "2 · MRI = most sensitive", ["• X-ray, CT not sensitive enough", "• stays abnormal after cure: don't repeat if improving"]]]],
+   "tx": [[["ok", "IV antibiotics", ["blood cultures first"]]], [["warn", "Debride dead bone if needed", ["chronic: sequestrum"]]]]
   },
   {"id": "ts", "colour": "teal",
    "head": [[["h", "Transient synovitis", ["post-viral hip inflammation"]]]],

@@ -1,7 +1,7 @@
 {
  "name": "child with a limp overview",
- "width": 1068,
- "title": "A child with a limp or hip pain: first exclude a septic hip with the Kocher criteria, then age separates transient synovitis, Legg-Calve-Perthes disease and slipped capital femoral epiphysis; each column gives presentation, investigations and treatment",
+ "width": 1316,
+ "title": "A child with a limp or hip pain: first exclude infection: a septic hip (Kocher criteria, aspirate, drain) or osteomyelitis (blood cultures, MRI, IV antibiotics), then age separates transient synovitis, Legg-Calve-Perthes disease and slipped capital femoral epiphysis; each column gives presentation, investigations and treatment",
  "kinds": {
   "sep_h": [
    "#a3336b",
@@ -19,6 +19,24 @@
    "#ffffff",
    "#a3336b",
    "#a3336b",
+   "#18212e"
+  ],
+  "om_h": [
+   "#6a4aa8",
+   "#6a4aa8",
+   "#ffffff",
+   "#ffffff"
+  ],
+  "om_t": [
+   "#ebe4f7",
+   "#6a4aa8",
+   "#6a4aa8",
+   "#18212e"
+  ],
+  "om_w": [
+   "#ffffff",
+   "#6a4aa8",
+   "#6a4aa8",
    "#18212e"
   ],
   "ts_h": [
@@ -79,33 +97,41 @@
  "bands": [
   {
    "x": 40,
-   "y": 252,
+   "y": 270,
    "w": 246,
-   "h": 314,
+   "h": 804,
    "fill": "#fcf0f6",
    "stroke": "#a3336b"
   },
   {
-   "x": 316,
-   "y": 252,
+   "x": 288,
+   "y": 270,
    "w": 246,
-   "h": 634,
+   "h": 804,
+   "fill": "#f5f1fb",
+   "stroke": "#6a4aa8"
+  },
+  {
+   "x": 564,
+   "y": 270,
+   "w": 246,
+   "h": 804,
    "fill": "#eef7fa",
    "stroke": "#1f6f8b"
   },
   {
-   "x": 564,
-   "y": 252,
+   "x": 812,
+   "y": 270,
    "w": 246,
-   "h": 634,
+   "h": 804,
    "fill": "#f4f7ee",
    "stroke": "#4f6d1f"
   },
   {
-   "x": 812,
-   "y": 252,
+   "x": 1060,
+   "y": 270,
    "w": 246,
-   "h": 634,
+   "h": 804,
    "fill": "#fdf4ea",
    "stroke": "#b5600f"
   }
@@ -113,27 +139,27 @@
  "row_labels": [
   {
    "x": 23,
-   "y": 380,
-   "h": 178,
+   "y": 414,
+   "h": 214,
    "text": "PRESENTS AS"
   },
   {
    "x": 23,
-   "y": 598,
-   "h": 78,
+   "y": 668,
+   "h": 160,
    "text": "INVESTIGATIONS"
   },
   {
    "x": 23,
-   "y": 716,
-   "h": 162,
+   "y": 868,
+   "h": 198,
    "text": "TREATMENT"
   }
  ],
  "nodes": [
   {
    "id": "root",
-   "x": 169,
+   "x": 293,
    "y": 10,
    "w": 760,
    "kind": "dark",
@@ -146,20 +172,21 @@
    "id": "g_sep",
    "x": 45,
    "y": 120,
-   "w": 236,
-   "h": 60,
+   "w": 484,
+   "h": 78,
    "kind": "plain",
    "title": "FEVER, unwell, will not walk",
    "lines": [
-    "infection until proven otherwise"
+    "infection until proven otherwise",
+    "• in the JOINT or in the BONE?"
    ]
   },
   {
    "id": "g_age",
-   "x": 321,
+   "x": 569,
    "y": 120,
    "w": 732,
-   "h": 60,
+   "h": 78,
    "kind": "plain",
    "title": "Afebrile and well: AGE decides",
    "lines": []
@@ -167,21 +194,35 @@
   {
    "id": "sep_head_0_0",
    "x": 45,
-   "y": 260,
+   "y": 278,
    "w": 236,
-   "h": 80,
+   "h": 96,
    "kind": "sep_h",
-   "title": "Septic hip or osteomyelitis",
+   "title": "Septic arthritis of the hip",
    "lines": [
-    "fever · can't walk · Kocher"
+    "infection IN the joint · an EMERGENCY",
+    "S. aureus, streptococci"
+   ]
+  },
+  {
+   "id": "om_head_0_0",
+   "x": 293,
+   "y": 278,
+   "w": 236,
+   "h": 96,
+   "kind": "om_h",
+   "title": "Osteomyelitis",
+   "lines": [
+    "infection of BONE, not the joint",
+    "blood-borne in children"
    ]
   },
   {
    "id": "ts_head_0_0",
-   "x": 321,
-   "y": 260,
+   "x": 569,
+   "y": 278,
    "w": 236,
-   "h": 80,
+   "h": 96,
    "kind": "ts_h",
    "title": "Transient synovitis",
    "lines": [
@@ -190,10 +231,10 @@
   },
   {
    "id": "lcp_head_0_0",
-   "x": 569,
-   "y": 260,
+   "x": 817,
+   "y": 278,
    "w": 236,
-   "h": 80,
+   "h": 96,
    "kind": "lcp_h",
    "title": "Legg-Calvé-Perthes disease",
    "lines": [
@@ -203,10 +244,10 @@
   },
   {
    "id": "scfe_head_0_0",
-   "x": 817,
-   "y": 260,
+   "x": 1065,
+   "y": 278,
    "w": 236,
-   "h": 80,
+   "h": 96,
    "kind": "scfe_h",
    "title": "Slipped capital femoral epiphysis",
    "lines": [
@@ -216,21 +257,62 @@
   {
    "id": "sep_pres_0_0",
    "x": 45,
-   "y": 380,
+   "y": 414,
    "w": 236,
-   "h": 178,
-   "kind": "sep_w",
-   "title": "→ Acute Monoarthritis",
+   "h": 132,
+   "kind": "sep_t",
+   "title": "Kocher criteria",
    "lines": [
-    "osteomyelitis: MSK Infections"
+    "• temperature > 38.5 °C",
+    "• white count > 12 × 10⁹/L · ESR > 40 mm/h",
+    "• cannot walk on it",
+    "~ C-reactive protein added later"
+   ]
+  },
+  {
+   "id": "sep_pres_1_0",
+   "x": 45,
+   "y": 568,
+   "w": 236,
+   "h": 60,
+   "kind": "bad",
+   "title": "NOT transient synovitis",
+   "lines": [
+    "until infection is excluded"
+   ]
+  },
+  {
+   "id": "om_pres_0_0",
+   "x": 293,
+   "y": 414,
+   "w": 236,
+   "h": 88,
+   "kind": "om_t",
+   "title": "Child under 12: the METAPHYSIS",
+   "lines": [
+    "the bone's most vascular part"
+   ]
+  },
+  {
+   "id": "om_pres_1_0",
+   "x": 293,
+   "y": 524,
+   "w": 236,
+   "h": 104,
+   "kind": "om_w",
+   "title": "Organisms",
+   "lines": [
+    "• S. aureus always",
+    "• Salmonella in sickle cell disease",
+    "• Kingella, other gram-negatives"
    ]
   },
   {
    "id": "ts_pres_0_0",
-   "x": 321,
-   "y": 380,
+   "x": 569,
+   "y": 414,
    "w": 236,
-   "h": 87,
+   "h": 105,
    "kind": "ts_t",
    "title": "AGE 3-10, boys",
    "lines": [
@@ -240,10 +322,10 @@
   },
   {
    "id": "ts_pres_1_0",
-   "x": 321,
-   "y": 489,
+   "x": 569,
+   "y": 541,
    "w": 236,
-   "h": 69,
+   "h": 87,
    "kind": "ts_w",
    "title": "Exam",
    "lines": [
@@ -252,10 +334,10 @@
   },
   {
    "id": "lcp_pres_0_0",
-   "x": 569,
-   "y": 380,
+   "x": 817,
+   "y": 414,
    "w": 236,
-   "h": 87,
+   "h": 105,
    "kind": "lcp_t",
    "title": "AGE 4-8, boys",
    "lines": [
@@ -265,10 +347,10 @@
   },
   {
    "id": "lcp_pres_1_0",
-   "x": 569,
-   "y": 489,
+   "x": 817,
+   "y": 541,
    "w": 236,
-   "h": 69,
+   "h": 87,
    "kind": "lcp_w",
    "title": "Exam",
    "lines": [
@@ -277,10 +359,10 @@
   },
   {
    "id": "scfe_pres_0_0",
-   "x": 817,
-   "y": 380,
+   "x": 1065,
+   "y": 414,
    "w": 236,
-   "h": 78,
+   "h": 96,
    "kind": "scfe_t",
    "title": "AGE 8-15, OBESE",
    "lines": [
@@ -290,10 +372,10 @@
   },
   {
    "id": "scfe_pres_1_0",
-   "x": 817,
-   "y": 480,
+   "x": 1065,
+   "y": 532,
    "w": 236,
-   "h": 78,
+   "h": 96,
    "kind": "scfe_w",
    "title": "Exam",
    "lines": [
@@ -302,11 +384,47 @@
    ]
   },
   {
-   "id": "ts_inv_0_0",
-   "x": 321,
-   "y": 598,
+   "id": "sep_inv_0_0",
+   "x": 45,
+   "y": 668,
    "w": 236,
-   "h": 78,
+   "h": 160,
+   "kind": "sep_t",
+   "title": "ASPIRATE the joint",
+   "lines": [
+    "• cell count · Gram stain · culture",
+    "• blood cultures"
+   ]
+  },
+  {
+   "id": "om_inv_0_0",
+   "x": 293,
+   "y": 668,
+   "w": 236,
+   "h": 42,
+   "kind": "om_t",
+   "title": "1 · Blood cultures",
+   "lines": []
+  },
+  {
+   "id": "om_inv_1_0",
+   "x": 293,
+   "y": 732,
+   "w": 236,
+   "h": 96,
+   "kind": "om_t",
+   "title": "2 · MRI = most sensitive",
+   "lines": [
+    "• X-ray, CT not sensitive enough",
+    "• stays abnormal after cure: don't repeat if improving"
+   ]
+  },
+  {
+   "id": "ts_inv_0_0",
+   "x": 569,
+   "y": 668,
+   "w": 236,
+   "h": 160,
    "kind": "ts_w",
    "title": "Bloods, x-ray, ultrasound",
    "lines": [
@@ -316,10 +434,10 @@
   },
   {
    "id": "lcp_inv_0_0",
-   "x": 569,
-   "y": 598,
+   "x": 817,
+   "y": 668,
    "w": 236,
-   "h": 78,
+   "h": 160,
    "kind": "lcp_w",
    "title": "X-ray: AP pelvis + frog-leg",
    "lines": [
@@ -328,10 +446,10 @@
   },
   {
    "id": "scfe_inv_0_0",
-   "x": 817,
-   "y": 598,
+   "x": 1065,
+   "y": 668,
    "w": 236,
-   "h": 78,
+   "h": 160,
    "kind": "scfe_w",
    "title": "X-ray: AP pelvis + frog-leg",
    "lines": [
@@ -340,11 +458,61 @@
    ]
   },
   {
-   "id": "ts_tx_0_0",
-   "x": 321,
-   "y": 716,
+   "id": "sep_tx_0_0",
+   "x": 45,
+   "y": 868,
    "w": 236,
-   "h": 162,
+   "h": 80,
+   "kind": "bad",
+   "title": "1 · Orthopedics: drain it (I&D)",
+   "lines": [
+    "decompress, irrigate, debride"
+   ]
+  },
+  {
+   "id": "sep_tx_1_0",
+   "x": 45,
+   "y": 970,
+   "w": 236,
+   "h": 96,
+   "kind": "ok",
+   "title": "2 · IV antibiotics",
+   "lines": [
+    "• blood cultures first",
+    "• cefazolin · MRSA: vancomycin",
+    "• S. aureus: 4-6 weeks"
+   ]
+  },
+  {
+   "id": "om_tx_0_0",
+   "x": 293,
+   "y": 868,
+   "w": 236,
+   "h": 88,
+   "kind": "ok",
+   "title": "IV antibiotics",
+   "lines": [
+    "blood cultures first"
+   ]
+  },
+  {
+   "id": "om_tx_1_0",
+   "x": 293,
+   "y": 978,
+   "w": 236,
+   "h": 88,
+   "kind": "warn",
+   "title": "Debride dead bone if needed",
+   "lines": [
+    "chronic: sequestrum"
+   ]
+  },
+  {
+   "id": "ts_tx_0_0",
+   "x": 569,
+   "y": 868,
+   "w": 236,
+   "h": 198,
    "kind": "ok",
    "title": "NSAID + reassure",
    "lines": [
@@ -353,10 +521,10 @@
   },
   {
    "id": "lcp_tx_0_0",
-   "x": 569,
-   "y": 716,
+   "x": 817,
+   "y": 868,
    "w": 236,
-   "h": 79,
+   "h": 97,
    "kind": "ok",
    "title": "Refer to orthopedics",
    "lines": [
@@ -366,10 +534,10 @@
   },
   {
    "id": "lcp_tx_1_0",
-   "x": 569,
-   "y": 817,
+   "x": 817,
+   "y": 987,
    "w": 236,
-   "h": 61,
+   "h": 79,
    "kind": "warn",
    "title": "Poorly treated",
    "lines": [
@@ -378,10 +546,10 @@
   },
   {
    "id": "scfe_tx_0_0",
-   "x": 817,
-   "y": 716,
+   "x": 1065,
+   "y": 868,
    "w": 236,
-   "h": 78,
+   "h": 96,
    "kind": "bad",
    "title": "STOP weight-bearing",
    "lines": [
@@ -391,10 +559,10 @@
   },
   {
    "id": "scfe_tx_1_0",
-   "x": 817,
-   "y": 816,
+   "x": 1065,
+   "y": 986,
    "w": 236,
-   "h": 62,
+   "h": 80,
    "kind": "ok",
    "title": "Fix in situ: do NOT force a reduction",
    "lines": []
@@ -404,12 +572,22 @@
   {
    "from": "root",
    "to": "g_sep",
-   "path": "M549.0 70V95H163.0V120"
+   "path": "M673.0 70V95H287.0V120"
   },
   {
    "from": "root",
    "to": "g_age",
-   "path": "M549.0 70V95H687.0V120"
+   "path": "M673.0 70V95H935.0V120"
+  },
+  {
+   "from": "sep_pres_0_0",
+   "to": "sep_pres_1_0",
+   "dashed": true
+  },
+  {
+   "from": "om_pres_0_0",
+   "to": "om_pres_1_0",
+   "dashed": true
   },
   {
    "from": "ts_pres_0_0",
@@ -427,6 +605,18 @@
    "dashed": true
   },
   {
+   "from": "om_inv_0_0",
+   "to": "om_inv_1_0"
+  },
+  {
+   "from": "sep_tx_0_0",
+   "to": "sep_tx_1_0"
+  },
+  {
+   "from": "om_tx_0_0",
+   "to": "om_tx_1_0"
+  },
+  {
    "from": "lcp_tx_0_0",
    "to": "lcp_tx_1_0"
   },
@@ -439,9 +629,34 @@
    "to": "sep_pres_0_0"
   },
   {
+   "from": "sep_pres_1_0",
+   "to": "sep_inv_0_0"
+  },
+  {
+   "from": "sep_inv_0_0",
+   "to": "sep_tx_0_0"
+  },
+  {
    "from": "g_sep",
    "to": "sep_head_0_0",
-   "from_dx": 0
+   "from_dx": -124
+  },
+  {
+   "from": "om_head_0_0",
+   "to": "om_pres_0_0"
+  },
+  {
+   "from": "om_pres_1_0",
+   "to": "om_inv_0_0"
+  },
+  {
+   "from": "om_inv_1_0",
+   "to": "om_tx_0_0"
+  },
+  {
+   "from": "g_sep",
+   "to": "om_head_0_0",
+   "from_dx": 124
   },
   {
    "from": "ts_head_0_0",
