@@ -1,0 +1,43 @@
+# The source download on uwomeds.com/medfriend (uwomeds plan Task 28). On every push to main,
+# zip the repo without .git and without Anki decks, and put it in the medfriend-decks R2
+# bucket as source.zip. uwomeds.com serves it at /medfriend/source.zip to signed-in Western
+# readers only. Skips, without failing, until the two Cloudflare secrets exist.
+name: Source zip
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-zip
+  cancel-in-progress: true
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    env:
+      READY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - name: Check secrets
+        if: env.READY != 'true'
+        run: echo "::notice::Source zip skipped. Add CLOUDFLARE_API_TOKEN (Workers R2 Storage, Edit) and CLOUDFLARE_ACCOUNT_ID."
+      - uses: actions/checkout@v5
+        if: env.READY == 'true'
+        with:
+          lfs: false
+      - name: Zip the source
+        if: env.READY == 'true'
+        run: |
+          zip -qr "$RUNNER_TEMP/source.zip" . -x '.git/*' '*.apkg'
+          ls -lh "$RUNNER_TEMP/source.zip"
+      - name: Upload to R2
+        if: env.READY == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: npx -y wrangler@4.42.0 r2 object put medfriend-decks/source.zip --file "$RUNNER_TEMP/source.zip" --content-type application/zip --remote
