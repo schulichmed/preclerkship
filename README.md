@@ -47,7 +47,7 @@ and a folder of JSON per course. Serve the folder and it works.
 
 By the **Open-Source Medicine Club** and the **AI in Medicine Club**.
 
-Live at **<https://schulichmed.github.io/preclerkship/>**.
+Live at **<https://uwomeds.com/medfriend/>**, for signed-in Western students, as part of the Hippocratic Council site.
 Questions, corrections and contributions: <schulichmedfriend@gmail.com>.
 
 ## The four courses
@@ -204,7 +204,7 @@ Each course's README covers its own sources and its own quirks:
 Answers, stars and per-lecture accuracy are written to the browser's
 `localStorage`, under a **separate prefix per course**, so the four never read or
 overwrite each other even though they share an origin. Nothing in that record
-leaves the browser unless you choose to sign in (see [What the site sends](#what-the-site-sends)).
+leaves the browser except the copy saved to your uwomeds.com account (see [What the site sends](#what-the-site-sends)).
 
 The flip side is that it does not follow you, so each course's questions tab has
 **Download all my progress** and **Restore from a file**, which move a JSON file
@@ -226,6 +226,11 @@ The beauty of open source is that anyone can access the work, improve it or
 customize it to their needs. It is crowdsourced expertise that creates
 user-vetted products.
 
+**Getting the source.** Signed-in Western readers can download the whole thing, minus the
+Anki decks, from **Download the source** on the MedFriend home page
+(`uwomeds.com/medfriend/source.zip`, rebuilt on every change by
+`.github/workflows/source-zip.yml`). The decks download one by one from their block pages.
+
 **To customize it.** Anything here can change, from the courses it covers to the
 wording and the layout. Paste this into Claude Code:
 
@@ -244,14 +249,15 @@ already study from. They are updated week by week, so what you pull is a snapsho
 **To improve it.** Suggest a feature, fix an answer you think is wrong, or send in
 questions of your own. Corrections and questions are the two most useful things
 to send.
-Every question in the bank has a **Report this question** button. Until the
-relay in `tools/report-worker/` is deployed it opens an email; once it is, the
-report becomes a public GitHub issue and a pull request that flags the question
-for review, with no account needed.
+Every question in the bank has a **Report this question** button. On
+uwomeds.com it posts through your signed-in account to a GitHub issue that does
+not name you, and `.github/workflows/report-to-pr.yml` turns the issue into a
+pull request that flags the question for review.
 
 ## Licence and content
 
-The code is MIT, see [LICENSE](LICENSE).
+The code is MIT, see [LICENSE](LICENSE). The study content is not: see
+[CONTENT-NOTICE.md](CONTENT-NOTICE.md).
 
 The study content under each course's `data/` came out of study material
 that students already pass between years: class question banks, the
@@ -275,11 +281,8 @@ handled promptly.
 
 ## What the site sends
 
-- **Progress** stays in your browser's `localStorage` unless you turn on sync.
-- **Sync** is optional. Signing in with Google copies your progress and notes to a
-  Firebase database where only your own account can read them.
-- **Analytics.** Pages load Cloudflare Web Analytics, which counts visits without
-  cookies, and a small visitor counter that keeps a random device ID and no name or
-  IP address.
-- **Reports.** The Report button posts what you type as a public GitHub issue, so
-  leave anything personal out of it.
+- **Progress** stays in your browser's `localStorage`, and a copy is saved to your
+  uwomeds.com account so it follows you between devices. Only your account can read it.
+- **Analytics.** None.
+- **Reports.** The Report button turns what you type into a public GitHub issue. The
+  issue does not carry your name or email, but leave anything personal out of the text.
