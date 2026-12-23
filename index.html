@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MedFriend has moved</title>
+<style>
+  :root { --purple: #582c83; }
+  body { font: 1.05rem/1.55 system-ui, sans-serif; color: #1d1d1f; max-width: 36rem; margin: 4rem auto; padding: 0 1.25rem; }
+  h1 { color: var(--purple); font-size: 1.8rem; line-height: 1.2; }
+  a { color: var(--purple); }
+  button { font: inherit; padding: .6rem 1.1rem; border-radius: .4rem; border: 2px solid var(--purple); cursor: pointer; margin: 0 .5rem .6rem 0; }
+  #bring { background: var(--purple); color: #fff; }
+  #save { background: #fff; color: var(--purple); }
+  button:disabled { opacity: .6; cursor: wait; }
+  .small { font-size: .9rem; color: #555; }
+  li { margin-bottom: .35rem; }
+</style>
+</head>
+<body>
+<h1>MedFriend has moved to uwomeds.com/medfriend</h1>
+<div id="forward" hidden>
+  <p>MedFriend is now part of the Hippocratic Council site. Sign in with your Western email at <a href="https://uwomeds.com/medfriend/">uwomeds.com/medfriend</a>.</p>
+  <p>Taking you there now…</p>
+</div>
+<noscript><p>Go to <a href="https://uwomeds.com/medfriend/">uwomeds.com/medfriend</a> and sign in with your Western email.</p></noscript>
+<div id="carry" hidden>
+  <p>Your MedFriend answers, stars and notes are saved in this browser. They won't show up on the new site until you bring them over. It takes a minute:</p>
+  <ol>
+    <li>Press <strong>Bring my progress to my account</strong>.</li>
+    <li>Sign in to uwomeds.com with your Western email.</li>
+    <li>Press <strong>Add my progress</strong>. Do this within an hour of step 1.</li>
+  </ol>
+  <p><button id="bring" type="button">Bring my progress to my account</button></p>
+  <p id="status" role="status"></p>
+  <p>Studied on more than one device? Open this old link on each one and do the same.</p>
+  <p class="small">Want a copy for yourself? Press <strong>Download all my progress</strong>. It saves one file per course. To load one back in, open that course on uwomeds.com/medfriend, open <strong>Save your progress</strong> at the top of the questions, and press <strong>Restore from a file</strong>.</p>
+  <p><button id="save" type="button">Download all my progress</button></p>
+</div>
+<script type="module" src="/preclerkship/carry-over.js"></script>
+</body>
+</html>
